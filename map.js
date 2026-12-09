@@ -1,4 +1,4 @@
-// Interactive plan of the neighbourhood, with controls that change one setting at a time from the base
+// Interactive plan of the neighborhood, with controls that change one setting at a time from the base
 // (seed 7, mainline). Data: data/map_index.js and data/maps/<key>.js, one file per plan, loaded when
 // picked (scripts/site/build_map_variants.py). Without them it falls back to data/map.js (the base only).
 (function () {
@@ -139,7 +139,7 @@
     const row = (k, v) => `<dt>${k}</dt><dd>${v}</dd>`;
     let html = `<h3>Lot ${l.id}</h3><p class="sub">${nice(l.kind)} lot · ${Math.round(l.area)} m² · ${nice(M.blocks[l.block]?.pattern)} block</p>`;
     if (h) {
-      html += `<dl>${row("House", `${STYLE[h.style] || nice(h.style)}, ${h.storeys} storey${h.storeys > 1 ? "s" : ""}`)}${row("Size", `${h.w} × ${h.d} m, ${h.h} m tall`)}${row("Garage", nice(h.garage))}${row("Setback", h.setback + " m")}`;
+      html += `<dl>${row("House", `${STYLE[h.style] || nice(h.style)}, ${h.storeys} ${h.storeys > 1 ? "stories" : "story"}`)}${row("Size", `${h.w} × ${h.d} m, ${h.h} m tall`)}${row("Garage", nice(h.garage))}${row("Setback", h.setback + " m")}`;
     } else html += "<dl>" + row("House", "none");
     html += `${row("Frontage", nice(p.frontage))}${row("Drive", nice(p.drive))}${row("Walk", `${nice(p.walk_shape)}, ${nice(p.walk_surface)}`)}${row("Back", [p.patio && "patio", p.pool && "pool", p.back_boundary && nice(p.back_boundary)].filter(Boolean).join(", ") || "lawn")}`;
     if (hh.people != null) html += row("Household", `${hh.people} people, ${hh.cars} car${hh.cars === 1 ? "" : "s"} (${hh.cars_home} home)`);
