@@ -1,0 +1,8 @@
+# Test environment. Versions match Houdini 20.5.684's Python so plan output is identical
+# inside and outside Houdini. Change together with HYTHON_DEPS in scripts/setup.sh.
+numpy==1.24.4      # bundled with Houdini 20.5.684 (shapely 2.2+ needs numpy>=1.26, so it can't be used)
+shapely==2.1.2
+pytest==8.3.4
+pytest-xdist==3.6.1   # parallel tests: pytest -n auto
+usd-core==24.3     # matches Houdini 20.5.684's USD 0.24.3; only for checking written scenes (hython has its own pxr)
+pillow==9.0.1      # road_wear.py and the scene checks import PIL (hython bundles its own); the version integ/.venv has

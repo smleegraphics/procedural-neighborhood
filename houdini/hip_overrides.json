@@ -1,0 +1,9 @@
+{
+  "about": "Parameters on nbhd HDA nodes in houdini/neighborhood.hiplc that intentionally differ from the HDA default. Anything else that differs fails tests/test_hip_defaults.py; scripts/edits/reset_hip_defaults.py --apply puts it back. value: the evaluated value as text (a menu by its token), or the expression text.",
+  "overrides": [
+    {"node": "/obj/neighborhood/streets", "parm": "seed", "value": "7",
+     "reason": "Demo seed of the shipped scene, chosen by Sam (Dec 6): seed 7 fills the whole map with houses and street variety; seed 1 is about half woods. The HDA and LayoutParams default to 1."},
+    {"node": "/obj/neighborhood/streets", "parm": "detail", "value": "preview",
+     "reason": "The demo hip opens in Preview so seed and setting changes show in about a second (Sam, Dec 6). Cook Full Build on NBHD Streets builds the scene; Write USD refuses a preview. The HDA defaults to Full Build so headless generate and the tests build the real scene."}
+  ]
+}

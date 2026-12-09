@@ -1,0 +1,11 @@
+# (d) Houdini only (option A): generate and look at neighbourhoods with Karma stills; no Isaac Sim, no NVIDIA GPU.
+[generator]
+backend = "hython"
+hython = "/Applications/Houdini/Houdini20.5.684/Frameworks/Houdini.framework/Versions/Current/Resources/bin/hython"
+render = "karma"
+
+[isaac]
+backend = "none"
+
+[sync]
+mode = "none"

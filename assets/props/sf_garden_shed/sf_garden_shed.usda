@@ -1,0 +1,512 @@
+#usda 1.0
+(
+    defaultPrim = "Prop"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Prop" (
+    prepend payload = @./geom.usdc@</Prop>
+)
+{
+    def Scope "Looks"
+    {
+        def Material "Aluminum"
+        {
+            token outputs:surface.connect = </Prop/Looks/Aluminum/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Prop/Looks/Aluminum/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img15.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Prop/Looks/Aluminum/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Atap"
+        {
+            token outputs:surface.connect = </Prop/Looks/Atap/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Prop/Looks/Atap/Color.outputs:rgb>
+                float inputs:metallic.connect = </Prop/Looks/Atap/Rough.outputs:b>
+                normal3f inputs:normal.connect = </Prop/Looks/Atap/Normal.outputs:rgb>
+                float inputs:roughness.connect = </Prop/Looks/Atap/Rough.outputs:g>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img0.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Prop/Looks/Atap/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../textures/sf_garden_shed/scene_img2.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/Atap/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Rough"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img1.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/Atap/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:b
+                float outputs:g
+            }
+        }
+
+        def Material "Floor"
+        {
+            token outputs:surface.connect = </Prop/Looks/Floor/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Prop/Looks/Floor/Color.outputs:rgb>
+                float inputs:metallic.connect = </Prop/Looks/Floor/Rough.outputs:b>
+                normal3f inputs:normal.connect = </Prop/Looks/Floor/Normal.outputs:rgb>
+                float inputs:roughness.connect = </Prop/Looks/Floor/Rough.outputs:g>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img9.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Prop/Looks/Floor/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../textures/sf_garden_shed/scene_img11.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/Floor/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Rough"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img10.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/Floor/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:b
+                float outputs:g
+            }
+        }
+
+        def Material "Metal_Corrogated_Shiny"
+        {
+            token outputs:surface.connect = </Prop/Looks/Metal_Corrogated_Shiny/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Prop/Looks/Metal_Corrogated_Shiny/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img16.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Prop/Looks/Metal_Corrogated_Shiny/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Translucent_Glass_Gray"
+        {
+            token outputs:surface.connect = </Prop/Looks/Translucent_Glass_Gray/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.21952, 0.21952, 0.21952)
+                float inputs:metallic = 0.643636
+                float inputs:roughness = 0
+                token outputs:surface
+            }
+        }
+
+        def Material "dinding"
+        {
+            token outputs:surface.connect = </Prop/Looks/dinding/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Prop/Looks/dinding/Color.outputs:rgb>
+                float inputs:metallic.connect = </Prop/Looks/dinding/Rough.outputs:b>
+                normal3f inputs:normal.connect = </Prop/Looks/dinding/Normal.outputs:rgb>
+                float inputs:roughness.connect = </Prop/Looks/dinding/Rough.outputs:g>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img3.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Prop/Looks/dinding/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../textures/sf_garden_shed/scene_img5.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/dinding/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Rough"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img4.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/dinding/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:b
+                float outputs:g
+            }
+        }
+
+        def Material "frame_jendela"
+        {
+            token outputs:surface.connect = </Prop/Looks/frame_jendela/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Prop/Looks/frame_jendela/Color.outputs:rgb>
+                float inputs:metallic.connect = </Prop/Looks/frame_jendela/Rough.outputs:b>
+                normal3f inputs:normal.connect = </Prop/Looks/frame_jendela/Normal.outputs:rgb>
+                float inputs:roughness.connect = </Prop/Looks/frame_jendela/Rough.outputs:g>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img6.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Prop/Looks/frame_jendela/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../textures/sf_garden_shed/scene_img8.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/frame_jendela/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Rough"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img7.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/frame_jendela/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:b
+                float outputs:g
+            }
+        }
+
+        def Material "frame_pintu"
+        {
+            token outputs:surface.connect = </Prop/Looks/frame_pintu/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Prop/Looks/frame_pintu/Color.outputs:rgb>
+                float inputs:metallic.connect = </Prop/Looks/frame_pintu/Rough.outputs:b>
+                normal3f inputs:normal.connect = </Prop/Looks/frame_pintu/Normal.outputs:rgb>
+                float inputs:roughness.connect = </Prop/Looks/frame_pintu/Rough.outputs:g>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img6.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Prop/Looks/frame_pintu/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../textures/sf_garden_shed/scene_img8.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/frame_pintu/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Rough"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img7.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/frame_pintu/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:b
+                float outputs:g
+            }
+        }
+
+        def Material "pintu"
+        {
+            token outputs:surface.connect = </Prop/Looks/pintu/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Prop/Looks/pintu/Color.outputs:rgb>
+                float inputs:metallic.connect = </Prop/Looks/pintu/Rough.outputs:b>
+                normal3f inputs:normal.connect = </Prop/Looks/pintu/Normal.outputs:rgb>
+                float inputs:roughness.connect = </Prop/Looks/pintu/Rough.outputs:g>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img12.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Prop/Looks/pintu/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../textures/sf_garden_shed/scene_img14.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/pintu/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Rough"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img13.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/pintu/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:b
+                float outputs:g
+            }
+        }
+
+        def Material "tiang_kayu"
+        {
+            token outputs:surface.connect = </Prop/Looks/tiang_kayu/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Prop/Looks/tiang_kayu/Color.outputs:rgb>
+                float inputs:metallic.connect = </Prop/Looks/tiang_kayu/Rough.outputs:b>
+                normal3f inputs:normal.connect = </Prop/Looks/tiang_kayu/Normal.outputs:rgb>
+                float inputs:roughness.connect = </Prop/Looks/tiang_kayu/Rough.outputs:g>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img6.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Prop/Looks/tiang_kayu/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../textures/sf_garden_shed/scene_img8.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/tiang_kayu/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Rough"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/sf_garden_shed/scene_img7.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/tiang_kayu/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:b
+                float outputs:g
+            }
+        }
+    }
+
+    def Cube "Collider" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+        uniform token purpose = "guide"
+        double size = 1
+        token visibility = "invisible"
+        float3 xformOp:scale = (3.1847596, 3.074903, 3.1887734)
+        double3 xformOp:translate = (1.1102230246251565e-16, -2.220446049250313e-16, 1.5943867516550876)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}
+

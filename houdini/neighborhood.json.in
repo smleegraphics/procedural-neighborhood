@@ -1,0 +1,8 @@
+{
+    "env": [
+        { "NEIGHBORHOOD": "@REPO@" },
+        { "PYTHONPATH": { "value": "$NEIGHBORHOOD/python", "method": "prepend" } },
+        { "PYTHONPATH": { "value": "$NEIGHBORHOOD/.deps/hython", "method": "prepend" } }
+    ],
+    "path": "$NEIGHBORHOOD/houdini"
+}

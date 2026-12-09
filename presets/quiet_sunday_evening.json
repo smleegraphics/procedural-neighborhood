@@ -1,0 +1,17 @@
+{
+  "description": "A quiet Sunday evening (seed 19): every household car at home in its drive and almost none at the kerb, two cars driving, six people out; patios, play sets and pools in most back yards. May, 7 pm, the sun low in the west.",
+  "seed": 19,
+  "road_network": "mainline",
+  "settings": {
+    "moving_cars": 2,
+    "walkers": 6,
+    "cars_home_share": 1.0,
+    "kerb_parked_share": 0.05,
+    "patio_share": 0.95,
+    "play_set_share": 0.4,
+    "pool_share": 0.35,
+    "month": 5,
+    "day": 17,
+    "hour": 19.0
+  }
+}

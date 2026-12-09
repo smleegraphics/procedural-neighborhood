@@ -1,0 +1,370 @@
+{
+  "about": "The scene agent's tools, shared by option A (generator: Houdini on this machine) and option B (isaac: a running Isaac Sim with the neighborhood.agent extension). backends lists who can run a tool, in order of preference; 'local' means exported scenes on the agent's machine (scene.usda + manifest.json), 'presets' the preset files. A tool is offered to the model only when one of its backends is configured. Tools with 'requires' need those backends as well; 'pending' tools are listed but not built yet.",
+  "tools": [
+    {
+      "name": "list_presets",
+      "backends": [
+        "presets"
+      ],
+      "description": "List the named neighbourhood presets (road network, density, season, time of day) with a one-line description each. Use a preset name with generate.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_scenes",
+      "backends": [
+        "local",
+        "isaac"
+      ],
+      "description": "List the exported scenes available to load (pre-generated or made by generate), and which one is loaded now, with the time-of-day variants each scene has.",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "generate",
+      "backends": [
+        "generator"
+      ],
+      "description": "Generate a new neighbourhood with Houdini (headless) from a preset and/or settings and a seed. Takes minutes. The new scene becomes the current scene; if Isaac Sim is connected it is synced and loaded there too.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "preset": {
+            "type": "string",
+            "description": "a name from list_presets; omit for the defaults"
+          },
+          "seed": {
+            "type": "integer",
+            "description": "master seed; the same preset and seed give the same neighbourhood"
+          },
+          "settings": {
+            "type": "object",
+            "description": "extra layout settings, e.g. {\"home_density\": 1.3, \"hour\": 19.5}; see the parameter schema",
+            "additionalProperties": {
+              "type": [
+                "number",
+                "string"
+              ]
+            }
+          },
+          "name": {
+            "type": "string",
+            "description": "folder name for the export; default <preset>_<seed>"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "load_scene",
+      "backends": [
+        "isaac",
+        "local"
+      ],
+      "description": "Make an exported scene the current one (a name from list_scenes). With Isaac Sim connected: copies it to the Isaac machine if needed and opens it there; if Isaac does not finish loading in time, says so and restarts Isaac with the scene (or explains how).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "scene": {
+            "type": "string",
+            "description": "scene name from list_scenes"
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_cameras",
+      "backends": [
+        "local",
+        "isaac"
+      ],
+      "description": "List the security cameras of the current scene: lot number, camera name (FrontDoor, Drive, Back), prim path and what each one guards. Filter by lot number.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "lot": {
+            "type": "integer",
+            "description": "only this lot (e.g. 42)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "describe_camera",
+      "backends": [
+        "local",
+        "isaac"
+      ],
+      "description": "Everything the scene's manifest records about one camera: lot, what it guards and how much of it, lens and field of view, position.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "camera": {
+            "type": "string",
+            "description": "camera prim path, e.g. /World/Lots/Lot_0042/Cameras/Back"
+          }
+        },
+        "required": [
+          "camera"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_streets",
+      "backends": [
+        "local"
+      ],
+      "description": "The current scene's streets, rebuilt from its plan: road id, class (arterial = main road, collector, local), length, what each end is (cul-de-sac, junction with which roads, map edge, loop) and fly waypoints from start to end at the given height. Chain roads' waypoints (reverse a list to go the other way) to fly a route, e.g. along the arterial and into a cul-de-sac.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "height": {
+            "type": "number",
+            "description": "camera height for the waypoints, metres (default 3: a car's view)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "find_lots",
+      "backends": [
+        "local"
+      ],
+      "description": "Lots of the current scene with the roads each fronts, its kind (street_front, culdesac, estate, flag), house style, centre and camera prims. Filter: corner=true for lots fronting two or more roads; kind; road id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "corner": {
+            "type": "boolean"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "street_front",
+              "culdesac",
+              "estate",
+              "flag"
+            ]
+          },
+          "road": {
+            "type": "integer"
+          },
+          "limit": {
+            "type": "integer",
+            "description": "default 20"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "show_camera",
+      "backends": [
+        "isaac"
+      ],
+      "description": "Look through a camera in Isaac Sim's viewport (what a live viewer sees) and return a picture of the view.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "camera": {
+            "type": "string",
+            "description": "camera prim path"
+          }
+        },
+        "required": [
+          "camera"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "render",
+      "backends": [
+        "isaac",
+        "generator"
+      ],
+      "description": "Return a picture of the current scene from a camera (default: Isaac's current view). In Isaac Sim: a viewport capture in seconds. Without Isaac: a Karma render on this machine (a minute or more).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "camera": {
+            "type": "string",
+            "description": "camera prim path; omit for the current view (Isaac) or an overview (Karma)"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "list_settings",
+      "backends": [
+        "core"
+      ],
+      "description": "The generator's settings, each marked live (changes in the running scene in seconds: set_camera, set_time_of_day) or structural (needs generate with Houdini, minutes, then a reload), with ranges, defaults and the current scene's values. Use it to decide how to make a change the user asks for.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "live",
+              "structural"
+            ],
+            "description": "only these"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_camera",
+      "backends": [
+        "isaac",
+        "local"
+      ],
+      "requires": [
+        "live"
+      ],
+      "description": "Change every security camera's sensor preset, horizontal field of view or mount height, live: the cameras are placed and aimed again for the new lens exactly as a fresh export would, and their coverage numbers recomputed (returned before/after). In Isaac the view updates in place and a picture comes back. Takes seconds (the first change on a scene up to ~40 s). Applies to all cameras: these are scene-wide settings.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "sensor": {
+            "type": "string",
+            "description": "sensor preset key (list_settings shows the choices)"
+          },
+          "fov": {
+            "type": "number",
+            "description": "horizontal field of view, degrees (varifocal presets only)"
+          },
+          "height": {
+            "type": "number",
+            "description": "mount height, metres"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_time_of_day",
+      "backends": [
+        "isaac",
+        "local"
+      ],
+      "requires": [
+        "live"
+      ],
+      "description": "Change the time, date, weather or night lights live: rewrites only the lighting (sun, sky image, moon, exposure, the night lights' level) exactly as a fresh export at those settings would; Isaac updates the open layers in place, no reload, and a picture comes back. Takes a second or two.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "hour": {
+            "type": "number",
+            "description": "local clock time, hours (20.25 = 8:15 PM)"
+          },
+          "month": {
+            "type": "integer"
+          },
+          "day": {
+            "type": "integer"
+          },
+          "cloud_cover": {
+            "type": "number",
+            "description": "0 clear to 1 overcast"
+          },
+          "night_lights": {
+            "type": "number",
+            "description": "after dark: 0 no lights ... 1 every light on"
+          },
+          "at": {
+            "type": "string",
+            "enum": [
+              "sunrise",
+              "noon",
+              "sunset",
+              "dusk",
+              "night"
+            ],
+            "description": "a named time on the scene's date, worked out from the sun (dusk: sun 2\u00b0 below the horizon, lights coming on; night: 12\u00b0 below, dark sky, lights on). Use instead of hour."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "set_visible",
+      "backends": [
+        "isaac"
+      ],
+      "description": "Show or hide a group in Isaac Sim's live scene (the files don't change).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "enum": [
+              "traffic",
+              "people",
+              "parked_cars",
+              "trees",
+              "surroundings"
+            ]
+          },
+          "visible": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "group",
+          "visible"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "fly",
+      "backends": [
+        "isaac"
+      ],
+      "description": "Fly a free camera through waypoints (metres, Z up; street level is z about 0, a drone view about 15-40) in Isaac Sim, then return a picture of the last view. Get positions from list_cameras / describe_camera (camera and lot positions).",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "waypoints": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "minItems": 2
+          },
+          "seconds_per_leg": {
+            "type": "number",
+            "description": "default 3"
+          }
+        },
+        "required": [
+          "waypoints"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

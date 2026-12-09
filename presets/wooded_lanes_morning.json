@@ -1,0 +1,27 @@
+{
+  "description": "Lanes through the woods: three looping blocks and a crescent (seed 6) of curbless lanes with no sidewalks at all, stone walls along half of them, a street tree at every spot, up to four trees per lawn and woods from 12 m behind each house, the ring round the map fully wooded. Tudors and stone colonials in dark finishes. A May morning, 8 am, low sun through the canopy.",
+  "seed": 6,
+  "road_network": "postwar",
+  "settings": {
+    "home_density": 0.85,
+    "style_weight_stone_colonial": 2.0,
+    "style_weight_tudor_revival": 3.0,
+    "style_weight_clapboard_colonial": 1.0,
+    "style_weight_stone_ranch": 0.5,
+    "house_tone": -0.4,
+    "sidewalk_share": 0.0,
+    "curbless_share": 1.0,
+    "stone_wall_share": 0.5,
+    "street_tree_share": 1.0,
+    "yard_trees_max": 4,
+    "woods_spacing": 4.5,
+    "parkland_spacing": 10.0,
+    "back_woods_depth": 12.0,
+    "ring_tree_cover": 1.0,
+    "moving_cars": 4,
+    "walkers": 10,
+    "month": 5,
+    "day": 20,
+    "hour": 8.0
+  }
+}

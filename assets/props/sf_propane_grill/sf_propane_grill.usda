@@ -1,0 +1,112 @@
+#usda 1.0
+(
+    defaultPrim = "Prop"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Prop" (
+    prepend payload = @./geom.usdc@</Prop>
+)
+{
+    def Scope "Looks"
+    {
+        def Material "Material_001"
+        {
+            token outputs:surface.connect = </Prop/Looks/Material_001/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0, 0, 0)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.901274
+                token outputs:surface
+            }
+        }
+
+        def Material "Material_007"
+        {
+            token outputs:surface.connect = </Prop/Looks/Material_007/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.114937, 0.114937, 0.114937)
+                float inputs:metallic = 0.862745
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "Material_009"
+        {
+            token outputs:surface.connect = </Prop/Looks/Material_009/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0, 0, 0)
+                float inputs:metallic = 0.862745
+                float inputs:roughness = 0.8
+                token outputs:surface
+            }
+        }
+
+        def Material "Material_010"
+        {
+            token outputs:surface.connect = </Prop/Looks/Material_010/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1, 1, 1)
+                float inputs:metallic = 1
+                float inputs:roughness = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "Material_011"
+        {
+            token outputs:surface.connect = </Prop/Looks/Material_011/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (1, 1, 1)
+                float inputs:metallic = 1
+                float inputs:roughness = 1
+                token outputs:surface
+            }
+        }
+
+        def Material "Material_013"
+        {
+            token outputs:surface.connect = </Prop/Looks/Material_013/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.174114, 0.174114, 0.174114)
+                float inputs:metallic = 0
+                float inputs:roughness = 1
+                token outputs:surface
+            }
+        }
+    }
+
+    def Cube "Collider" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+        uniform token purpose = "guide"
+        double size = 1
+        token visibility = "invisible"
+        float3 xformOp:scale = (2.4114568, 4.301791, 4.156089)
+        double3 xformOp:translate = (0, 0, 2.0780443441114094)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}
+

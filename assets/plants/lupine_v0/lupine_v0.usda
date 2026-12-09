@@ -1,0 +1,1103 @@
+#usda 1.0
+(
+    defaultPrim = "Plant"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Plant" (
+    prepend payload = @./geom.usdc@</Plant>
+)
+{
+    def Scope "Looks"
+    {
+        def Material "Lupin_pet_D_01"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01_blue"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01_blue/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01_blue/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01_blue.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01_blue/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01_purple"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01_purple/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01_purple/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01_purple.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01_purple/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01a"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01a/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01a/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01a.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01a/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01a_blue"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01a_blue/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01a_blue/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01a_blue.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01a_blue/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01a_purple"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01a_purple/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01a_purple/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01a_purple.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01a_purple/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01b"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01b/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01b/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01b.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01b/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01b_blue"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01b_blue/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01b_blue/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01b_blue.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01b_blue/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01b_purple"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01b_purple/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01b_purple/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01b_purple.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01b_purple/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01c"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01c/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01c/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01c.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01c/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01c_blue"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01c_blue/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01c_blue/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01c_blue.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01c_blue/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01c_purple"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01c_purple/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01c_purple/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01c_purple.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01c_purple/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01d"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01d/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01d/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01d.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01d/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01e"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01e/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01e/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01e.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01e/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01f"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01f/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01f/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01f.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01f/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_D_01g"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_D_01g/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_D_01g/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_D_01g.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_D_01g/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_U_01"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_U_01/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_U_01/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8608757
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_U_01.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_U_01/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_U_01_a_blue"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_U_01_a_blue/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_U_01_a_blue/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8608757
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_U_01_a_blue.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_U_01_a_blue/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_U_01_blue"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_U_01_blue/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_U_01_blue/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8608757
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_U_01_blue.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_U_01_blue/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_U_01_purple"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_U_01_purple/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_U_01_purple/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8608757
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_U_01_purple.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_U_01_purple/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_U_01a"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_U_01a/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_U_01a/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8608757
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_U_01a.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_U_01a/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupin_pet_U_01a_purple"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupin_pet_U_01a_purple/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupin_pet_U_01a_purple/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupin_pet_U_01a_purple.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupin_pet_U_01a_purple/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupinus_bloom__stalk_01"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupinus_bloom__stalk_01/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupinus_bloom__stalk_01/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupinus_bloom__stalk_01.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupinus_bloom__stalk_01/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupinus_leaf_stalk_01"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupinus_leaf_stalk_01/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupinus_leaf_stalk_01/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupinus_leaf_stalk_01.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupinus_leaf_stalk_01/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupinus_leaf_stalk_02"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupinus_leaf_stalk_02/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupinus_leaf_stalk_02/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupinus_leaf_stalk_02.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupinus_leaf_stalk_02/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupinus_leaf_stalk_03"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupinus_leaf_stalk_03/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupinus_leaf_stalk_03/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupinus_leaf_stalk_03.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupinus_leaf_stalk_03/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupinus_leaf_stalk_04"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupinus_leaf_stalk_04/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupinus_leaf_stalk_04/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupinus_leaf_stalk_04.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupinus_leaf_stalk_04/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupinus_leaf_stalk_05"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupinus_leaf_stalk_05/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupinus_leaf_stalk_05/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupinus_leaf_stalk_05.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupinus_leaf_stalk_05/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupinus_leaflet_01"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupinus_leaflet_01/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupinus_leaflet_01/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.86887914
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupinus_leaflet_01.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupinus_leaflet_01/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupinus_leaflet_02"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupinus_leaflet_02/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupinus_leaflet_02/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.86887914
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupinus_leaflet_02.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupinus_leaflet_02/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupinus_leaflet_03"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupinus_leaflet_03/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupinus_leaflet_03/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.86887914
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupinus_leaflet_03.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupinus_leaflet_03/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupinus_leaflet_04"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupinus_leaflet_04/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupinus_leaflet_04/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.86887914
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupinus_leaflet_04.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupinus_leaflet_04/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupinus_leaflet_05"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupinus_leaflet_05/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupinus_leaflet_05/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.86887914
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupinus_leaflet_05.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupinus_leaflet_05/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Lupinus_stalk_01"
+        {
+            token outputs:surface.connect = </Plant/Looks/Lupinus_stalk_01/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Lupinus_stalk_01/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.8593146
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Lupinus_stalk_01.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Lupinus_stalk_01/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+    }
+}
+

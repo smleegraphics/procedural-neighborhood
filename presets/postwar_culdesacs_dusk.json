@@ -1,0 +1,33 @@
+{
+  "description": "Postwar cul-de-sacs and a loop (seed 21): ranches with some clapboard colonials lined up at even setbacks, curbless lanes with almost no sidewalks, sparse planting, kids' hoops and play sets, people out walking. A late-September evening, 6:24 pm, the sun 6 degrees up in the west: warm light, long shadows.",
+  "seed": 21,
+  "road_network": "postwar",
+  "settings": {
+    "home_density": 1.15,
+    "setback_min": 9.0,
+    "setback_max": 11.0,
+    "setback_jitter": 0.3,
+    "house_width_min": 13.0,
+    "house_width_max": 19.0,
+    "house_depth_min": 8.0,
+    "house_depth_max": 11.0,
+    "style_weight_stone_colonial": 0.5,
+    "style_weight_tudor_revival": 0.0,
+    "style_weight_clapboard_colonial": 2.0,
+    "style_weight_stone_ranch": 4.0,
+    "sidewalk_share": 0.1,
+    "curbless_share": 0.7,
+    "stone_wall_share": 0.0,
+    "hoop_share": 0.35,
+    "play_set_share": 0.4,
+    "drive_lamp_share": 0.5,
+    "street_tree_share": 0.3,
+    "yard_trees_max": 1,
+    "back_woods_depth": 60.0,
+    "ring_tree_cover": 0.4,
+    "walkers": 28,
+    "month": 9,
+    "day": 22,
+    "hour": 18.4
+  }
+}

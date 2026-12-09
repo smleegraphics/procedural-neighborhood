@@ -1,0 +1,123 @@
+#usda 1.0
+(
+    defaultPrim = "Person"
+    metersPerUnit = 1
+    timeCodesPerSecond = 60
+    upAxis = "Z"
+)
+
+def Xform "Person" (
+    variants = {
+        string rig = "posed"
+    }
+    prepend variantSets = "rig"
+)
+{
+    def Scope "Looks"
+    {
+        def Material "Body"
+        {
+            token outputs:surface.connect = </Person/Looks/Body/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Person/Looks/Body/Color.outputs:rgb>
+                float inputs:roughness = 0.7
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./textures/cf001_body_color.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Person/Looks/Body/St.outputs:result>
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Head"
+        {
+            token outputs:surface.connect = </Person/Looks/Head/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Person/Looks/Head/Color.outputs:rgb>
+                float inputs:roughness = 0.7
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./textures/cf001_head_color.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Person/Looks/Head/St.outputs:result>
+                float3 outputs:rgb
+            }
+        }
+    }
+
+    def Capsule "Collider" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        uniform token axis = "Z"
+        float3[] extent = [(-0.25, -0.25, -0.69562554), (0.25, 0.25, 0.69562554)]
+        double height = 0.8912511169910431
+        uniform token purpose = "guide"
+        double radius = 0.25
+        double3 xformOp:translate = (0, 0, 0.6956255584955215)
+        uniform token[] xformOpOrder = ["xformOp:translate"]
+    }
+    variantSet "rig" = {
+        "posed" (
+            prepend payload = @./posed.usdc@</Person>
+        ) {
+
+        }
+        "skinned" (
+            prepend payload = @./skel.usdc@</Person>
+        ) {
+            def SkelAnimation "Anim" (
+                clips = {
+                    dictionary default = {
+                        double2[] active = [(0, 0)]
+                        asset[] assetPaths = [@./walk.usdc@, @./idle.usdc@]
+                        string primPath = "/Clip"
+                        double2[] times = [(0, 0), (72, 72)]
+                    }
+                }
+            )
+            {
+                uniform token[] joints = ["Bip02_Pelvis", "Bip02_Pelvis/Bip02_Spine", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1", "Bip02_Pelvis/Bip02_Spine/Bip02_R_Thigh", "Bip02_Pelvis/Bip02_Spine/Bip02_L_Thigh", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2", "Bip02_Pelvis/Bip02_Spine/Bip02_R_Thigh/Bip02_R_Calf", "Bip02_Pelvis/Bip02_Spine/Bip02_L_Thigh/Bip02_L_Calf", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck", "Bip02_Pelvis/Bip02_Spine/Bip02_R_Thigh/Bip02_R_Calf/Bip02_R_Foot", "Bip02_Pelvis/Bip02_Spine/Bip02_L_Thigh/Bip02_L_Calf/Bip02_L_Foot", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head", "Bip02_Pelvis/Bip02_Spine/Bip02_R_Thigh/Bip02_R_Calf/Bip02_R_Foot/Bip02_R_Toe0", "Bip02_Pelvis/Bip02_Spine/Bip02_L_Thigh/Bip02_L_Calf/Bip02_L_Foot/Bip02_L_Toe0", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_MJaw", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_RCaninus", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_RMouthCorner", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_MNose", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_ROuterEyebrow", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_RCheek", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_RMasseter", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_MUpperLip", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_RUpperlip", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_RInnerEyebrow", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_MMiddleEyebrow", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_REyeBlinkBottom", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_REye", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_REyeBlinkTop", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_LMouthCorner", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_LCaninus", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_LOuterEyebrow", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_LCheek", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_LMasseter", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_LUpperlip", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_LInnerEyebrow", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_LEyeBlinkBottom", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_LEye", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_LEyeBlinkTop", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_MJaw/Bip02_RMouthBottom", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_MJaw/Bip02_MBottomLip", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_MJaw/Bip02_MTongue", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_Head/Bip02_MJaw/Bip02_LMouthBottom", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger2", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger4", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger1", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger3", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger0", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger2", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger4", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger1", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger3", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger0", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger2/Bip02_R_Finger21", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger4/Bip02_R_Finger41", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger1/Bip02_R_Finger11", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger3/Bip02_R_Finger31", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger0/Bip02_R_Finger01", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger2/Bip02_L_Finger21", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger4/Bip02_L_Finger41", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger1/Bip02_L_Finger11", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger3/Bip02_L_Finger31", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger0/Bip02_L_Finger01", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger2/Bip02_R_Finger21/Bip02_R_Finger22", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger4/Bip02_R_Finger41/Bip02_R_Finger42", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger1/Bip02_R_Finger11/Bip02_R_Finger12", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger3/Bip02_R_Finger31/Bip02_R_Finger32", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_R_Clavicle/Bip02_R_UpperArm/Bip02_R_Forearm/Bip02_R_Hand/Bip02_R_Finger0/Bip02_R_Finger01/Bip02_R_Finger02", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger2/Bip02_L_Finger21/Bip02_L_Finger22", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger4/Bip02_L_Finger41/Bip02_L_Finger42", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger1/Bip02_L_Finger11/Bip02_L_Finger12", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger3/Bip02_L_Finger31/Bip02_L_Finger32", "Bip02_Pelvis/Bip02_Spine/Bip02_Spine1/Bip02_Spine2/Bip02_Neck/Bip02_L_Clavicle/Bip02_L_UpperArm/Bip02_L_Forearm/Bip02_L_Hand/Bip02_L_Finger0/Bip02_L_Finger01/Bip02_L_Finger02"]
+                half3[] scales = [(1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1), (1, 1, 1)]
+            }
+
+            over "Skel" (
+                prepend apiSchemas = ["SkelBindingAPI"]
+            )
+            {
+                rel skel:animationSource = </Person/Anim>
+            }
+
+        }
+    }
+}
+

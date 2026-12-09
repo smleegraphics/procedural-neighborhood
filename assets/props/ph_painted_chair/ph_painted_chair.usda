@@ -1,0 +1,95 @@
+#usda 1.0
+(
+    defaultPrim = "Prop"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Prop" (
+    prepend payload = @./geom.usdc@</Prop>
+)
+{
+    def Scope "Looks"
+    {
+        def Material "painted_wooden_chair_01"
+        {
+            token outputs:surface.connect = </Prop/Looks/painted_wooden_chair_01/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Prop/Looks/painted_wooden_chair_01/Color.outputs:rgb>
+                float inputs:metallic.connect = </Prop/Looks/painted_wooden_chair_01/Rough.outputs:b>
+                normal3f inputs:normal.connect = </Prop/Looks/painted_wooden_chair_01/Normal.outputs:rgb>
+                float inputs:roughness.connect = </Prop/Looks/painted_wooden_chair_01/Rough.outputs:g>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/ph_painted_chair/painted_wooden_chair_01_diff_1k_neutral.jpg@
+                float4 inputs:scale.connect = </Prop/Looks/painted_wooden_chair_01/Finish.outputs:result>
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Prop/Looks/painted_wooden_chair_01/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "UsdPrimvarReader_float4"
+                float4 inputs:fallback = (0.6666667, 0.6666667, 0.6666667, 1)
+                string inputs:varname = "finish"
+                float4 outputs:result
+            }
+
+            def Shader "Normal"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (-1, -1, -1, 0)
+                asset inputs:file = @../textures/ph_painted_chair/painted_wooden_chair_01_nor_gl_1k.jpg@
+                float4 inputs:scale = (2, 2, 2, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/painted_wooden_chair_01/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+
+            def Shader "Rough"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/ph_painted_chair/painted_wooden_chair_01_arm_1k.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Prop/Looks/painted_wooden_chair_01/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float outputs:b
+                float outputs:g
+            }
+        }
+    }
+
+    def Cube "Collider" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+        uniform token purpose = "guide"
+        double size = 1
+        token visibility = "invisible"
+        float3 xformOp:scale = (0.5398242, 0.43175143, 0.9564821)
+        double3 xformOp:translate = (0, 0, 0.4782410677871667)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}
+

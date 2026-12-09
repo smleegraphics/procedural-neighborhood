@@ -1,0 +1,26 @@
+# (b) Ours: agent + Houdini on the Mac; Isaac Sim in the NGC container on a rented GPU box.
+# Before starting: ssh -o ControlMaster=no -o ControlPath=none -N -L 8899:127.0.0.1:8899 isaac-s2-gcp
+#   (the extension listens on the box's loopback; without the two -o the tunnel rides Brev's shared ssh
+#   connection and dies with it)
+[scenes]
+dir = "out"
+
+[generator]
+backend = "hython"
+hython = "/Applications/Houdini/Houdini20.5.684/Frameworks/Houdini.framework/Versions/Current/Resources/bin/hython"
+
+[isaac]
+backend = "kit"
+host = "127.0.0.1"                     # the tunnel's local end
+port = 8899
+load_timeout_s = 600                   # first open of a new scene compiles MaterialX (~80 s per new graph)
+hang_after_s = 90
+# Restart the container with the scene opened by the extension at startup (script on the GPU box).
+restart_cmd = "ssh isaac-s2-gcp 'bash ~/isaac/repo/isaac/gpu/agent_restart.sh {scene}'"
+restart_wait_s = 300
+
+[sync]
+mode = "rsync"
+remote = "isaac-s2-gcp"
+remote_dir = "/home/ubuntu/isaac/scenes"   # on the box
+isaac_dir = "/work/scenes"                 # the same folder inside the container (-v ~/isaac:/work)

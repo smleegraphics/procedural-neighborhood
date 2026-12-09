@@ -1,0 +1,239 @@
+#usda 1.0
+(
+    defaultPrim = "Body"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Body" (
+    prepend payload = @./body.usdc@</Body>
+)
+{
+    def Scope "Looks"
+    {
+        def Material "Glass"
+        {
+            token outputs:surface.connect = </Body/Looks/Glass/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.04, 0.05, 0.06)
+                float inputs:metallic = 0
+                float inputs:opacity = 0.35
+                float inputs:roughness = 0.05
+                token outputs:surface
+            }
+        }
+
+        def Material "Optics"
+        {
+            token outputs:surface.connect = </Body/Looks/Optics/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Body/Looks/Optics/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.1
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/generic-passenger-car-pack/lights.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Body/Looks/Optics/St.outputs:result>
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Paint"
+        {
+            token outputs:surface.connect = </Body/Looks/Paint/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Body/Looks/Paint/Color.outputs:rgb>
+                float inputs:metallic.connect = </Body/Looks/Paint/Metallic.outputs:r>
+                float inputs:roughness.connect = </Body/Looks/Paint/Roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/generic-passenger-car-pack/SedanYellow_paint.jpg@
+                float4 inputs:scale.connect = </Body/Looks/Paint/Paint.outputs:result>
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Body/Looks/Paint/St.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "Paint"
+            {
+                uniform token info:id = "UsdPrimvarReader_float4"
+                float4 inputs:fallback = (0.6, 0.6, 0.6, 1)
+                string inputs:varname = "paint"
+                float4 outputs:result
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (1, 1, 1, 0)
+                asset inputs:file = @../textures/generic-passenger-car-pack/Sedan_Glossiness.jpg@
+                float4 inputs:scale = (-1, -1, -1, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Body/Looks/Paint/St.outputs:result>
+                float outputs:r
+            }
+
+            def Shader "Metallic"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/generic-passenger-car-pack/Sedan_Metallic.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Body/Looks/Paint/St.outputs:result>
+                float outputs:r
+            }
+        }
+
+        def Material "Trim"
+        {
+            token outputs:surface.connect = </Body/Looks/Trim/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Body/Looks/Trim/Color.outputs:rgb>
+                float inputs:metallic.connect = </Body/Looks/Trim/Metallic.outputs:r>
+                float inputs:roughness.connect = </Body/Looks/Trim/Roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/generic-passenger-car-pack/SedanYellow.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Body/Looks/Trim/St.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (1, 1, 1, 0)
+                asset inputs:file = @../textures/generic-passenger-car-pack/Sedan_Glossiness.jpg@
+                float4 inputs:scale = (-1, -1, -1, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Body/Looks/Trim/St.outputs:result>
+                float outputs:r
+            }
+
+            def Shader "Metallic"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/generic-passenger-car-pack/Sedan_Metallic.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Body/Looks/Trim/St.outputs:result>
+                float outputs:r
+            }
+        }
+    }
+
+    def Cube "Collider" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+        uniform token purpose = "guide"
+        double size = 1
+        float3 xformOp:scale = (4.7006273, 2.2257366, 1.4486854)
+        double3 xformOp:translate = (-0.013908957084068696, -0.0013646232927253532, 0.7243426725483224)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}
+
+def Xform "Wheel" (
+    prepend payload = @./wheel.usdc@</Wheel>
+)
+{
+    def Scope "Looks"
+    {
+        def Material "Wheel_wheel"
+        {
+            token outputs:surface.connect = </Wheel/Looks/Wheel_wheel/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Wheel/Looks/Wheel_wheel/Color.outputs:rgb>
+                float inputs:metallic.connect = </Wheel/Looks/Wheel_wheel/Metallic.outputs:r>
+                float inputs:roughness.connect = </Wheel/Looks/Wheel_wheel/Roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/generic-passenger-car-pack/Wheel_A_Diffuse.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Wheel/Looks/Wheel_wheel/St.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                float4 inputs:bias = (1, 1, 1, 0)
+                asset inputs:file = @../textures/generic-passenger-car-pack/Wheel_A_Glossiness.jpg@
+                float4 inputs:scale = (-1, -1, -1, 1)
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Wheel/Looks/Wheel_wheel/St.outputs:result>
+                float outputs:r
+            }
+
+            def Shader "Metallic"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/generic-passenger-car-pack/Wheel_A_Metallic.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Wheel/Looks/Wheel_wheel/St.outputs:result>
+                float outputs:r
+            }
+        }
+    }
+}
+

@@ -1,0 +1,17 @@
+{
+  "description": "Curving crescents under a grey sky: seed 8 gives two crescent blocks, a loop and a park; all four styles in darker finishes, sidewalks on half the streets, stone walls on a third, many street trees. Fully overcast April late morning: no sun, no hard shadows.",
+  "seed": 8,
+  "road_network": "mainline",
+  "settings": {
+    "style_weight_stone_colonial": 1.5,
+    "style_weight_tudor_revival": 1.5,
+    "house_tone": -0.5,
+    "sidewalk_share": 0.5,
+    "stone_wall_share": 0.35,
+    "street_tree_share": 0.8,
+    "cloud_cover": 1.0,
+    "month": 4,
+    "day": 20,
+    "hour": 11.0
+  }
+}

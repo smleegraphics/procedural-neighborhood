@@ -1,0 +1,79 @@
+#usda 1.0
+(
+    defaultPrim = "Plant"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Plant" (
+    prepend payload = @./geom.usdc@</Plant>
+)
+{
+    def Scope "Looks"
+    {
+        def Material "Bark_mat"
+        {
+            token outputs:surface.connect = </Plant/Looks/Bark_mat/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Bark_mat/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 1
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Bark_mat.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Bark_mat/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Brunches_mat"
+        {
+            token outputs:surface.connect = </Plant/Looks/Brunches_mat/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Plant/Looks/Brunches_mat/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 1
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @./tex/Brunches_mat.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Plant/Looks/Brunches_mat/St.outputs:result>
+                token inputs:wrapS = "repeat"
+                token inputs:wrapT = "repeat"
+                float3 outputs:rgb
+            }
+        }
+    }
+}
+

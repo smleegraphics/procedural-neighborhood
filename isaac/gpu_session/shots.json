@@ -1,0 +1,30 @@
+{
+  "_doc": "Recording shots for the final video (docs/internal/GPU_SESSION_RUNBOOK.md, step f). session_runner.py --tasks open,shots renders each shot whose 'scene' matches the open scene as a PNG sequence under results/<launch>/shots/<id>/; assemble on the Mac with ffmpeg (runbook). eye/target are key lists in world metres (Z up), interpolated linearly over the shot; 'camera' instead uses an exported camera: a path suffix, or nearest:<Drive|FrontDoor|Back> = that lot camera nearest the street T. start_s = timeline seconds (cars and people move). Positions are seed 7 and are a FIRST GUESS from the plan: check them against look_overview.png from L1 and edit before the shots launch.",
+  "fps": 30,
+  "res": [1920, 1080],
+  "subframes": 4,
+  "shots": [
+    {"id": "01_aerial_push", "scene": "bryn_mawr_default", "seconds": 8, "start_s": 10,
+     "eye": [[-80, -320, 220], [60, -200, 120]], "target": [[60, -30, 0], [150, -30, 0]], "focal": 24,
+     "why": "opening: the whole neighbourhood, surroundings ring to the hills"},
+    {"id": "02_street_t", "scene": "bryn_mawr_default", "seconds": 8, "start_s": 20,
+     "eye": [[160.5, -60, 1.7], [160.5, -38, 1.7]], "target": [[160.5, 0, 1.5], [160.5, 20, 1.5]], "focal": 18,
+     "why": "street level at the arterial T: houses, yards, cars, walkers"},
+    {"id": "03_walkers_close", "scene": "bryn_mawr_default", "seconds": 5, "start_s": 20,
+     "eye": [[150, -40, 1.6]], "target": [[160.5, -31.7, 1.0]], "focal": 35,
+     "why": "people walking (only if step c passed; else cut or use the posed fallback wide)"},
+    {"id": "04_security_drive", "scene": "bryn_mawr_default", "seconds": 6, "start_s": 30, "camera": "nearest:Drive",
+     "why": "a security-camera view: what the scene is for"},
+    {"id": "05_security_frontdoor", "scene": "bryn_mawr_default", "seconds": 6, "start_s": 30, "camera": "nearest:FrontDoor",
+     "why": "second security view"},
+    {"id": "06_dusk_street", "scene": "st7_dusk", "seconds": 6, "start_s": 20,
+     "eye": [[160.5, -60, 1.7], [160.5, -45, 1.7]], "target": [[160.5, 0, 2.0], [160.5, 15, 2.0]], "focal": 18,
+     "why": "time of day: dusk"},
+    {"id": "07_night_street", "scene": "st7_night", "seconds": 6, "start_s": 20, "subframes": 8,
+     "eye": [[160.5, -60, 1.7], [160.5, -45, 1.7]], "target": [[160.5, 0, 2.0], [160.5, 15, 2.0]], "focal": 18,
+     "why": "night: window glow, streetlights, pools"},
+    {"id": "08_clouds_sky", "scene": "st7_clouds", "seconds": 5, "start_s": 0,
+     "eye": [[140, -60, 1.7]], "target": [[160, 40, 30]], "focal": 14,
+     "why": "cloudy sky dome over the street"}
+  ]
+}

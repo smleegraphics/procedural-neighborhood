@@ -1,0 +1,730 @@
+{
+ "models": [
+  {
+   "name": "ace11",
+   "car_class": "hatchback",
+   "file": "ace11/ace11.usda",
+   "files": [
+    "ace11/ace11.usda",
+    "ace11/body.usdc",
+    "ace11/wheel.usdc",
+    "textures/ace-11-low-poly-model/Carbadges_misc_U_dif.png",
+    "textures/ace-11-low-poly-model/Generic_bodymat_dif.jpg",
+    "textures/ace-11-low-poly-model/Numberplates_Misk_U_Dif.png",
+    "textures/ace-11-low-poly-model/RB1c_Tire_1k_Dif.jpg",
+    "textures/ace-11-low-poly-model/RB1c_Tire_1k_Met.jpg",
+    "textures/ace-11-low-poly-model/RB1c_Tire_1k_Rough.jpg",
+    "textures/ace-11-low-poly-model/UCB_BOTTOM_LT_DIF.jpg",
+    "textures/ace-11-low-poly-model/UCB_BOTTOM_LT_Met.jpg",
+    "textures/ace-11-low-poly-model/UCB_BOTTOM_LT_Rough.jpg",
+    "textures/ace-11-low-poly-model/UCB_Interiors_2_Dif.jpg",
+    "textures/ace-11-low-poly-model/UCB_Interiors_2_Met.jpg",
+    "textures/ace-11-low-poly-model/UCB_Interiors_2_Rough.jpg",
+    "textures/ace-11-low-poly-model/UCB_Lights_and_Glass_Dif.jpg"
+   ],
+   "body_tris": 14822,
+   "wheel_tris": 905,
+   "bounds_min": [
+    -2.0753,
+    -1.01,
+    -0.0
+   ],
+   "bounds_max": [
+    2.3037,
+    1.0106,
+    1.6268
+   ],
+   "hubs": {
+    "FL": [
+     1.37,
+     0.78,
+     0.32
+    ],
+    "FR": [
+     1.37,
+     -0.78,
+     0.32
+    ],
+    "RL": [
+     -1.37,
+     0.78,
+     0.32
+    ],
+    "RR": [
+     -1.37,
+     -0.78,
+     0.32
+    ]
+   },
+   "wheel_radius": 0.32,
+   "wheel_axis": [
+    -0.0038,
+    1.0,
+    0.0003
+   ],
+   "fit": {
+    "scale": 1.1393,
+    "y_scale": 0.9713,
+    "z_shift": -0.0192,
+    "wheel_scale": 1.075
+   },
+   "proportions": {
+    "length": -0.0376,
+    "height": 0.1457,
+    "track": 0.0,
+    "y_stretch": -0.0287,
+    "hub_height": 0.0599
+   },
+   "paint": "textured"
+  },
+  {
+   "name": "kiri10",
+   "car_class": "sedan",
+   "file": "kiri10/kiri10.usda",
+   "files": [
+    "kiri10/body.usdc",
+    "kiri10/kiri10.usda",
+    "kiri10/wheel.usdc",
+    "textures/kiri-10-low-poly-model/Carbadges_misc_U_dif.png",
+    "textures/kiri-10-low-poly-model/Generic_bodymat_dif.jpg",
+    "textures/kiri-10-low-poly-model/Numberplates_Misk_U_Dif.png",
+    "textures/kiri-10-low-poly-model/RB1c_Tire_1k_Dif.jpg",
+    "textures/kiri-10-low-poly-model/RB1c_Tire_1k_Met.jpg",
+    "textures/kiri-10-low-poly-model/RB1c_Tire_1k_Rough.jpg",
+    "textures/kiri-10-low-poly-model/UCB_BOTTOM_LT_DIF.jpg",
+    "textures/kiri-10-low-poly-model/UCB_BOTTOM_LT_Met.jpg",
+    "textures/kiri-10-low-poly-model/UCB_BOTTOM_LT_Rough.jpg",
+    "textures/kiri-10-low-poly-model/UCB_Interiors_2_Dif.jpg",
+    "textures/kiri-10-low-poly-model/UCB_Interiors_2_Met.jpg",
+    "textures/kiri-10-low-poly-model/UCB_Interiors_2_Rough.jpg",
+    "textures/kiri-10-low-poly-model/UCB_Lights_and_Glass_Dif.jpg"
+   ],
+   "body_tris": 9415,
+   "wheel_tris": 905,
+   "bounds_min": [
+    -2.3488,
+    -0.9637,
+    0.0
+   ],
+   "bounds_max": [
+    2.2072,
+    0.9634,
+    1.5658
+   ],
+   "hubs": {
+    "RR": [
+     -1.41,
+     -0.7892,
+     0.33
+    ],
+    "RL": [
+     -1.41,
+     0.7892,
+     0.33
+    ],
+    "FR": [
+     1.41,
+     -0.7892,
+     0.33
+    ],
+    "FL": [
+     1.41,
+     0.7892,
+     0.33
+    ]
+   },
+   "wheel_radius": 0.33,
+   "wheel_axis": [
+    -0.0038,
+    1.0,
+    0.0003
+   ],
+   "fit": {
+    "scale": 1.0453,
+    "y_scale": 1.08,
+    "z_shift": 0.0188,
+    "wheel_scale": 1.1086
+   },
+   "proportions": {
+    "length": -0.074,
+    "height": 0.0799,
+    "track": -0.0136,
+    "y_stretch": 0.08,
+    "hub_height": -0.057
+   },
+   "paint": "textured"
+  },
+  {
+   "name": "pack_hatchback",
+   "car_class": "hatchback",
+   "file": "pack_hatchback/pack_hatchback.usda",
+   "files": [
+    "pack_hatchback/body.usdc",
+    "pack_hatchback/pack_hatchback.usda",
+    "pack_hatchback/wheel.usdc",
+    "textures/generic-passenger-car-pack/HatchbackYellow.jpg",
+    "textures/generic-passenger-car-pack/HatchbackYellow_paint.jpg",
+    "textures/generic-passenger-car-pack/Hatchback_Glossiness.jpg",
+    "textures/generic-passenger-car-pack/Hatchback_Metallic.jpg",
+    "textures/generic-passenger-car-pack/lights.jpg",
+    "textures/generic-passenger-car-pack/wheel_B_Diffuse.jpg",
+    "textures/generic-passenger-car-pack/wheel_B_Glossiness.jpg",
+    "textures/generic-passenger-car-pack/wheel_B_Metallic.jpg"
+   ],
+   "body_tris": 4540,
+   "wheel_tris": 567,
+   "bounds_min": [
+    -2.2105,
+    -0.9845,
+    0.0
+   ],
+   "bounds_max": [
+    2.2991,
+    0.9816,
+    1.5196
+   ],
+   "hubs": {
+    "RR": [
+     -1.37,
+     -0.78,
+     0.32
+    ],
+    "RL": [
+     -1.37,
+     0.78,
+     0.32
+    ],
+    "FR": [
+     1.37,
+     -0.78,
+     0.32
+    ],
+    "FL": [
+     1.37,
+     0.78,
+     0.32
+    ]
+   },
+   "wheel_radius": 0.32,
+   "wheel_axis": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "fit": {
+    "scale": 1.0131,
+    "y_scale": 0.9905,
+    "z_shift": -0.0219,
+    "wheel_scale": 0.9481
+   },
+   "proportions": {
+    "length": -0.0089,
+    "height": 0.0701,
+    "track": 0.0,
+    "y_stretch": -0.0095,
+    "hub_height": 0.0685
+   },
+   "paint": "textured"
+  },
+  {
+   "name": "pack_minivan",
+   "car_class": "minivan",
+   "file": "pack_minivan/pack_minivan.usda",
+   "files": [
+    "pack_minivan/body.usdc",
+    "pack_minivan/pack_minivan.usda",
+    "pack_minivan/wheel.usdc",
+    "textures/generic-passenger-car-pack/MinivanRed.jpg",
+    "textures/generic-passenger-car-pack/MinivanRed_paint.jpg",
+    "textures/generic-passenger-car-pack/Minivan_Glossiness.jpg",
+    "textures/generic-passenger-car-pack/Minivan_Metallic.jpg",
+    "textures/generic-passenger-car-pack/lights.jpg",
+    "textures/generic-passenger-car-pack/wheel_D_Diffuse.jpg",
+    "textures/generic-passenger-car-pack/wheel_D_Glossiness.jpg",
+    "textures/generic-passenger-car-pack/wheel_D_Metallic.jpg"
+   ],
+   "body_tris": 4994,
+   "wheel_tris": 614,
+   "bounds_min": [
+    -2.5543,
+    -1.087,
+    -0.0
+   ],
+   "bounds_max": [
+    2.4115,
+    1.087,
+    1.9167
+   ],
+   "hubs": {
+    "RL": [
+     -1.53,
+     0.8177,
+     0.36
+    ],
+    "RR": [
+     -1.53,
+     -0.8177,
+     0.36
+    ],
+    "FL": [
+     1.53,
+     0.8177,
+     0.36
+    ],
+    "FR": [
+     1.53,
+     -0.8177,
+     0.36
+    ]
+   },
+   "wheel_radius": 0.36,
+   "wheel_axis": [
+    -0.0,
+    1.0,
+    0.0
+   ],
+   "fit": {
+    "scale": 0.9575,
+    "y_scale": 1.08,
+    "z_shift": 0.0174,
+    "wheel_scale": 1.0061
+   },
+   "proportions": {
+    "length": -0.0395,
+    "height": 0.1015,
+    "track": -0.038,
+    "y_stretch": 0.08,
+    "hub_height": -0.0483
+   },
+   "paint": "textured"
+  },
+  {
+   "name": "pack_pickup",
+   "car_class": "pickup",
+   "file": "pack_pickup/pack_pickup.usda",
+   "files": [
+    "pack_pickup/body.usdc",
+    "pack_pickup/pack_pickup.usda",
+    "pack_pickup/wheel.usdc",
+    "textures/generic-passenger-car-pack/PickupGreen.jpg",
+    "textures/generic-passenger-car-pack/PickupGreen_paint.jpg",
+    "textures/generic-passenger-car-pack/Pickup_Glossiness.jpg",
+    "textures/generic-passenger-car-pack/Pickup_Metallic.jpg",
+    "textures/generic-passenger-car-pack/lights.jpg",
+    "textures/generic-passenger-car-pack/wheel_E_Diffuse.jpg",
+    "textures/generic-passenger-car-pack/wheel_E_Glossiness.jpg",
+    "textures/generic-passenger-car-pack/wheel_E_Metallic.jpg"
+   ],
+   "body_tris": 4582,
+   "wheel_tris": 584,
+   "bounds_min": [
+    -3.1293,
+    -1.2119,
+    0.0
+   ],
+   "bounds_max": [
+    2.8547,
+    1.2119,
+    1.9268
+   ],
+   "hubs": {
+    "RR": [
+     -1.845,
+     -0.855,
+     0.4
+    ],
+    "RL": [
+     -1.845,
+     0.855,
+     0.4
+    ],
+    "FR": [
+     1.845,
+     -0.855,
+     0.4
+    ],
+    "FL": [
+     1.845,
+     0.855,
+     0.4
+    ]
+   },
+   "wheel_radius": 0.4,
+   "wheel_axis": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "fit": {
+    "scale": 1.0266,
+    "y_scale": 1.0148,
+    "z_shift": -0.0342,
+    "wheel_scale": 0.9457
+   },
+   "proportions": {
+    "length": 0.016,
+    "height": -0.0169,
+    "track": 0.0,
+    "y_stretch": 0.0148,
+    "hub_height": 0.0856
+   },
+   "paint": "textured"
+  },
+  {
+   "name": "pack_sedan",
+   "car_class": "sedan",
+   "file": "pack_sedan/pack_sedan.usda",
+   "files": [
+    "pack_sedan/body.usdc",
+    "pack_sedan/pack_sedan.usda",
+    "pack_sedan/wheel.usdc",
+    "textures/generic-passenger-car-pack/SedanYellow.jpg",
+    "textures/generic-passenger-car-pack/SedanYellow_paint.jpg",
+    "textures/generic-passenger-car-pack/Sedan_Glossiness.jpg",
+    "textures/generic-passenger-car-pack/Sedan_Metallic.jpg",
+    "textures/generic-passenger-car-pack/Wheel_A_Diffuse.jpg",
+    "textures/generic-passenger-car-pack/Wheel_A_Glossiness.jpg",
+    "textures/generic-passenger-car-pack/Wheel_A_Metallic.jpg",
+    "textures/generic-passenger-car-pack/lights.jpg"
+   ],
+   "body_tris": 4754,
+   "wheel_tris": 592,
+   "bounds_min": [
+    -2.3642,
+    -1.1142,
+    -0.0
+   ],
+   "bounds_max": [
+    2.3364,
+    1.1115,
+    1.4487
+   ],
+   "hubs": {
+    "RR": [
+     -1.4105,
+     -0.799,
+     0.3296
+    ],
+    "RL": [
+     -1.4095,
+     0.799,
+     0.3296
+    ],
+    "FL": [
+     1.4029,
+     0.801,
+     0.3311
+    ],
+    "FR": [
+     1.4171,
+     -0.801,
+     0.3296
+    ]
+   },
+   "wheel_radius": 0.33,
+   "wheel_axis": [
+    0.0007,
+    1.0,
+    -0.0
+   ],
+   "fit": {
+    "scale": 0.9583,
+    "y_scale": 1.0631,
+    "z_shift": 0.0014,
+    "wheel_scale": 0.9633
+   },
+   "proportions": {
+    "length": -0.0446,
+    "height": -0.0009,
+    "track": 0.0,
+    "y_stretch": 0.0631,
+    "hub_height": -0.0041
+   },
+   "paint": "textured"
+  },
+  {
+   "name": "pack_suv",
+   "car_class": "suv_large",
+   "file": "pack_suv/pack_suv.usda",
+   "files": [
+    "pack_suv/body.usdc",
+    "pack_suv/pack_suv.usda",
+    "pack_suv/wheel.usdc",
+    "textures/generic-passenger-car-pack/SUVBlack.jpg",
+    "textures/generic-passenger-car-pack/SUV_Glossiness.jpg",
+    "textures/generic-passenger-car-pack/SUV_Metallic.jpg",
+    "textures/generic-passenger-car-pack/lights.jpg",
+    "textures/generic-passenger-car-pack/wheel_E_Diffuse.jpg",
+    "textures/generic-passenger-car-pack/wheel_E_Glossiness.jpg",
+    "textures/generic-passenger-car-pack/wheel_E_Metallic.jpg"
+   ],
+   "body_tris": 5615,
+   "wheel_tris": 584,
+   "bounds_min": [
+    -2.4763,
+    -1.1654,
+    -0.0
+   ],
+   "bounds_max": [
+    2.3367,
+    1.1654,
+    1.7867
+   ],
+   "hubs": {
+    "RL": [
+     -1.425,
+     0.8222,
+     0.37
+    ],
+    "RR": [
+     -1.425,
+     -0.8222,
+     0.37
+    ],
+    "FL": [
+     1.425,
+     0.8222,
+     0.37
+    ],
+    "FR": [
+     1.425,
+     -0.8222,
+     0.37
+    ]
+   },
+   "wheel_radius": 0.37,
+   "wheel_axis": [
+    -0.0,
+    1.0,
+    -0.0
+   ],
+   "fit": {
+    "scale": 0.9276,
+    "y_scale": 1.08,
+    "z_shift": -0.0223,
+    "wheel_scale": 0.8748
+   },
+   "proportions": {
+    "length": -0.0277,
+    "height": 0.0328,
+    "track": -0.0094,
+    "y_stretch": 0.08,
+    "hub_height": 0.0603
+   },
+   "paint": "baked"
+  },
+  {
+   "name": "pack_wagon",
+   "car_class": "sedan",
+   "file": "pack_wagon/pack_wagon.usda",
+   "files": [
+    "pack_wagon/body.usdc",
+    "pack_wagon/pack_wagon.usda",
+    "pack_wagon/wheel.usdc",
+    "textures/generic-passenger-car-pack/WagonBlue.jpg",
+    "textures/generic-passenger-car-pack/WagonBlue_paint.jpg",
+    "textures/generic-passenger-car-pack/Wagon_Glossiness.jpg",
+    "textures/generic-passenger-car-pack/Wagon_Metallic.jpg",
+    "textures/generic-passenger-car-pack/Wheel_A_Diffuse.jpg",
+    "textures/generic-passenger-car-pack/Wheel_A_Glossiness.jpg",
+    "textures/generic-passenger-car-pack/Wheel_A_Metallic.jpg",
+    "textures/generic-passenger-car-pack/lights.jpg"
+   ],
+   "body_tris": 4614,
+   "wheel_tris": 592,
+   "bounds_min": [
+    -2.3666,
+    -1.1151,
+    0.0
+   ],
+   "bounds_max": [
+    2.3264,
+    1.1151,
+    1.4818
+   ],
+   "hubs": {
+    "RR": [
+     -1.41,
+     -0.8,
+     0.33
+    ],
+    "RL": [
+     -1.41,
+     0.8,
+     0.33
+    ],
+    "FR": [
+     1.41,
+     -0.8,
+     0.33
+    ],
+    "FL": [
+     1.41,
+     0.8,
+     0.33
+    ]
+   },
+   "wheel_radius": 0.33,
+   "wheel_axis": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "fit": {
+    "scale": 0.9516,
+    "y_scale": 1.068,
+    "z_shift": 0.004,
+    "wheel_scale": 0.9633
+   },
+   "proportions": {
+    "length": -0.0461,
+    "height": 0.0219,
+    "track": -0.0,
+    "y_stretch": 0.068,
+    "hub_height": -0.0122
+   },
+   "paint": "textured"
+  },
+  {
+   "name": "tucson15",
+   "car_class": "suv",
+   "file": "tucson15/tucson15.usda",
+   "files": [
+    "tucson15/body.usdc",
+    "tucson15/tucson15.usda",
+    "tucson15/wheel.usdc"
+   ],
+   "body_tris": 20968,
+   "wheel_tris": 1900,
+   "bounds_min": [
+    -2.2279,
+    -1.0785,
+    0.0
+   ],
+   "bounds_max": [
+    2.3327,
+    1.0785,
+    1.6716
+   ],
+   "hubs": {
+    "FR": [
+     1.345,
+     -0.8,
+     0.36
+    ],
+    "FL": [
+     1.345,
+     0.8,
+     0.36
+    ],
+    "RR": [
+     -1.345,
+     -0.8,
+     0.36
+    ],
+    "RL": [
+     -1.345,
+     0.8,
+     0.36
+    ]
+   },
+   "wheel_radius": 0.36,
+   "wheel_axis": [
+    0.0008,
+    1.0,
+    -0.002
+   ],
+   "fit": {
+    "scale": 1.0062,
+    "y_scale": 1.0307,
+    "z_shift": 0.0006,
+    "wheel_scale": 1.008
+   },
+   "proportions": {
+    "length": -0.0086,
+    "height": -0.0167,
+    "track": -0.0,
+    "y_stretch": 0.0307,
+    "hub_height": -0.0018
+   },
+   "paint": "flat"
+  },
+  {
+   "name": "urban10",
+   "car_class": "suv",
+   "file": "urban10/urban10.usda",
+   "files": [
+    "textures/urban-10-low-poly-model/Carbadges_misc_U_dif.png",
+    "textures/urban-10-low-poly-model/Generic_bodymat_dif.jpg",
+    "textures/urban-10-low-poly-model/Numberplates_Misk_U_Dif.png",
+    "textures/urban-10-low-poly-model/RB1c_Tire_1k_Dif.jpg",
+    "textures/urban-10-low-poly-model/RB1c_Tire_1k_Met.jpg",
+    "textures/urban-10-low-poly-model/RB1c_Tire_1k_Rough.jpg",
+    "textures/urban-10-low-poly-model/UCB_BOTTOM_LT_DIF.jpg",
+    "textures/urban-10-low-poly-model/UCB_BOTTOM_LT_Met.jpg",
+    "textures/urban-10-low-poly-model/UCB_BOTTOM_LT_Rough.jpg",
+    "textures/urban-10-low-poly-model/UCB_Interiors_2_Dif.jpg",
+    "textures/urban-10-low-poly-model/UCB_Interiors_2_Met.jpg",
+    "textures/urban-10-low-poly-model/UCB_Interiors_2_Rough.jpg",
+    "textures/urban-10-low-poly-model/UCB_Lights_and_Glass_Dif.jpg",
+    "urban10/body.usdc",
+    "urban10/urban10.usda",
+    "urban10/wheel.usdc"
+   ],
+   "body_tris": 12957,
+   "wheel_tris": 905,
+   "bounds_min": [
+    -2.182,
+    -1.0225,
+    -0.0
+   ],
+   "bounds_max": [
+    2.1354,
+    1.0227,
+    1.5608
+   ],
+   "hubs": {
+    "RL": [
+     -1.345,
+     0.78,
+     0.36
+    ],
+    "RR": [
+     -1.345,
+     -0.78,
+     0.36
+    ],
+    "FL": [
+     1.345,
+     0.78,
+     0.36
+    ],
+    "FR": [
+     1.345,
+     -0.78,
+     0.36
+    ]
+   },
+   "wheel_radius": 0.36,
+   "wheel_axis": [
+    -0.0038,
+    1.0,
+    0.0003
+   ],
+   "fit": {
+    "scale": 1.0059,
+    "y_scale": 1.08,
+    "z_shift": 0.0316,
+    "wheel_scale": 1.1027
+   },
+   "proportions": {
+    "length": -0.0614,
+    "height": -0.0819,
+    "track": -0.025,
+    "y_stretch": 0.08,
+    "hub_height": -0.0878
+   },
+   "paint": "textured"
+  }
+ ]
+}

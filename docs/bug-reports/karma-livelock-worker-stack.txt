@@ -1,0 +1,31 @@
+Thread_43734999
+thread_start [libsystem_pthread.dylib] + 8
+_pthread_start [libsystem_pthread.dylib] + 136
+UT_Thread::threadWrapper(void*) [libHoudiniUT.dylib] + 120
+BRAY_ThreadPool::Thread::threadRoutine(void*) [libHoudiniRAY.dylib] + 48
+tbb::interface7::internal::isolate_within_arena(tbb::interface7::internal::delegate_base&, long) [libtbb.dylib] + 92
+(anonymous namespace)::renderBucketThread(void*) [libHoudiniRAY.dylib] + 240
+BRAY_Renderer::renderBuckets() [libHoudiniRAY.dylib] + 2580
+BRAY_Scene::shadeSamples(UT_Array<BRAY_Ray>&, BRAY_BufferList&, BRAY_RayCounts&, bool (*)(void*), void*) const [libHoudiniRAY.dylib] + 14412
+BRAY_Shade::shadeRays(UT_Array<BRAY_Ray> const&, BRAY_Scene const&, BRAY_BufferList&, BRAY_RayCounts&) const [libHoudiniRAY.dylib] + 356
+BRAY_Shade::pathTrace(UT_Array<BRAY_Ray> const&, BRAY_Scene const&, BRAY_BufferList&, BRAY_RayCounts&, UT_ValArray<int>*, BRAY_ShadeInfoBuffer::RayLev
+directLight(UT_Array<BRAY_ShadeInfo>&, BRAY_LightSelBuffer&, BRAY_Scene const&, BRAY_BufferList&, BRAY_RayCounts&, bool, bool, BRAY_Shade const*) [lib
+BRAY_Light::directLightUniform(BRAY_Light const* const*, long long, UT_Array<BRAY_ShadeInfo>&, BRAY_Scene const&, BRAY_BufferList&, BRAY_RayCounts&, b
+BRAY_Light::illuminate<true, true, false>(UT_Array<BRAY_ShadeInfo> const&, UT_Array<BRAY_ShadeLight>&, BRAY_Scene const&, BRAY_Bounces const&, float, 
+BRAY_Light::illuminateNSamples<true, true, false>(UT_Array<BRAY_ShadeInfo> const&, UT_Array<BRAY_ShadeLight>&, BRAY_Scene const&, BRAY_Bounces const&,
+BRAY_Light::multiSample<false>(UT_Array<BRAY_ShadeLight>&, BRAY_Scene const&, BRAY_BufferList&, BRAY_RayCounts&, UT_Vector3T<float> const*, UT_Vector3
+BRAY_Light::shadow(BRAY_Scene const&, UT_Array<BRAY_ShadeLight>&, BRAY_RayCounts&, UT_Vector3T<float> const*, int, int, bool) const [libHoudiniRAY.dyl
+BRAY_Scene::doTrace<unsigned int>(UT_Array<BRAY_Ray> const&, BRAY_Screendoor*, BRAY_RayCounts*, unsigned int const&, bool, BRAY_BufferList*, UT_ValArr
+BRAY_Shade::shadeOpacity(UT_Array<BRAY_Ray> const&, BRAY_Scene const&, UT_Vector3T<float>*, UT_Vector3T<float>*, float*, bool, bool, BRAY_MicroArray<u
+BRAY_Shade::doShadeOpacity(UT_Array<BRAY_ShadeInfo>&, BRAY_Scene const&, bool) const [libHoudiniRAY.dylib] + 304
+(anonymous namespace)::surfaceShader<false>(BRAY_Scene const&, BRAY_Ray const&, bool) [libHoudiniRAY.dylib] + 384
+BRAY_VexMaterial::surfaceCode(int, BRAY_VexMaterial::Purpose) const [libHoudiniRAY.dylib] + 176
+UT_TaskExclusive<BRAY_VexMaterial::ShaderItem::ResolveTask>::execute(BRAY_VexMaterial::ShaderItem::ResolveTask&, bool, bool) [libHoudiniRAY.dylib] + 3
+TBBPROXY_TaskArenaExecute [libTBBPROXY.dylib] + 76
+tbb::interface7::internal::task_arena_base::internal_execute(tbb::interface7::internal::delegate_base&) const [libtbb.dylib] + 1248
+tbb::internal::custom_scheduler<tbb::internal::IntelSchedulerTraits>::local_wait_for_all(tbb::task&, tbb::task*) [libtbb.dylib] + 280
+tbb::internal::custom_scheduler<tbb::internal::IntelSchedulerTraits>::receive_or_steal_task(long&, long) [libtbb.dylib] + 536
+cthread_yield [libsystem_pthread.dylib] + 36
+swtch_pri [libsystem_kernel.dylib] + 8
+DYLD-STUB$$sched_yield [libtbb.dylib] + 0,4 [0x101278020,0x101278024]
+cthread_yield [libsystem_pthread.dylib] + 36

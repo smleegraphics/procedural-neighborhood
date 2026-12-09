@@ -1,0 +1,44 @@
+# Generated output (curated samples are force-added later)
+out/
+# Files the generator makes for a scene (sky images): content-named, rebuilt on demand (scene_assets.GENERATED)
+assets/generated/
+*.usdnc
+backup/
+*.hip.bak
+*_bak*.hip*
+
+# Houdini
+*.hipnc
+*.hdanc
+*.otlnc
+houdini/backup/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+dist/
+
+# Secrets and private material
+.env
+*.key
+*secret*
+*.pdf
+.claude/settings.local.json
+
+# OS
+.DS_Store
+
+# Local environments (made by scripts/setup.sh)
+.deps/
+
+# Downloaded reference data (scripts/analysis/compare_bryn_mawr.py)
+.cache/
+
+# Fetched third-party assets too big for git (scripts/assets/fetch_rocketbox.py; pinned in the .lock.json)
+assets/agents/rocketbox/
+
+# Per-checkout Houdini prefs for the hython that tests start (tests/houdini_run.py)
+.hython-prefs/
