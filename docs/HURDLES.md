@@ -712,3 +712,10 @@ them across processes; don't let one hang hold a whole capture.
 - **Root cause:** each instanceable tree root carried its own `leafTint` primvar. RTX shares an instanceable prototype's geometry only when nothing below the label differs per copy, so every tree got its own copy (~26 MB per oak). Labels don't break sharing.
 - **Fix (#117):** each tree's tint snaps to one of 4 looks per model (the random streams are unchanged). Each (model, look) is a class the trees reference, with the tint inside the shared model, and tree roots carry no primvar. Seed 7: 816 trees → 36 prototypes, all labelled. After: 3.9 GB in all, trees ~0.33 GB, the `tree` label on 10% of a frame, the trees unchanged side by side. The first open took 302 s against 126 s, likely a one-time shader compile for the new looks (unconfirmed).
 - **At scale:** per-instance variation belongs in a small set of shared variants, not in values on each instance. Measure GPU memory by layer in the target renderer early: the file sizes showed none of this.
+
+### Three Karma renders at once hung (Dec 8, website asset sheets)
+- **Problem:** three asset-sheet jobs ran side by side (`heavy.sh`, one husk each). All three stopped on one tile at about the same time and sat there 17–28 minutes, on tiles that take ~20 s each.
+- **Measured:** `sample` on a stuck husk showed its main thread asleep in `UTnap` inside `hdRender::render`, waiting for the render, with the worker threads idle in the work queue. Killed and run one at a time, every render finished in normal time (53 of them: tiles ~20 s, houses ~60 s; none hit a 3-minute cap).
+- **Root cause:** not found. Concurrency is the trigger; whether it is a render-licence wait or thread oversubscription wasn't tested.
+- **Fix (working rule):** render with Karma one husk at a time until the cause is understood, with a hard per-render timeout (`pr_media.render(timeout=…)`; its default, 30 minutes, is too long to notice a hang).
+- **At scale:** a farm needs a per-render timeout sized to the expected time and a check that it actually fires; a hung renderer looks like a slow one until something measures it.

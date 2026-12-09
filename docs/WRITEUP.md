@@ -1,6 +1,6 @@
 # Neighborhood Generator: write-up
 
-Repository: https://github.com/smleegraphics/neighborhood-generator
+Repository: https://github.com/smleegraphics/procedural-neighborhood
 
 > Dec 8, 2026. Every number below was measured on the code it describes; where a later change wasn't re-measured,
 > the text says so.
@@ -306,7 +306,23 @@ setbacks along a street vary by centimetres where real ones vary by metres.
 - **Curb ramps meet 1:12 only at verges of 3.25 m or more** (default 3.5; at 2.5 m they reach 1:6.7): the ramp
   spans the verge rather than being lengthened.
 - **Home Density gives fewer homes at the top of its range.** Seed 7, mainline, everything else default: 0.5 → 54
-  lots, 0.8 → 84, 1.0 → 90, 1.3 → 112, 1.6 → 95. Cause not yet investigated.
+  lots, 0.8 → 84, 1.0 → 90, 1.3 → 112, 1.6 → 95. Cause not yet investigated. Some values between fail the
+  export's checks on seed 7: 1.2 is refused before anything is written (a house's footprint outside its placed
+  rectangle, lot 66); 1.4 is written, then fails the scene check (one shoulder's area 0.10 m² off the manifest, against
+  a 0.08 m² tolerance), so the files are on disk but the command reports the failure. 1.0 and 1.3 pass. Other seeds not
+  measured.
+- **Props whose library bounds are smaller than their mesh**: `side_table` and `rural_mailbox` in
+  `assets/props/library.json` (seen when framing each prop from its bounds; not measured). Still to check: whether
+  placement or clearance uses these bounds.
+- **Umbrella pole and canopy can come from different models.** The yard picks the pole's model and the canopy's model
+  separately, so mismatched pairs ship (seed 7: lot 82 has a patio pole under a market canopy, lot 78 the reverse).
+  Both are white umbrellas at the same transform, so it is subtle. Fix: pick the umbrella model once and use its own
+  pole and canopy.
+- **A porch post can stand in front of the front door** (seed 7, lot 59), blocking the entrance. Seen in a render;
+  cause not yet investigated.
+- **A colonial's front can be bare while its sides have shutters** (seed 7, lot 40). By design: a front too narrow for
+  shuttered windows beside its door gets bare windows (`house_facades.py`), but next to shuttered sides it can read as
+  a mistake.
 - **Tree canopies read dark from below.** Leaves use UsdPreviewSurface, which can't transmit light, so a camera under
   a canopy sees leaf undersides lit only by sky through the gaps. Planned fix: a translucent leaf material (MDL
   thin-walled transmission) for leaves. Measurements in `docs/HURDLES.md`.

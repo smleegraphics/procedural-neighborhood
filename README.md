@@ -1,46 +1,60 @@
 # Neighborhood Generator
 
-Procedural Bryn Mawr-style suburban neighbourhoods from Houdini, as layered USD for NVIDIA Isaac Sim 6.0.
+I built this to generate suburban neighborhoods in the style of Bryn Mawr, Pennsylvania, from a few settings and a seed. It runs in Houdini 20.5 as a chain of HDAs and writes each neighborhood as layered USD that opens in NVIDIA Isaac Sim 6.0: streets, lots, houses, yards, trees, parked and moving cars, people walking, and 3 security cameras on every home.
 
-![Highlights: 15 s](docs/media/overview.gif)
+- Website (the quickest way to see it): https://smleegraphics.github.io/procedural-neighborhood/
+- Code: https://github.com/smleegraphics/procedural-neighborhood
 
-Full overview video (98 s, silent): [`docs/media/overview.mp4`](docs/media/overview.mp4)
+![A 15-second overview of the generator](docs/media/overview.gif)
 
-Repository: https://github.com/smleegraphics/neighborhood-generator
-
-Generates suburban neighbourhoods in the style of Bryn Mawr, Pennsylvania (streets, lots, houses, yards, trees,
-parked and moving cars, walking people, and three security cameras per home) from a few settings and a seed. It runs
-in Houdini 20.5 as a chain of HDAs and writes each neighbourhood as layered USD that loads in NVIDIA Isaac Sim 6.0.
-Twelve presets. What was built, how, results and known limits: [`docs/WRITEUP.md`](docs/WRITEUP.md).
-
-![A drive security camera in Isaac Sim 6.0: the bryn_mawr_default preset (seed 7), Oct 15, 3 PM](site/img/shots/hero.jpg)
+The full overview video is [`docs/media/overview.mp4`](docs/media/overview.mp4) (98 s, no sound).
 
 ## Quick start
-**1. Set up (macOS).** Needs Houdini 20.5.684 (Indie or higher), [uv](https://docs.astral.sh/uv/) and
-[Git LFS](https://git-lfs.com) (textures, models and the demo hip are LFS files: `git lfs install` before cloning, or
-`git lfs pull` after).
+
+You need a Mac with Houdini 20.5.684 (Indie or higher), [uv](https://docs.astral.sh/uv/) and [Git LFS](https://git-lfs.com). The textures, models and the demo hip are LFS files, so run `git lfs install` before cloning (or `git lfs pull` after).
+
+**1. Set up.**
 ```bash
 ./scripts/setup.sh   # test env (.venv), shapely for Houdini (.deps/hython), Houdini package file; then restart Houdini
 ```
-It ends by printing the Python, numpy and shapely versions from both environments; the two lines must match.
+It ends by printing the Python, numpy and shapely versions from both environments. The two lines should match.
 
-**2. Generate.** In Houdini: open `houdini/neighborhood.hiplc`, pick a preset or change settings on **NBHD Streets**,
-press **Cook Full Build**, then **Write USD** on **NBHD USD Export**. Headless (same nodes, identical files):
+**2. Generate.** In Houdini, open `houdini/neighborhood.hiplc`, pick a preset or change settings on **NBHD Streets**, press **Cook Full Build**, then **Write USD** on **NBHD USD Export**. Or run the same nodes headless, which writes the same files:
 ```bash
 HYTHON=/Applications/Houdini/Houdini20.5.684/Frameworks/Houdini.framework/Versions/Current/Resources/bin/hython
 $HYTHON -m neighborhood_houdini generate --list-presets
 $HYTHON -m neighborhood_houdini generate --preset wooded_lanes_morning -o out/wooded_lanes_morning
 $HYTHON -m neighborhood_houdini generate --seed 4 --road-network postwar --set hour=17 -o out/postwar_4
+$HYTHON -m neighborhood_houdini generate --set home_density=1.3 -o out/dense
 ```
-`--seed`, `--road-network` and `--set name=value` override a preset. Every export is checked and refuses to write a
-failing scene. To check a scene yourself (no Houdini needed): `PYTHONPATH=python .venv/bin/python -m neighborhood.usd_checks out/postwar_4`.
+`--seed`, `--road-network` and `--set name=value` override whatever the preset says. Each export checks the plan before writing and writes nothing if that fails. The headless run then checks the written USD, prints any problems and exits with an error. You can also run that check yourself, without Houdini:
+```bash
+PYTHONPATH=python .venv/bin/python -m neighborhood.usd_checks out/postwar_4
+```
 
-**3. Open in Isaac Sim 6.0.** Copy the output folder to the GPU machine as a whole (assets are referenced by relative
-path) and open its `scene.usda` (File → Open). To drive it live from a chat, see [Scene agent](#scene-agent).
+**3. Open it in Isaac Sim 6.0.** Copy the whole output folder to the GPU machine (assets are referenced by relative path) and open its `scene.usda` with File → Open.
 
-## Main controls
-All in `python/neighborhood/params.py` (85 settings, each with a range and a description; `neighborhood.params.schema()`
-gives them as JSON), settable with `--set`, in a preset or on the HDAs:
+## What you get
+
+One folder per scene. `scene.usda` (Z up, meters, 60 fps, default prim `/World`) stacks these layers:
+
+| Layer | Holds |
+|---|---|
+| `layout.usdc` | Roads, curbs, markings |
+| `homes.usdc` | Houses: the shells plus an instanced kit of windows, doors, shutters and coach lights |
+| `dressing.usdc` | Each lot's ground (drive, walk, lawns, beds), verges and open space; fences, walls, hedges, props, garden plants |
+| `vegetation.usdc` | Trees: each one labeled, sharing a few models |
+| `traffic.usdc` | Parked and moving cars |
+| `pedestrians.usdc` | People |
+| `security.usdc` | 3 cameras per home, with real sensor and lens presets |
+| `surroundings.usdc` | Past the map edge: ground to the horizon, roads running on, trees and houses, hills, haze |
+| `environment.usda` | Sun or moon, sky, exposure, night-light schedules |
+
+Next to them are `manifest.json` (the settings, the seed, what's on each lot, each camera's lens and coverage) and `assets/` (the textures and models the scene uses). Almost everything on the map has a semantic label (the garden-bed plants don't yet). Ground, roads, houses and boundaries are static colliders, and cars and people are kinematic bodies.
+
+## How it works
+
+There are 85 settings in `python/neighborhood/params.py`, each with a range and a description. You can set them with `--set`, in a preset, or on the HDAs. The main ones:
 
 | Control | Settings |
 |---|---|
@@ -52,86 +66,24 @@ gives them as JSON), settable with `--set`, in a preset or on the HDAs:
 | Security cameras | `camera_sensor`, `camera_fov`, `camera_height`, `camera_night_mode` |
 | Traffic and people | `moving_cars`, `walkers`, `cars_home_share` |
 
-**Presets** are saved settings in `presets/<name>.json`: a description, optionally a seed and road network, and any
-settings (unknown names and out-of-range values are refused). In Houdini: NBHD Streets → **Preset** → **Apply Preset**.
+The 12 presets in `presets/` are saved settings with a short description, and sometimes a seed and road network. In Houdini, pick one on NBHD Streets under **Preset** and press **Apply Preset**.
 
-**Live and structural settings.** Eight settings are *live* (time, date, clouds, night lights; camera sensor, field of
-view, height): changing one rewrites only the environment or security-camera files, so a running Isaac updates in
-seconds without Houdini (`python/neighborhood/live.py`; `tests/test_live.py` proves each by exporting twice). Every
-other setting is *structural*: generate again.
+8 of the settings are live: the time, date, clouds and night lights, plus the camera sensor, field of view and height. Changing one rewrites only the environment or security-camera layer, so a running Isaac scene updates in seconds without Houdini (`python/neighborhood/live.py`; `tests/test_live.py` exports twice to check each one). Every other setting changes the layout, so you generate again.
 
-## Outputs
-One folder per scene. `scene.usda` (Z-up, metres, 60 fps, default prim `/World`) sublayers:
+Each HDA makes its decisions in plain Python (`python/neighborhood/`), which I can test without Houdini, and uses Houdini nodes for the geometry. The website walks through the stages one at a time. For more depth:
 
-| Layer | Holds |
-|---|---|
-| `layout.usdc` | Roads, curbs, markings |
-| `homes.usdc` | Houses: shells plus an instanced kit (windows, doors, shutters, coach lights) |
-| `dressing.usdc` | Each lot's ground (drive, walk, lawns, beds), verges and open space; fences, walls, hedges, props, garden plants |
-| `vegetation.usdc` | Trees: one labelled, instanceable reference each; copies of a model with the same leaf tint share one prototype |
-| `traffic.usdc` | Parked and moving cars |
-| `pedestrians.usdc` | People |
-| `security.usdc` | Three cameras per home, with real sensor and lens presets |
-| `surroundings.usdc` | Past the map edge: ground to the horizon, roads running on, ring trees and houses, hills, haze |
-| `environment.usda` | Sun or moon, sky, exposure, night-light schedules |
-
-Plus `manifest.json` (settings, seed, per-lot contents, per-camera lens and coverage, counts) and `assets/` (the
-textures and models the scene uses). Heavy layers are binary `.usdc`; the root and the lights stay text. Every surface
-and object on the map carries a semantic label except the garden-bed plants; static colliders on ground, roads,
-houses and boundaries; kinematic bodies on cars and people.
-
-## Where everything lives
-```
-houdini/            the demo hip (neighborhood.hiplc) and the HDA chain (otls/), hip_overrides.json
-python/
-  neighborhood/         every decision, in plain Python: plan stages, USD authoring, checks (no Houdini needed)
-  neighborhood_houdini/ the Houdini side: HDA callbacks, Python SOPs, headless `generate`, the USD export
-  scene_agent/          the scene agent (Claude): tools, configs, fake Isaac for tests
-presets/            the twelve presets (JSON)
-assets/             third-party and generated models and textures (Git LFS); credits in ASSETS.md
-isaac/              the Isaac Sim extension the agent talks to (exts/), headless runner, GPU-session tooling
-agent/              agent tool list and the four machine setups (topologies/)
-scripts/
-  setup.sh, check_env.py, package.py, pr_media.py   setup, environment check, the reviewers' zip, Karma renders
-  edits/            idempotent HDA and hip edits (how every HDA change was made)
-  build/            one-off asset builds (cars, people, plants, props)
-  assets/           asset fetching, kit building and texture measuring
-  analysis/         layout digests, Bryn Mawr comparison, camera maps and calibration, previews
-  isaac/            Isaac probes and checks
-  site/             builds the project website's data
-  dev/              look-development stages
-site/               the project website (static HTML; open site/index.html)
-tests/              pytest: fast plan and USD tests, Houdini end-to-end exports, many-seed sweeps
-docs/               write-up, plan, research, hurdles, ideas; design/ notes, checks/, reports/, media/
-```
-
-## Docs
 | | |
 |---|---|
-| [`docs/WRITEUP.md`](docs/WRITEUP.md) | The write-up: what was built, how, hurdles, results, known limits, what's next |
-| [`ASSETS.md`](ASSETS.md) | Every third-party asset: source, licence, changes |
-| [`docs/PLAN.md`](docs/PLAN.md) | How it works in detail: the stages, the USD layout, the decision log |
-| [`docs/HURDLES.md`](docs/HURDLES.md) | The main hurdles, then every problem hit and how it was solved |
-| [`docs/RESEARCH.md`](docs/RESEARCH.md) | Prior work and sources behind each decision |
+| [`docs/WRITEUP.md`](docs/WRITEUP.md) | The write-up: what I built, how, results, known limits, what's next |
+| [`docs/PLAN.md`](docs/PLAN.md) | The stages, the USD layout and the decision log |
+| [`docs/HURDLES.md`](docs/HURDLES.md) | The main hurdles, then every problem I hit and how I solved it |
+| [`docs/RESEARCH.md`](docs/RESEARCH.md) | Prior work and the sources behind each decision |
 | [`docs/IDEAS.md`](docs/IDEAS.md) | Ideas parked for later |
-| [`docs/design/`](docs/design/) · [`docs/checks/`](docs/checks/) · [`docs/reports/`](docs/reports/) | Design notes per system; Isaac checks; the Dec 8 GPU-session report |
+| [`docs/design/`](docs/design/) · [`docs/checks/`](docs/checks/) · [`docs/reports/`](docs/reports/) | Design notes per system, Isaac checks, and the Dec 8 GPU-session report |
 
-## Tests
-```bash
-.venv/bin/python -m pytest -m "not houdini"   # fast suite: plan + USD checks, no Houdini (a few minutes)
-.venv/bin/python -m pytest -m houdini         # Houdini end-to-end exports (needs hython; slower)
-.venv/bin/python -m pytest -m sweep --sweep tests/test_mobility.py   # seeds 0–99 on every road network (~60 CPU-min)
-```
-Tests run on 4 workers by default (`pytest.ini`); `-n auto` uses every core, `-n 0` runs serially (for pdb). Houdini
-tests run the code of the checkout they live in (own prefs and package, `tests/houdini_run.py`). Run the sweep before
-merging any change to street, lot or mobility geometry: it catches the rare junction a handful of seeds can't.
+## Isaac Sim and the scene agent
 
-## Scene agent
-Talk to the neighbourhood: one Claude agent (model `claude-opus-5-5`) that generates scenes with Houdini and drives a
-live Isaac Sim scene, through one tool list (`agent/tools.json`). Its three parts (agent, Houdini, Isaac) can run on
-different machines; four setups are in `agent/topologies/` (one workstation; Mac + rented GPU; Isaac only; Houdini
-only). `python -m scene_agent status --config <file>` prints what runs where and which tools are off and why.
-Credentials are your own: `ant auth login` (or `ANTHROPIC_API_KEY`); nothing is stored in the repo.
+The scene agent is one Claude agent (model `claude-opus-5-5`) that can generate scenes with Houdini and change a running Isaac Sim scene, through one tool list (`agent/tools.json`). The agent, Houdini and Isaac can run on different machines, and `agent/topologies/` has 4 setups: one workstation, a Mac plus a rented GPU, Isaac only, and Houdini only. `python -m scene_agent status --config <file>` prints what runs where and which tools are off and why. You bring your own credentials (`ant auth login` or `ANTHROPIC_API_KEY`); nothing is stored in the repo.
 
 ```bash
 # On the GPU machine (Isaac Sim 6.0), streaming:
@@ -145,25 +97,53 @@ PYTHONPATH=python .venv/bin/python -m scene_agent chat --config agent/topologies
 # Rehearse on a Mac against a fake Isaac (no GPU, no model):
 PYTHONPATH=python .venv/bin/python -m scene_agent rehearse --config agent/topologies/mac_remote_isaac.toml --scene NAME
 ```
-Example prompts: "Pick a house with a backyard camera and tell me about its cameras." · "Show me the backyard one." ·
-"Hide the traffic and people." · "Switch to dusk." · "Give the cameras a wider lens." · "Fly down the main street
-toward the cul-de-sac." · "Make me a denser postwar cul-de-sac neighbourhood at dusk."
-Tested on the Mac against a fake Isaac that runs the extension's own channel code (`tests/test_scene_agent.py`); the
-live changes ran in Isaac Sim during the Dec 8 GPU session.
+
+Example prompts: "Pick a house with a backyard camera and tell me about its cameras.", "Switch to dusk.", "Give the cameras a wider lens.", "Make me a denser postwar cul-de-sac neighborhood at dusk." On the Mac I test it against a fake Isaac that runs the extension's own channel code (`tests/test_scene_agent.py`), and the live changes ran in Isaac Sim during the Dec 8 GPU session.
+
+## Tests
+
+```bash
+.venv/bin/python -m pytest -m "not houdini"   # fast suite: plan + USD checks, no Houdini (a few minutes)
+.venv/bin/python -m pytest -m houdini         # Houdini end-to-end exports (needs hython; slower)
+.venv/bin/python -m pytest -m sweep --sweep tests/test_mobility.py   # seeds 0-99 on every road network (~60 CPU-min)
+```
+Tests run on 4 workers by default (`pytest.ini`). Use `-n auto` for every core, or `-n 0` to run them one at a time (for pdb). The Houdini tests run the code of the checkout they live in (`tests/houdini_run.py`). Run the sweep before merging any change to street, lot or mobility geometry, because it can catch a rare junction that a handful of seeds usually misses.
+
+## Repo layout
+
+```
+houdini/            the demo hip (neighborhood.hiplc) and the HDAs (otls/), hip_overrides.json
+python/
+  neighborhood/         every decision, in plain Python: plan stages, USD authoring, checks (no Houdini needed)
+  neighborhood_houdini/ the Houdini side: HDA callbacks, Python SOPs, headless `generate`, the USD export
+  scene_agent/          the scene agent: tools, configs, a fake Isaac for tests
+presets/            the 12 presets (JSON)
+assets/             third-party and generated models and textures (Git LFS); credits in ASSETS.md
+isaac/              the Isaac Sim extension the agent talks to (exts/), headless runner, GPU-session tooling
+agent/              the agent's tool list and the 4 machine setups (topologies/)
+scripts/
+  setup.sh, check_env.py, package.py, pr_media.py   setup, environment check, the reviewers' zip, renders
+  edits/            repeatable HDA and hip edits (how every HDA change was made)
+  build/            asset builds (cars, people, plants, props)
+  assets/           asset fetching, kit building and texture measuring
+  analysis/         layout digests, Bryn Mawr comparison, camera maps and calibration, previews
+  isaac/            Isaac probes and checks
+  site/             builds the website's data
+  dev/              look-development stages
+site/               the website (static HTML; open site/index.html)
+tests/              pytest: fast plan and USD tests, Houdini end-to-end exports, many-seed sweeps
+docs/               write-up, plan, research, hurdles, ideas; design/ notes, checks/, reports/, media/
+```
 
 ## Packaging
+
 ```bash
 .venv/bin/python scripts/package.py --ref origin/main --out dist/neighborhood-generator.zip
 ```
-Builds the reviewers' zip from a committed ref (`git archive`, so nothing untracked reaches it), resolves Git LFS files
-from the local store, leaves out `docs/internal/`, `CLAUDE.md`, `.claude/`, secret-looking files, PDFs and build junk,
-then scans every file and fails on an LFS pointer, a credential-looking string or a hit from a deny list kept outside
-the repo (`--deny`, default `~/.config/nbhd-package-deny.txt`). A shipped hip must hold no absolute home path: save and
-close Houdini, then run `.venv/bin/python scripts/edits/neutral_hip_save.py`. `--with-scene out/seed_7` adds a
-pre-generated export.
+This builds the reviewers' zip from a committed ref (with `git archive`, so nothing untracked gets in) and fills in the Git LFS files from the local store. It leaves out `docs/internal/`, `CLAUDE.md`, `.claude/`, secret-looking files, PDFs and build junk, then scans every file and fails on an LFS pointer, a credential-looking string or a hit from a deny list kept outside the repo (`--deny`, default `~/.config/nbhd-package-deny.txt`). A shipped hip shouldn't hold an absolute home path, so save and close Houdini, then run `.venv/bin/python scripts/edits/neutral_hip_save.py`. `--with-scene out/seed_7` adds a pre-generated export.
 
-## Houdini Indie
-The scene files are Houdini Indie (`.hiplc`, `.hdalc`). SideFX says Indie files can't be used in a commercial pipeline
-and offers a one-time conversion when a studio first buys commercial licences
-([SideFX FAQ](https://www.sidefx.com/faq/studio/), [forum thread 217237](https://www.sidefx.com/forum/topic/217237/)).
-The hand-off format is the exported USD, which any USD tool reads, so a studio needs Houdini only to *regenerate*.
+## Credits and licenses
+
+The houses, the house kit, the trees and a few props are my own, built in Houdini. The rest come from Poly Haven and ambientCG (CC0), Sketchfab (CC BY 4.0) and Microsoft Rocketbox (MIT). [`ASSETS.md`](ASSETS.md) lists every third-party asset with its source, license and what I changed. The CC BY 4.0 credits there should travel with any copy.
+
+The scene files are Houdini Indie files (`.hiplc`, `.hdalc`). A studio on commercial Houdini would probably want them converted, and SideFX offers a one-time conversion of Indie files and HDAs when a studio first buys a perpetual Houdini FX or Core license ([SideFX FAQ](https://www.sidefx.com/faq/studio/)). The exported USD is the hand-off format and any USD tool can read it, so a studio probably only needs Houdini to generate new scenes.

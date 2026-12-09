@@ -1,5 +1,5 @@
 {
-  "_about": "Every render and clip the site shows. The site shows Isaac Sim captures only, never Karma. build_site_data.py takes a shot's `isaac` image (a path under the captures folder, or `pr-media:<path>`), else <captures>/<id>.png|.jpg; a clip's video is its `video` path under the captures folder, else <captures>/<id>.mp4. A shot with no Isaac capture is `missing`: the page hides it, or shows what it will be when opened with ?draft. Views: `camera` = a prim in the scene; `eye`/`target` = world metres (Z up) for a free camera, written as /SiteShots/<id> by build_site_data.py --cameras. Agent clips (slot `live control`) are captioned with the prompt and tool call, so the video needs only the viewport; security clips (slot `security`) carry a `caption`. Agent clips are captioned with the prompt and tool call read from <clip>.json beside the footage ({prompt, tool, args}), never from this file: `prompt`/`tool` here are the plan, shown only as ?draft placeholders.",
+  "_about": "Every render and clip the site shows. The site shows Isaac Sim captures only, never Karma. build_site_data.py takes a shot's `isaac` image (a path under the captures folder, or `pr-media:<path>`), else <captures>/<id>.png|.jpg; a clip's video is its `video` path under the captures folder, else <captures>/<id>.mp4. A shot with no Isaac capture is `missing`: the page hides it, or shows what it will be when opened with ?draft. Views: `camera` = a prim in the scene; `eye`/`target` = world meters (Z up) for a free camera, written as /SiteShots/<id> by build_site_data.py --cameras. Agent clips (slot `live control`) are captioned with the prompt and tool call, so the video needs only the viewport; security clips (slot `security`) carry a `caption`. Agent clips are captioned with the prompt and tool call read from <clip>.json beside the footage ({prompt, tool, args}), never from this file: `prompt`/`tool` here are the plan, shown only as ?draft placeholders.",
   "defaults": {
     "res": [
       1920,
@@ -63,7 +63,7 @@
       "slot": "agent",
       "prompt": "Make it cloudy.",
       "tool": "set_time_of_day {\"cloud_cover\": 0.7}",
-      "shows": "Same street view at 3 pm, cloud cover 0 → 0.7: the sky greys, shadows soften.",
+      "shows": "Same street view at 3 pm, cloud cover 0 → 0.7: the sky grays, shadows soften.",
       "scene": "bryn_mawr_default (seed 7)",
       "time": "Oct 15, 15:00, cloud_cover 0 → 0.7",
       "view": {
@@ -126,7 +126,7 @@
       "slot": "agent",
       "prompt": "Switch the cameras to the fisheye sensor.",
       "tool": "set_camera {\"sensor\": \"isaac_sensing_sg8s_h120\"}",
-      "shows": "Looking through Lot 38's Drive camera; the sensor switches to the fisheye model: tighter framing on the drive and street, with mild barrel curvature on the kerbs and hedges.",
+      "shows": "Looking through Lot 38's Drive camera; the sensor switches to the fisheye model: tighter framing on the drive and street, with mild barrel curvature on the curbs and hedges.",
       "scene": "bryn_mawr_default (seed 7)",
       "time": "Oct 15, 15:00",
       "view": {
@@ -198,39 +198,42 @@
       "note": "6% beds in view; Sam's pick (Dec 8). Being re-rendered at cloud_cover 0.3; the current frames are the clear-sky take. The sensor 2x2 uses this camera."
     },
     {
-      "id": "secam_1",
+      "id": "secam_front",
       "kind": "clip",
       "slot": "security",
-      "shows": "Lot 1's Drive camera: street traffic and walkers; 4% planting beds in view",
-      "caption": "Lot 1's drive camera",
+      "shows": "Lot 59's FrontDoor camera from the porch: a walker comes up the brick walk between the hydrangeas; picket fence, street and a parked car beyond",
+      "caption": "Lot 59's front-door camera",
       "scene": "bryn_mawr_default (seed 7)",
       "time": "Oct 15, 3 pm, scattered clouds (cloud_cover 0.3)",
+      "fps": 30,
       "view": {
-        "camera": "/World/Lots/Lot_0001/Cameras/Drive"
+        "camera": "/World/Lots/Lot_0059/Cameras/FrontDoor"
       },
-      "video": "dec8/S_day/secclips/sec_lot_0001_drive",
+      "video": "dec8/sec_lot_0059_frontdoor.mp4",
       "frames": 270,
-      "fps": 30
+      "note": "Dec 8 capture (coordinator). Ends at 7.0 s (Sam): after that the walker reaches the porch post and turns around. A dark porch object covers the lower right of the frame.",
+      "end": 7.0
     },
     {
-      "id": "secam_3",
+      "id": "secam_back",
       "kind": "clip",
       "slot": "security",
-      "shows": "Lot 38's Drive camera: street traffic and walkers; 2% planting beds in view",
-      "caption": "Lot 38's drive camera",
+      "shows": "Lot 28's Back camera: fenced pool, patio table, wood fence, oaks, cars passing on the street behind",
+      "caption": "Lot 28's back camera",
       "scene": "bryn_mawr_default (seed 7)",
       "time": "Oct 15, 3 pm, scattered clouds (cloud_cover 0.3)",
+      "fps": 30,
       "view": {
-        "camera": "/World/Lots/Lot_0038/Cameras/Drive"
+        "camera": "/World/Lots/Lot_0028/Cameras/Back"
       },
-      "video": "dec8/S_day/secclips/sec_lot_0038_drive",
+      "video": "dec8/sec_lot_0028_back.mp4",
       "frames": 270,
-      "fps": 30
+      "note": "Dec 8 capture (coordinator)."
     },
     {
       "id": "isaac_aerial",
       "slot": "pipeline: Surroundings",
-      "shows": "Seed 7 in Isaac Sim from 650 m up: the whole neighbourhood",
+      "shows": "Seed 7 in Isaac Sim from 650 m up: the whole neighborhood",
       "scene": "bryn_mawr_default (seed 7)",
       "isaac": "dec8/recording/aerial_seed7_first.png"
     }

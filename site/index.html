@@ -34,13 +34,13 @@
   </figure>
   <div class="hero-text wrap">
     <p class="eyebrow">Houdini 20.5 → layered USD → Isaac Sim 6.0</p>
-    <h1>Suburban neighbourhoods, generated from a few settings and a seed.</h1>
+    <h1>Suburban neighborhoods, generated from a few settings and a seed.</h1>
     <p class="lede">Pick a seed and a few settings, and you get a whole suburb: streets, lots, houses, yards, trees, cars, people, and 3 security cameras on every home. It comes out as layered USD that opens in NVIDIA Isaac Sim. The look is my hometown, Bryn Mawr, Pennsylvania, so expect stone colonials, Tudors, curving roads and big old trees.</p>
     <ul class="facts">
       <li><b>Controllable</b> every setting in one schema, plus presets and an API an agent can call</li>
       <li><b>Deterministic</b> the same seed and settings give byte-identical USD</li>
       <li><b>Tested</b> the planning is plain Python, and every export gets checked</li>
-      <li><b>Isaac-ready</b> Z-up, metres and 60 fps, with labels and colliders</li>
+      <li><b>Isaac-ready</b> Z-up, meters and 60 fps, with labels and colliders</li>
     </ul>
   </div>
 </header>
@@ -71,7 +71,7 @@
 
 <section id="map">
   <div class="wrap">
-    <h2>The neighbourhood, from above</h2>
+    <h2>The neighborhood, from above</h2>
     <p class="lede">Drag to pan, scroll to zoom, and click a lot. The controls on the right are the generator's real settings, and each one changes on its own, starting from seed 7.</p>
     <div class="mapview">
       <div class="map-stage">
@@ -80,7 +80,7 @@
           <label><input type="checkbox" id="map-allcams"> All <span id="map-allcams-n">270</span> cameras</label>
           <span class="legend"><i class="sw ok"></i>≥ 50 % of guarded area seen <i class="sw miss"></i>blind spot</span>
         </div>
-        <svg id="map-svg" role="img" aria-label="Plan of the neighbourhood. Click a lot to see its house, yard and cameras."></svg>
+        <svg id="map-svg" role="img" aria-label="Plan of the neighborhood. Click a lot to see its house, yard and cameras."></svg>
       </div>
       <aside class="map-side">
         <div class="parm-pane">
@@ -157,7 +157,7 @@
 HYTHON=/Applications/Houdini/Houdini20.5.684/Frameworks/Houdini.framework/Versions/Current/Resources/bin/hython
 $HYTHON -m neighborhood_houdini generate --seed 7 -o out/seed7
 $HYTHON -m neighborhood_houdini generate --preset postwar_culdesacs_dusk -o out/dusk
-$HYTHON -m neighborhood_houdini generate --set home_density=1.4 -o out/dense</code></pre>
+$HYTHON -m neighborhood_houdini generate --set home_density=1.3 -o out/dense</code></pre>
         <p class="sub">Or open <code>houdini/neighborhood.hiplc</code>, change settings on any NBHD node and press <b>Write USD</b>. You get the same files.</p>
         <h3>Check and talk to it</h3>
 <pre class="cmd"><code>PYTHONPATH=python .venv/bin/python -m neighborhood.usd_checks out/seed7
@@ -168,11 +168,11 @@ PYTHONPATH=python .venv/bin/python -m scene_agent chat \
       <div>
         <h3>What you get</h3>
 <pre><code>out/seed7/
-  scene.usda          Z-up, metres, 60 fps, /World
+  scene.usda          Z-up, meters, 60 fps, /World
   layout.usdc         roads, curbs, sidewalks
   homes.usdc          houses
   dressing.usdc       yards, walls, fences, props
-  vegetation.usdc     trees, each labelled, sharing a few models
+  vegetation.usdc     trees, each labeled, sharing a few models
   traffic.usdc        parked and driving cars
   pedestrians.usdc    people
   security.usdc       3 cameras per home

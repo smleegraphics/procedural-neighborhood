@@ -1,5 +1,5 @@
 {
-  "description": "Weekday rush on Main Line streets (seed 10: cul-de-sacs and grids): 40 cars asked for on the roads (as many as fit the 120 s loop drive: about two dozen), 50 people walking, fewer cars left at home, cars on most kerbs, sidewalks on most streets. September, 7:45 am, low eastern sun.",
+  "description": "Weekday rush on Main Line streets (seed 10: cul-de-sacs and grids): 40 cars asked for on the roads (as many as fit the 120 s loop drive: about two dozen), 50 people walking, fewer cars left at home, cars on most curbs, sidewalks on most streets. September, 7:45 am, low eastern sun.",
   "seed": 10,
   "road_network": "mainline",
   "settings": {

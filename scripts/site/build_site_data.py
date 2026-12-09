@@ -13,7 +13,7 @@ file:// and the site must open by double-click.
 
 Images: every render is a shot in site/shots.json (id, what it must show, scene, time, view,
 resolution). The site shows Isaac Sim captures only: a shot's `isaac` image (under --captures,
-or `pr-media:<path>`), else <captures>/<id>.png; a clip's `video` (a video file or a folder of PNG frames), else the one <id>.mp4 anywhere under --captures. A
+or `pr-media:<path>`), else <captures>/<id>.png; a clip's `video` (a video file or a folder of PNG frames; optional `end` in seconds trims it), else the one <id>.mp4 anywhere under --captures. A
 shot with no capture is "missing" and the page hides it (open the page with ?draft to see what
 each missing shot will be). Images become img/shots/<id>.jpg (≤1600 px, macOS `sips`). --cameras writes each free-view shot's camera to a USD layer (/SiteShots/<id>) for the
 capture session.
@@ -94,13 +94,14 @@ def _capture(s: dict, captures: Path, tmp: Path) -> Path | None:
     return next((p for ext in (".png", ".jpg", ".jpeg") if (p := captures / f"{s['id']}{ext}").exists()), None)
 
 
-def _web_video(src: Path, dst: Path, fps: float = 30, width: int = 1600, frames: str = "*.png") -> None:
+def _web_video(src: Path, dst: Path, fps: float = 30, width: int = 1600, frames: str = "*.png", end: float | None = None) -> None:
     """Encode a clip for the web from a video file or a folder of numbered PNG frames matching `frames` (at `fps`):
     H.264 (yuv420p, CRF 26), at most `width` px wide, no audio, moov atom first so it starts
-    playing before it has fully downloaded."""
+    playing before it has fully downloaded. `end` (seconds) cuts the clip there."""
     dst.parent.mkdir(parents=True, exist_ok=True)
     inp = ["-framerate", str(fps), "-pattern_type", "glob", "-i", str(src / frames)] if src.is_dir() else ["-i", str(src)]
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inp, "-an", "-c:v", "libx264", "-preset", "slow",
+    cut = ["-t", f"{end:g}"] if end is not None else []
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inp, *cut, "-an", "-c:v", "libx264", "-preset", "slow",
                     "-crf", "26", "-pix_fmt", "yuv420p", "-vf", f"scale='min({width},iw)':-2", "-movflags", "+faststart",
                     str(dst)], check=True)
 
@@ -174,7 +175,7 @@ def build_shots(shots: list[dict], captures: Path) -> dict:
                 elif n is not None and n < s.get("frames", 1):
                     print(f"shot {s['id']}: {n}/{s['frames']} frames so far, left out", file=sys.stderr)
                 elif clip_src.exists():
-                    _web_video(clip_src, vid, s.get("fps", 30), s.get("web_width", 1600), pattern)
+                    _web_video(clip_src, vid, s.get("fps", 30), s.get("web_width", 1600), pattern, s.get("end"))
                     if black := _black_runs(vid):
                         print(f"shot {s['id']}: black frames {', '.join(f'{a}-{b} s' for a, b in black)}, left out", file=sys.stderr)
                     else:

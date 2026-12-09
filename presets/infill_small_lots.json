@@ -1,5 +1,5 @@
 {
-  "description": "The densest the generator builds cleanly: home density 1.3 on 16-22 m lots (about 240 houses against the default's 90), 9-12 m houses 4-6 m from the sidewalk, every flag lot taken, no green block (seed 6: grid, loop and crescent blocks), sidewalks everywhere, a car in most kerb spaces, few trees. Light house finishes. A clear March noon.",
+  "description": "The densest the generator builds cleanly: home density 1.3 on 16-22 m lots (about 240 houses against the default's 90), 9-12 m houses 4-6 m from the sidewalk, every flag lot taken, no green block (seed 6: grid, loop and crescent blocks), sidewalks everywhere, a car in most curb spaces, few trees. Light house finishes. A clear March noon.",
   "seed": 6,
   "road_network": "mainline",
   "settings": {

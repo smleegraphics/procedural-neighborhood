@@ -155,3 +155,12 @@ def test_home_path_in_hip_fails(repo, deny, tmp_path):
 def test_missing_deny_list_fails(repo, tmp_path):
     with pytest.raises(package.PackageError, match="deny list not found"):
         package.build(repo, "HEAD", tmp_path / "p.zip", tmp_path / "nope.txt")
+
+
+def test_extra_exclude_drops_a_root_path_only(repo, deny, tmp_path):
+    """--exclude takes repo paths from the root: docs drops docs/ and nothing named docs elsewhere."""
+    out, report, _ = package.build(repo, "HEAD", tmp_path / "p.zip", deny, exclude=("docs",))
+    assert _names(out) == {"README.md", "python/mod.py", "houdini/notes.txt", "assets/tex.png"}
+    assert package.is_excluded("docs/PLAN.md", ("docs",))
+    assert not package.is_excluded("python/docs/x.md", ("docs",))
+    assert not package.is_excluded("docsite/x.md", ("docs",))

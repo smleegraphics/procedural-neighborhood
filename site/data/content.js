@@ -3,7 +3,7 @@ window.SITE = {
   // The HDA chain, one entry per NBHD HDA (`title` is its name on the site). `stages` name entries of neighborhood.plan.STAGES (data/schema.js gives
   // their modules and the settings each reads); key parameters are derived from them.
   // Picture: `plot` = plan layers (plan.js) drawn from data/map.js, `view` = [x, y, w, h] world
-  // metres; or `shot` = an id in site/shots.json (`credit` labels it); or `tree` = the USD file
+  // meters; or `shot` = an id in site/shots.json (`credit` labels it); or `tree` = the USD file
   // tree. A stage with none of these shows no picture.
   pipeline: [
     { title: "Streets", stages: ["net", "edges"], plot: ["roads"],
@@ -15,7 +15,7 @@ window.SITE = {
     { title: "Houses", stages: ["houses"], plot: ["roads", "lotlines", "houses"], view: [-140, -85, 120, 75],
       decides: "A house is a few boxes, each with its own gable or hip roof. Style rules split the walls into floors, bays, windows and doors, and a shared kit of instanced pieces dresses them. There are 4 Bryn Mawr styles so far." },
     { title: "Yard Layout", stages: ["yards", "ground"], plot: ["ground", "zones", "roads", "houses"], view: [-140, -85, 120, 75],
-      decides: "The yard is laid out around the actual house: a front walk from the real front door, a patio off the back door, and sometimes a pool. Whatever's left of the lot becomes lawns, beds and side yards, with walls, hedges or fences to suit the yard, a mailbox, and ground under every square metre." },
+      decides: "The yard is laid out around the actual house: a front walk from the real front door, a patio off the back door, and sometimes a pool. Whatever's left of the lot becomes lawns, beds and side yards, with walls, hedges or fences to suit the yard, a mailbox, and ground under every square meter." },
     { title: "Trees", stages: ["trees"], plot: ["ground", "zones", "roads", "houses", "trees"], view: [-140, -85, 120, 75],
       decides: "Trees are placed by zone: street trees down each grass strip, a feature tree or two on each lawn, woods behind the deep lots and parkland on open land. Trunks stay off the paving and crowns stay clear of the houses." },
     { title: "Cars & People", stages: ["mobility", "traffic"], plot: ["ground", "zones", "roads", "houses", "agents"], view: [-140, -85, 120, 75],
@@ -25,9 +25,9 @@ window.SITE = {
     { title: "Environment", stages: ["environment", "streetlights", "house_lights"], shot: "clip_dusk",
       decides: "The sun comes from the date and time at Bryn Mawr, with a physical sky image, cloud cover and exposure, and light in real units (lux and nits). At night the porch lights, streetlights and windows come on." },
     { title: "Surroundings", stages: ["surroundings"], shot: "isaac_aerial",
-      decides: "The surroundings are there so you usually can't see where the map ends. Roads run on past the edge, the houses and trees around it thicken into a tree line, and low hills go out to 5 km with haze baked into their colours. A check makes sure no camera ray below the horizon reaches empty space." },
+      decides: "The surroundings are there so you usually can't see where the map ends. Roads run on past the edge, the houses and trees around it thicken into a tree line, and low hills go out to 5 km with haze baked into their colors. A check makes sure no camera ray below the horizon reaches empty space." },
     { title: "USD Export", stages: [], tree: true,
-      decides: "This writes scene.usda (Z-up, metres, 60 fps, /World) with one layer per concern and a manifest.json, then checks the result. The Houdini button and the headless command write identical files." }
+      decides: "This writes scene.usda (Z-up, meters, 60 fps, /World) with one layer per concern and a manifest.json, then checks the result. The Houdini button and the headless command write identical files." }
   ],
   // Assets: one card per category, picture img/assets/<id>.jpg (a placeholder until it exists; optional
   // cards are left out instead). Counts from assets/*/library.json and the code; sources and the
@@ -38,22 +38,22 @@ window.SITE = {
       "id": "houses",
       "title": "Houses",
       "p": "4 styles: stone colonial, Tudor revival, clapboard colonial and stone ranch. Each house is built from a kit of windows, shutters, doors, dormers, porches and garages.",
-      "alt": "The four house styles, labelled: a stone colonial with dormers and shutters, a Tudor revival with a garage, a clapboard colonial with a porch and garage, and a stone ranch.",
+      "alt": "The four house styles, labeled: a stone colonial with a dormer, shutters and a garage, a Tudor revival with a garage, a clapboard colonial with a porch and garage, and a stone ranch with a garage.",
       "source": "Built procedurally in Houdini, including the window, door and shutter kit. Wall, roof and siding textures: Poly Haven and ambientCG (CC0)."
     },
     {
       "id": "trees",
       "title": "Trees",
       "p": "3 species (oak, spruce and azalea) in 12 variants.",
-      "alt": "The generator's tree models: oaks, spruces and azaleas.",
+      "alt": "All 12 tree models, labeled: Azalea 1 to 3, Oak 1 to 6 and Spruce 1 to 3.",
       "source": "Grown in Houdini with the SideFX Labs tree tools. Leaf, needle and bark maps: Poly Haven (CC0)."
     },
     {
       "id": "plants",
       "title": "Plants",
-      "p": "28 variants of 15 plants for the beds, back corners and window boxes: shrubs, perennials, flowers, lilacs and ferns.",
-      "alt": "The generator's garden plants: shrubs, flowers, lilacs and ferns.",
-      "source": "8 from Sketchfab (CC BY 4.0) and 7 from Poly Haven (CC0), cut down and colour-matched for the scene.",
+      "p": "28 variants of 15 kinds (one of each kind shown) for the beds, back corners and window boxes: shrubs, perennials, flowers, lilacs and ferns.",
+      "alt": "One of each of the 15 garden plant kinds: shrubs, perennials, flowers, lilacs and ferns.",
+      "source": "8 from Sketchfab (CC BY 4.0) and 7 from Poly Haven (CC0), cut down and color-matched for the scene.",
       "credits": [
         {
           "text": "Rose bush by RosticOstafi",
@@ -92,8 +92,8 @@ window.SITE = {
     {
       "id": "props",
       "title": "Props",
-      "p": "20 prop models: sheds, play sets, grills, loungers, patio umbrellas, tables, chairs and mailboxes, plus a lamp post, a basketball hoop and a pool gate.",
-      "alt": "The generator's yard props: a shed, a play set, grills, loungers, umbrellas, tables, chairs and mailboxes.",
+      "p": "20 prop models (each umbrella's canopy and pole shown together): sheds, play sets, grills, loungers, patio umbrellas, tables, chairs and mailboxes, plus a lamp post, a basketball hoop and a pool gate.",
+      "alt": "The prop models, labeled: a basketball hoop, lamp post, pool gate, tables, chairs, a garden shed, grills, two patio umbrellas, a play set, loungers and mailboxes.",
       "source": "Sketchfab (CC BY 4.0) and Poly Haven (CC0: the chairs and tables). The lamp post, basketball hoop, long dining table and pool gate are built procedurally.",
       "credits": [
         {
@@ -142,7 +142,7 @@ window.SITE = {
       "id": "cars",
       "title": "Cars",
       "p": "10 car models in 6 classes, each class sized from a real car's spec sheet, from a compact hatchback to a full-size crew-cab pickup.",
-      "alt": "Six car models in a row on grey ground: red sedan, blue hatchback, white SUV, grey large SUV, silver minivan and yellow pickup.",
+      "alt": "Six car models in a row on gray ground: red sedan, blue hatchback, white SUV, gray large SUV, silver minivan and yellow pickup.",
       "source": "Sketchfab (CC BY 4.0), converted to USD and scaled to each class.",
       "credits": [
         {
@@ -174,7 +174,7 @@ window.SITE = {
       "p": "14 people (6 women, 6 men and 2 children), each with a walk and an idle animation.",
       "alt": "The 14 people models walking in a row: women and men in everyday and work clothes, and two children.",
     "wide": true,
-      "source": "Microsoft Rocketbox (MIT licence), posed and retargeted for the scene.",
+      "source": "Microsoft Rocketbox (MIT license), posed and retargeted for the scene.",
       "credits": [
         {
           "text": "Microsoft Rocketbox",
@@ -206,12 +206,12 @@ window.SITE = {
           "The leaves don't let light through yet, so a camera under a tree sees the canopy lit only by the sky through the gaps; a thin, translucent leaf material would probably fix that."
         ],
         [
-          "Car and people colours that share geometry",
-          "Snap each car's and person's colour to a few shared looks per model, as the trees do, so Isaac can share their geometry (per-tree tints once took the scene to 20 GB)."
+          "Car and people colors that share geometry",
+          "Snap each car's and person's color to a few shared looks per model, as the trees do, so Isaac can share their geometry (per-tree tints once took the scene to 20 GB)."
         ],
         [
           "More variety",
-          "More house styles (Dutch colonials, foursquares, twins etc.), fall colour and bare winter trees, and wet roads and fog."
+          "More house styles (Dutch colonials, foursquares, twins etc.), fall color and bare winter trees, and wet roads and fog."
         ]
       ]
     ],
@@ -228,7 +228,7 @@ window.SITE = {
         ],
         [
           "Scaling out",
-          "Thousands of seeds in batch with PDG or a cloud queue, and scenes assembled from pre-built assets in plain Python for teams without a Houdini licence."
+          "Thousands of seeds in batch with PDG or a cloud queue, and scenes assembled from pre-built assets in plain Python for teams without a Houdini license."
         ],
         [
           "One vegetation-density knob",

@@ -3,6 +3,7 @@
     .venv/bin/python scripts/package.py                      # HEAD -> dist/neighborhood-generator-<sha>.zip
     .venv/bin/python scripts/package.py --ref origin/main --out /tmp/nbhd.zip
     .venv/bin/python scripts/package.py --with-scene out/seed_7   # adds a pre-generated export under scene/
+    .venv/bin/python scripts/package.py --exclude site            # also leaves out these repo paths (repeatable)
 
 How it works
 - The tree comes from `git archive <ref>`: only committed files, so nothing untracked or
@@ -99,9 +100,13 @@ def _mb(n: int) -> str:
     return f"{n / 1e6:.1f} MB"
 
 
-def is_excluded(rel: str) -> bool:
+def is_excluded(rel: str, extra: tuple[str, ...] = ()) -> bool:
+    """EXCLUDE patterns match any component or prefix; `extra` (--exclude) are repo paths from the root:
+    a file or a folder and everything under it, so --exclude site never drops some other folder named site."""
     parts = rel.split("/")
     prefixes = ["/".join(parts[:i + 1]) for i in range(len(parts))]
+    if any(e.strip("/") in prefixes for e in extra):
+        return True
     return any(fnmatch.fnmatch(s, pat) for pat in EXCLUDE for s in parts + prefixes)
 
 
@@ -163,7 +168,7 @@ def resolve_lfs(tree: Path, lfs_dir: Path, ref: str, report: Report) -> None:
                            f"{missing[:5]}; fetch them first: git lfs fetch origin {ref}")
 
 
-def scan(zip_path: Path, deny: list[bytes], report: Report) -> None:
+def scan(zip_path: Path, deny: list[bytes], report: Report, extra: tuple[str, ...] = ()) -> None:
     """Check the finished zip itself, so whatever went in is what is checked."""
     problems = []
     with zipfile.ZipFile(zip_path) as z:
@@ -171,7 +176,7 @@ def scan(zip_path: Path, deny: list[bytes], report: Report) -> None:
             if info.is_dir():
                 continue
             rel = info.filename.split("/", 1)[1]
-            if is_excluded(rel):
+            if is_excluded(rel, extra):
                 problems.append(f"excluded path in zip: {rel}")
             data = z.read(info)
             if data.startswith(LFS_POINTER):
@@ -207,7 +212,7 @@ def scan(zip_path: Path, deny: list[bytes], report: Report) -> None:
 
 
 def build(repo: Path, ref: str, out: Path | None, deny_path: Path, scene: Path | None = None,
-          ) -> tuple[Path, Report, str]:
+          exclude: tuple[str, ...] = ()) -> tuple[Path, Report, str]:
     repo = repo.resolve()
     deny = load_deny(deny_path)
     sha = _git(repo, "rev-parse", "--verify", f"{ref}^{{commit}}")
@@ -225,7 +230,7 @@ def build(repo: Path, ref: str, out: Path | None, deny_path: Path, scene: Path |
         with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
             members = []
             for m in tar.getmembers():
-                if is_excluded(m.name):
+                if is_excluded(m.name, exclude):
                     if not any(m.name.startswith(e + "/") for e in report.excluded):
                         report.excluded.append(m.name)
                 elif m.isfile() or m.isdir():
@@ -248,7 +253,7 @@ def build(repo: Path, ref: str, out: Path | None, deny_path: Path, scene: Path |
                 z.write(f, rel)
                 report.files.append((rel.split("/", 1)[1], f.stat().st_size))
     try:
-        scan(out, deny, report)
+        scan(out, deny, report, exclude)
     except PackageError:
         out.unlink()                             # never leave a failed package lying around
         raise
@@ -261,10 +266,12 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, help="zip path (default dist/neighborhood-generator-<sha>.zip)")
     ap.add_argument("--deny", type=Path, default=DEFAULT_DENY, help=f"deny list (default {DEFAULT_DENY})")
     ap.add_argument("--with-scene", type=Path, help="add a pre-generated export folder under scene/")
+    ap.add_argument("--exclude", action="append", default=[], metavar="PATH",
+                    help="also leave out this repo path (file or folder, from the repo root); repeatable")
     ap.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[1], help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
     try:
-        out, report, sha = build(a.repo, a.ref, a.out, a.deny, a.with_scene)
+        out, report, sha = build(a.repo, a.ref, a.out, a.deny, a.with_scene, tuple(a.exclude))
     except PackageError as e:
         print(f"package.py: {e}", file=sys.stderr)
         return 1
