@@ -32,7 +32,7 @@
     },
     {
       "title": "Built from how neighborhoods work",
-      "p": "I tried to base each system on how the real thing works. Streets bend no tighter than road-design standards allow, curb ramps follow ADA and PennDOT rules (**1.5 m** wide with a 1.22 m landing, and no steeper than 1:12 at the default verge), cars belong to households, and the security cameras use sensor and lens numbers from their datasheets.",
+      "p": "I tried to base each system on how the real thing works. Street curves and curb ramps come from road-design standards and accessibility rules, and lot sizes, setbacks and tree cover from Lower Merion's zoning code and tree records. The house styles are the ones common around Bryn Mawr, and the cars and cameras take their dimensions and lens numbers from real spec sheets.",
       "img": "img/hurdles/rules.jpg",
       "alt": "Render of a seed 7 crossroads: curved streets, crosswalks, curb ramps, houses and yards.",
       "caption": "A seed 7 crossroads.",
