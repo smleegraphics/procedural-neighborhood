@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neighborhood Generator</title>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="menu" aria-label="Sections">
+  <a class="brand" href="#top">Neighborhood Generator</a>
+  <ul>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pipeline">Pipeline</a></li>
+    <li><a href="#map">Map</a></li>
+    <li><a href="#agent">Scene agent</a></li>
+    <li><a href="#security">Security cameras</a></li>
+    <li><a href="#presets">Presets</a></li>
+    <li><a href="#assets">Assets</a></li>
+    <li><a href="#hurdles-gaps">Hurdles</a></li>
+    <li><a href="#whats-next">What's next</a></li>
+    <li><a href="#run">Run it</a></li>
+  </ul>
+  <a class="gh" href="https://github.com/smleegraphics/procedural-neighborhood">Code on GitHub</a>
+</nav>
+
+<header id="top" class="hero">
+  <figure class="hero-media">
+    <!-- Drop the screen recording at video/recording.mp4; until then the poster still shows. -->
+    <video id="hero-video" autoplay muted loop playsinline poster="img/shots/hero_karma.jpg">
+      <source src="video/recording.mp4" type="video/mp4">
+    </video>
+    <img id="hero-still" alt="Karma render of seed 7 from 150 m at golden hour: about 45 houses, curving streets, yards and pools, a tree line beyond.">
+  </figure>
+  <div class="hero-text wrap">
+    <p class="eyebrow">Houdini 20.5 → layered USD → Isaac Sim 6.0</p>
+    <h1>Suburban neighbourhoods, generated from a few settings and a seed.</h1>
+    <p class="lede">Pick a seed and a few settings, and you get a whole suburb: streets, lots, houses, yards, trees, cars, people, and 3 security cameras on every home. It comes out as layered USD that opens in NVIDIA Isaac Sim. The look is my hometown, Bryn Mawr, Pennsylvania, so expect stone colonials, Tudors, curving roads and big old trees.</p>
+    <ul class="facts">
+      <li><b>Controllable</b> every setting in one schema, plus presets and an API an agent can call</li>
+      <li><b>Deterministic</b> the same seed and settings give byte-identical USD</li>
+      <li><b>Tested</b> the planning is plain Python, and every export gets checked</li>
+      <li><b>Isaac-ready</b> Z-up, metres and 60 fps, with labels and colliders</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lede">The whole thing is one chain of HDAs. Each one makes its decisions in plain Python that I can test without Houdini, then builds the geometry with ordinary Houdini nodes. You can run the chain in the Houdini UI or headless from the command line, and both write the same USD.</p>
+    <ol class="steps">
+      <li><b>Plan</b><span>Plain Python decides where the lines, shapes and numbers go. It's unit-tested and deterministic.</span></li>
+      <li><b>Build</b><span>Houdini nodes inside each HDA turn those decisions into geometry you can watch in the viewport.</span></li>
+      <li><b>Write</b><span>The USD Export HDA writes scene.usda, one layer per concern, and a manifest.json.</span></li>
+      <li><b>Check</b><span>Plain Python opens the result with pxr and checks the axes, units, fps, cameras and lights.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="pipeline" class="band">
+  <div class="wrap">
+    <h2>Pipeline</h2>
+    <p class="lede">There are 11 HDAs in the chain. Each one calls a Python stage that says exactly which settings it reads, so when you change a setting, only the stages that read it run again. Click a stage to see what it does.</p>
+    <div id="chain" class="chain" role="tablist" aria-label="HDA chain"></div>
+    <div id="stage-detail" class="stage-detail" role="tabpanel"></div>
+    <p class="sub">Every stage gets its own settings and its own seed, and builds on whatever the stages before it made.</p>
+  </div>
+</section>
+
+<section id="map">
+  <div class="wrap">
+    <h2>The neighbourhood, from above</h2>
+    <p class="lede">Drag to pan, scroll to zoom, and click a lot. The controls on the right are the generator's real settings, and each one changes on its own, starting from seed 7.</p>
+    <div class="mapview">
+      <div class="map-stage">
+        <div class="map-tools" role="toolbar" aria-label="Map layers">
+          <label><input type="checkbox" id="map-trees" checked> Trees</label>
+          <label><input type="checkbox" id="map-allcams"> All <span id="map-allcams-n">270</span> cameras</label>
+          <span class="legend"><i class="sw ok"></i>≥ 50 % of guarded area seen <i class="sw miss"></i>blind spot</span>
+        </div>
+        <svg id="map-svg" role="img" aria-label="Plan of the neighbourhood. Click a lot to see its house, yard and cameras."></svg>
+      </div>
+      <aside class="map-side">
+        <div class="parm-pane">
+          <div class="parm-head">Parameters</div>
+          <div id="map-controls" class="parms" aria-label="Plan settings"></div>
+          <div id="map-status" class="map-status" aria-live="polite"></div>
+        </div>
+        <div id="map-stats" class="map-stats"></div>
+        <div id="map-panel" class="map-panel" aria-live="polite">
+          <p class="hint">Click a lot to see its 3 security cameras, with view cones aimed at what each one guards.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="agent" class="band">
+  <div class="wrap">
+    <h2>Scene agent</h2>
+    <p class="lede">You can ask for changes in plain words. One Claude agent drives both the generator and a running Isaac Sim scene, so it picks the settings, then either generates with Houdini or changes the scene live. A live change rewrites one layer and doesn't need Houdini.</p>
+    <div id="clips" class="clips"></div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <h2>Security cameras</h2>
+    <p class="lede">Every home has 3 cameras, at the front door, the drive and the back, and in Isaac Sim each one is a sensor. Next to the picture, it can output a class for every pixel, a box around every road user and the distance to every pixel, all lined up frame by frame while the cars and people move.</p>
+    <div class="sensor">
+      <div id="sensor-panel"></div>
+    </div>
+    <div id="secams" class="clips secams"></div>
+  </div>
+</section>
+
+<section id="presets" class="band">
+  <div class="wrap">
+    <h2>Presets</h2>
+    <p class="lede"><span id="preset-count">9</span> presets. Each one is a saved seed and a set of settings, and you can generate one with <code>generate --preset NAME</code>.</p>
+    <div id="preset-grid" class="grid"></div>
+  </div>
+</section>
+
+<section id="assets">
+  <div class="wrap">
+    <h2>Assets</h2>
+    <p class="lede">What the generator picks from. The counts come from the asset libraries and the code; each card says where the models came from.</p>
+    <div id="asset-grid" class="assets"></div>
+  </div>
+</section>
+
+<section id="hurdles-gaps" class="band">
+  <div class="wrap">
+    <h2>The main hurdles</h2>
+    <div id="hurdles" class="hurdles"></div>
+    <p class="sub">The full stories are in <code>docs/HURDLES.md</code>.</p>
+  </div>
+</section>
+
+<section id="whats-next">
+  <div class="wrap">
+    <h2>What's next</h2>
+    <div id="next" class="next"></div>
+  </div>
+</section>
+
+<section id="run" class="band">
+  <div class="wrap">
+    <h2>Run it</h2>
+    <div class="cols2">
+      <div>
+        <h3>Generate</h3>
+<pre class="cmd"><code>./scripts/setup.sh
+HYTHON=/Applications/Houdini/Houdini20.5.684/Frameworks/Houdini.framework/Versions/Current/Resources/bin/hython
+$HYTHON -m neighborhood_houdini generate --seed 7 -o out/seed7
+$HYTHON -m neighborhood_houdini generate --preset postwar_culdesacs_dusk -o out/dusk
+$HYTHON -m neighborhood_houdini generate --set home_density=1.4 -o out/dense</code></pre>
+        <p class="sub">Or open <code>houdini/neighborhood.hiplc</code>, change settings on any NBHD node and press <b>Write USD</b>. You get the same files.</p>
+        <h3>Check and talk to it</h3>
+<pre class="cmd"><code>PYTHONPATH=python .venv/bin/python -m neighborhood.usd_checks out/seed7
+PYTHONPATH=python .venv/bin/python -m scene_agent chat \
+    --config agent/topologies/mac_remote_isaac.toml --scene seed7</code></pre>
+        <p class="sub">Needs Isaac Sim on a GPU machine and an Anthropic API key (see the README).</p>
+      </div>
+      <div>
+        <h3>What you get</h3>
+<pre><code>out/seed7/
+  scene.usda          Z-up, metres, 60 fps, /World
+  layout.usdc         roads, curbs, sidewalks
+  homes.usdc          houses
+  dressing.usdc       yards, walls, fences, props
+  vegetation.usdc     trees, each labelled, sharing a few models
+  traffic.usdc        parked and driving cars
+  pedestrians.usdc    people
+  security.usdc       3 cameras per home
+  environment.usda    sun, sky, night lights
+  surroundings.usdc   past the map edge
+  manifest.json       settings, seed, every lot</code></pre>
+        <h3>Repo</h3>
+        <p class="sub"><a href="https://github.com/smleegraphics/procedural-neighborhood">github.com/smleegraphics/procedural-neighborhood</a></p>
+<pre><code>python/neighborhood/          plan logic, USD authoring, checks
+python/neighborhood_houdini/  HDA glue, headless generate
+houdini/otls/                 the NBHD HDAs
+presets/                      saved settings
+tests/                        pytest, incl. Houdini end-to-end
+docs/                         PLAN, RESEARCH, HURDLES</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="wrap"><p>Neighborhood Generator · Houdini 20.5 · USD · Isaac Sim 6.0</p></footer>
+
+<script src="data/content.js"></script>
+<script src="data/shots.js"></script>
+<script src="plan.js"></script>
+<script src="data/presets.js"></script>
+<script src="data/map.js"></script>
+<script src="data/map_index.js"></script>
+<script src="site.js"></script>
+<script src="map.js"></script>
+<script src="explore.js"></script>
+<script src="data/hurdles.js"></script>
+<script src="sections.js"></script>
+<script src="lightbox.js"></script>
+</body>
+</html>

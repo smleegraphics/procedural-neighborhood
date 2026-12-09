@@ -1,0 +1,262 @@
+{
+  "_about": "Every render and clip the site shows. The site shows Isaac Sim captures only, never Karma. build_site_data.py takes a shot's `isaac` image (a path under the captures folder, or `pr-media:<path>`), else <captures>/<id>.png|.jpg; a clip's video is its `video` path under the captures folder, else <captures>/<id>.mp4. A shot with no Isaac capture is `missing`: the page hides it, or shows what it will be when opened with ?draft. Views: `camera` = a prim in the scene; `eye`/`target` = world metres (Z up) for a free camera, written as /SiteShots/<id> by build_site_data.py --cameras. Agent clips (slot `live control`) are captioned with the prompt and tool call, so the video needs only the viewport; security clips (slot `security`) carry a `caption`. Agent clips are captioned with the prompt and tool call read from <clip>.json beside the footage ({prompt, tool, args}), never from this file: `prompt`/`tool` here are the plan, shown only as ?draft placeholders.",
+  "defaults": {
+    "res": [
+      1920,
+      1080
+    ],
+    "focal_mm": 24,
+    "aperture_mm": 36,
+    "scene": "bryn_mawr_default (seed 7)",
+    "clip": {
+      "res": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": "5-10",
+      "format": "H.264 .mp4 (yuv420p, +faststart), no audio, under ~4 MB; poster = first frame"
+    }
+  },
+  "shots": [
+    {
+      "id": "hero",
+      "slot": "hero",
+      "res": [
+        2560,
+        1440
+      ],
+      "shows": "Karma render of seed 7 from 150 m at golden hour: about 45 houses, curving streets, yards and pools, a tree line beyond.",
+      "scene": "seed 7",
+      "time": "golden hour",
+      "note": "Sam's pick (Dec 8): Karma, 150 m up",
+      "render": "site/img/shots/hero_karma.jpg",
+      "credit": "Karma in Houdini"
+    },
+    {
+      "id": "clip_dusk",
+      "kind": "clip",
+      "slot": "agent",
+      "prompt": "Switch to dusk.",
+      "tool": "set_time_of_day {\"at\": \"dusk\"}",
+      "shows": "Eye-level street view at 3 pm; the change lands and the same view is at dusk: low warm sun, long shadows. Hold ~2 s before, ~4 s after.",
+      "scene": "bryn_mawr_default (seed 7)",
+      "time": "Oct 15, 15:00 → dusk (sun 2° below the horizon)",
+      "view": {
+        "eye": [
+          -55.4,
+          -34.9,
+          1.7
+        ],
+        "target": [
+          -100.0,
+          -41.2,
+          1.5
+        ],
+        "focal_mm": 18
+      },
+      "video": "dec8/agent/clip_dusk.mp4"
+    },
+    {
+      "id": "clip_cloudy",
+      "kind": "clip",
+      "slot": "agent",
+      "prompt": "Make it cloudy.",
+      "tool": "set_time_of_day {\"cloud_cover\": 0.7}",
+      "shows": "Same street view at 3 pm, cloud cover 0 → 0.7: the sky greys, shadows soften.",
+      "scene": "bryn_mawr_default (seed 7)",
+      "time": "Oct 15, 15:00, cloud_cover 0 → 0.7",
+      "view": {
+        "eye": [
+          -55.4,
+          -34.9,
+          1.7
+        ],
+        "target": [
+          -100.0,
+          -41.2,
+          1.5
+        ],
+        "focal_mm": 18
+      },
+      "video": "dec8/agent/clip_cloudy.mp4"
+    },
+    {
+      "id": "clip_night",
+      "kind": "clip",
+      "slot": "agent",
+      "prompt": "Now night.",
+      "tool": "set_time_of_day {\"at\": \"night\"}",
+      "shows": "Street view, dusk → night: the streetlights and window lights come on.",
+      "scene": "bryn_mawr_default (seed 7)",
+      "time": "Oct 15, dusk → night (sun 12° below)",
+      "view": {
+        "eye": [
+          -55.4,
+          -34.9,
+          1.7
+        ],
+        "target": [
+          -100.0,
+          -41.2,
+          1.5
+        ],
+        "focal_mm": 18
+      },
+      "video": "dec8/agent/clip_night.mp4",
+      "caption": "Live: the agent moves the clock to night in the running scene, and the lights come on. A live change doesn't re-bake the light pools on the ground; a 9 PM export has them."
+    },
+    {
+      "id": "clip_fov",
+      "kind": "clip",
+      "slot": "agent",
+      "prompt": "Give the cameras a wider lens.",
+      "tool": "set_camera {\"fov\": 130}",
+      "shows": "Looking through Lot 38's Drive camera; the field of view widens to 130° and more of the street comes in at the edges.",
+      "scene": "bryn_mawr_default (seed 7)",
+      "time": "Oct 15, 15:00",
+      "view": {
+        "camera": "/World/Lots/Lot_0038/Cameras/Drive"
+      },
+      "video": "dec8/agent/clip_fov.mp4"
+    },
+    {
+      "id": "clip_fisheye",
+      "kind": "clip",
+      "slot": "agent",
+      "prompt": "Switch the cameras to the fisheye sensor.",
+      "tool": "set_camera {\"sensor\": \"isaac_sensing_sg8s_h120\"}",
+      "shows": "Looking through Lot 38's Drive camera; the sensor switches to the fisheye model: tighter framing on the drive and street, with mild barrel curvature on the kerbs and hedges.",
+      "scene": "bryn_mawr_default (seed 7)",
+      "time": "Oct 15, 15:00",
+      "view": {
+        "camera": "/World/Lots/Lot_0038/Cameras/Drive"
+      },
+      "video": "dec8/agent/clip_fisheye.mp4"
+    },
+    {
+      "id": "clip_preset",
+      "kind": "clip",
+      "slot": "agent",
+      "prompt": "Show me the grand estates at dusk.",
+      "tool": "load_scene {\"scene\": \"grand_estates_dusk\"}",
+      "shows": "Aerial view; the seed-7 scene is replaced by the pre-generated grand_estates_dusk scene (cut the load wait; ~8 s total).",
+      "scene": "bryn_mawr_default → grand_estates_dusk (pre-generated)",
+      "time": "each scene's own",
+      "view": {
+        "eye": [
+          0,
+          -150,
+          95
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "focal_mm": 30
+      },
+      "video": "dec8/agent/clip_preset.mp4"
+    },
+    {
+      "id": "sensor_panel",
+      "kind": "clip",
+      "slot": "security: sensors",
+      "shows": "One security camera, four outputs in a 2x2 grid, cars and walkers moving: camera picture | class of every pixel / a box per road user | depth",
+      "caption": "One security camera, 4 outputs, every frame.",
+      "scene": "bryn_mawr_default (seed 7)",
+      "time": "Oct 15, 3 pm, scattered clouds (cloud_cover 0.3)",
+      "view": {
+        "camera": "/World/Lots/Lot_0034/Cameras/Drive"
+      },
+      "labels_burned": true,
+      "web_width": 1920,
+      "note": "2x2 composed by gpu-runbook with captions and legends burned in (Camera picture / Class of every pixel / A box per road user / Depth, near to far m); encoded wider so the legends stay legible",
+      "video": "dec8/LB_c30/clip",
+      "frame_glob": "panel_[0-9]*.png",
+      "frames": 270,
+      "fps": 30,
+      "depth_m": [
+        2.9,
+        81.4
+      ]
+    },
+    {
+      "id": "secam_2",
+      "kind": "clip",
+      "slot": "security",
+      "shows": "A drive camera: cars passing on the street beyond the drive",
+      "caption": "Lot 34's drive camera",
+      "scene": "bryn_mawr_default (seed 7)",
+      "time": "Oct 15, 3 pm, scattered clouds (cloud_cover 0.3)",
+      "view": {
+        "camera": "/World/Lots/Lot_0034/Cameras/Drive"
+      },
+      "video": "dec8/S_day/secclips/sec_lot_0034_drive",
+      "fps": 30,
+      "frames": 270,
+      "note": "6% beds in view; Sam's pick (Dec 8). Being re-rendered at cloud_cover 0.3; the current frames are the clear-sky take. The sensor 2x2 uses this camera."
+    },
+    {
+      "id": "secam_1",
+      "kind": "clip",
+      "slot": "security",
+      "shows": "Lot 1's Drive camera: street traffic and walkers; 4% planting beds in view",
+      "caption": "Lot 1's drive camera",
+      "scene": "bryn_mawr_default (seed 7)",
+      "time": "Oct 15, 3 pm, scattered clouds (cloud_cover 0.3)",
+      "view": {
+        "camera": "/World/Lots/Lot_0001/Cameras/Drive"
+      },
+      "video": "dec8/S_day/secclips/sec_lot_0001_drive",
+      "frames": 270,
+      "fps": 30
+    },
+    {
+      "id": "secam_3",
+      "kind": "clip",
+      "slot": "security",
+      "shows": "Lot 38's Drive camera: street traffic and walkers; 2% planting beds in view",
+      "caption": "Lot 38's drive camera",
+      "scene": "bryn_mawr_default (seed 7)",
+      "time": "Oct 15, 3 pm, scattered clouds (cloud_cover 0.3)",
+      "view": {
+        "camera": "/World/Lots/Lot_0038/Cameras/Drive"
+      },
+      "video": "dec8/S_day/secclips/sec_lot_0038_drive",
+      "frames": 270,
+      "fps": 30
+    },
+    {
+      "id": "isaac_aerial",
+      "slot": "pipeline: Surroundings",
+      "shows": "Seed 7 in Isaac Sim from 650 m up: the whole neighbourhood",
+      "scene": "bryn_mawr_default (seed 7)",
+      "isaac": "dec8/recording/aerial_seed7_first.png"
+    }
+  ],
+  "preset_shot": {
+    "_about": "One shot per preset, id preset_<name>: the preset's own scene (its seed and settings, presets/<name>.json, its own time of day), from one fixed oblique view so the presets compare.",
+    "shows": "Mid-map oblique from the south: streets, houses, yards, trees",
+    "view": {
+      "eye": [
+        0,
+        -150,
+        95
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "focal_mm": 30
+    },
+    "render": "presets2/out/presets_final/{key}.png",
+    "omit": [
+      "grand_estates_dusk",
+      "postwar_culdesacs_dusk",
+      "quiet_sunday_evening"
+    ],
+    "_omit": "Presets left off the website's grid (they stay in presets/); 9 shown, 3 by 3."
+  }
+}
