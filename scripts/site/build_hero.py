@@ -23,7 +23,7 @@ import argparse
 import shutil
 import subprocess
 import tempfile
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -31,6 +31,10 @@ from PIL import Image, ImageDraw, ImageFont
 W, H, FPS = 1920, 1080, 30
 FADE = 0.4               # s: crossfade between shots
 STILL = 1.7              # s: each variety still
+# The Dec 8 aerial (1280x720) shows the edge of the ground, khaki beyond the woods, in its top corners. Measured: the
+# largest 16:9 crop that stays 6 px clear of that edge in every frame of the shot (sampled at 8 fps, 2-6 s). It is
+# enlarged 1.33x in the 1280 cut and 2.0x in the 1920 one.
+AERIAL_CROP = (960, 540, 154, 178)
 SENSOR_VIEW = 2.4        # s: each sensor view in the site cut
 PUSH = 0.05              # a still grows by this fraction over its shot
 FONT = "/System/Library/Fonts/Helvetica.ttc"
@@ -48,18 +52,19 @@ class Shot:
     caption: str = ""
     place: str = "corner"           # corner | centre
     into: str = "fade"              # the xfade transition into this shot
+    crop: tuple[int, int, int, int] | None = None   # w, h, x, y in source pixels, before scaling to the frame
 
 
 def plan(cap: Path, views: Path, variety: list[tuple[Path, str]]) -> dict[str, list[Shot]]:
     """Both cuts' shots. Isaac sources are the Dec 8 GPU session's captures. The labelled panel titles its quadrants
     and puts legends along their edges, so its caption sits at the centre, above the seam."""
     common = [Shot(f, 0.0, STILL, c) for f, c in variety] + [
-        Shot(cap / "recording/aerial_seed7.mp4", 2.0, 4.0, "Seed 7 in Isaac Sim 6.0")]
+        Shot(cap / "recording/aerial_seed7.mp4", 2.0, 4.0, "Seed 7 in Isaac Sim 6.0", crop=AERIAL_CROP)]
     # The panel's own camera, unlabelled first. The site cut opens its sensor views on that same picture instead.
     portfolio = common + [
         Shot(cap / "sec_lot_0034_drive_c30.mp4", 0.0, 3.5, "A security camera on one of its driveways"),
         Shot(cap / "LB_c30/clip/labels_panel.mp4", 0.0, 7.0, "What it records: picture, labels, boxes, depth", "centre")]
-    site = [Shot(s.src, s.start, s.length) for s in common]
+    site = [replace(s, caption="") for s in common]          # same shots, uncaptioned
     t = 0.0
     for i, view in enumerate(("rgb", "boxes", "semantic", "depth")):   # one camera: each wipe lands on the same moment
         site.append(Shot(views / f"{view}.mp4", t, SENSOR_VIEW, into="wipeleft" if i else "fade"))
@@ -87,7 +92,8 @@ def segment(shot: Shot, out: Path) -> None:
                 f"zoompan=z='1+{PUSH}*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s={W}x{H}:fps={FPS}")
         inp = ["-loop", "1", "-framerate", str(FPS), "-t", f"{shot.length}", "-i", str(shot.src)]
     else:
-        base = f"scale={W}:{H}:force_original_aspect_ratio=decrease,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps={FPS}"
+        crop = "crop={}:{}:{}:{},".format(*shot.crop) if shot.crop else ""
+        base = f"{crop}scale={W}:{H}:force_original_aspect_ratio=decrease:flags=lanczos,pad={W}:{H}:(ow-iw)/2:(oh-ih)/2,fps={FPS}"
         inp = ["-ss", f"{shot.start}", "-t", f"{shot.length}", "-i", str(shot.src)]
     fc = f"[0:v]{base},trim=end_frame={n},setpts=PTS-STARTPTS,format=yuv420p[v]"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *inp, "-filter_complex", fc,
