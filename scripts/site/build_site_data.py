@@ -11,6 +11,9 @@ settings, the plan is rebuilt from them (~40 s for seed 7) and checked against t
 Data files are .js (`window.SITE_* = {...}`), not .json, because browsers block fetch() from
 file:// and the site must open by double-click.
 
+Last, scripts/site/prerender.py writes the JS-rendered sections (hurdles, assets, what's next) and
+the hero still into index.html, so the page has real content with JS off.
+
 Images: every render is a shot in site/shots.json (id, what it must show, scene, time, view,
 resolution). The site shows Isaac Sim captures only: a shot's `isaac` image (under --captures,
 or `pr-media:<path>`), else <captures>/<id>.png; a clip's `video` (a video file or a folder of PNG frames; optional `end` in seconds trims it), else the one <id>.mp4 anywhere under --captures. A
@@ -28,6 +31,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import prerender  # noqa: E402  (scripts/site/prerender.py)
 
 REPO = Path(__file__).resolve().parents[2]
 SITE = REPO / "site"
@@ -398,12 +404,12 @@ def main() -> None:
         files = [f for f in SITE.rglob("*") if f.is_file() and f.name != "shots.json"]
         vids = sum(f.stat().st_size for f in files if f.suffix == ".mp4")
         print(f"page weight {sum(f.stat().st_size for f in files) / 1e6:.1f} MB (video {vids / 1e6:.1f} MB)")
-    if a.images_only:
-        return
-    _write_js("presets.js", "SITE_PRESETS", presets)
-    _write_js("hurdles.js", "SITE_HURDLES", build_hurdles())
-    if a.export:
-        _write_js("map.js", "SITE_MAP", build_map(a.export))
+    if not a.images_only:
+        _write_js("presets.js", "SITE_PRESETS", presets)
+        _write_js("hurdles.js", "SITE_HURDLES", build_hurdles())
+        if a.export:
+            _write_js("map.js", "SITE_MAP", build_map(a.export))
+    prerender.main()   # the JS-rendered sections and the hero still, written into index.html for a page without JS
 
 
 if __name__ == "__main__":

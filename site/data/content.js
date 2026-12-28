@@ -1,7 +1,7 @@
 // Site content as data: edit here (or regenerate with scripts/site/build_site_data.py), not in index.html.
 window.SITE = {
-  // The HDA chain, one entry per NBHD HDA (`title` is its name on the site). `stages` name entries of neighborhood.plan.STAGES (data/schema.js gives
-  // their modules and the settings each reads); key parameters are derived from them.
+  // The HDA chain, one entry per NBHD HDA (`title` is its name on the site). `stages` name entries of neighborhood.plan.STAGES
+  // (a reference for whoever edits this; the page doesn't read them since the Parameters section went).
   // Picture: `plot` = plan layers (plan.js) drawn from data/map.js, `view` = [x, y, w, h] world
   // meters; or `shot` = an id in site/shots.json (`credit` labels it); or `tree` = the USD file
   // tree. A stage with none of these shows no picture.

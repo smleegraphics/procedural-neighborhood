@@ -105,6 +105,10 @@ PYTHONPATH=python .venv/bin/python -m scene_agent rehearse --config agent/topolo
 
 Example prompts: "Pick a house with a backyard camera and tell me about its cameras.", "Switch to dusk.", "Give the cameras a wider lens.", "Make me a denser postwar cul-de-sac neighborhood at dusk." On the Mac I test it against a fake Isaac that runs the extension's own channel code (`tests/test_scene_agent.py`), and the live changes ran in Isaac Sim during the Dec 8 GPU session.
 
+## How I built it
+
+I built it with Claude Code agents, and my job was mostly deciding what to build and checking what came back. One session acted as coordinator: it kept the plan and a board of work streams, and handed each piece to an agent working in its own git worktree and branch, so several could work at once without stepping on each other. A Houdini MCP let the agents drive a live Houdini session: build nodes, cook them and look at the viewport. Isaac Sim doesn't run on my Mac, so I rented an NVIDIA L4 on Brev for the Isaac checks and tried each feature there before building it for real. The guard rails were tests: plain-Python plan checks, USD checks on every export, Houdini end-to-end tests, and a 300-plan sweep before any change to streets or lots merges. Every change came in as a pull request, and I merged them myself.
+
 ## Tests
 
 ```bash

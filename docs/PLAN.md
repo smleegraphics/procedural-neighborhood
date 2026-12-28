@@ -47,7 +47,7 @@ Streets → Lots → House Placement → Houses → Yard Layout → Trees → Ca
 
 - **Interactively:** open `houdini/neighborhood.hiplc`, change "road network type", "pool share" or the seed, watch the neighborhood update. The last node writes the USD.
 - **Automated:** `hython -m <package> generate --preset postwar_dusk --seed 42` runs the same chain without Houdini's window. This is what an AI agent calls, and what a sweep of hundreds of seeds uses (Houdini's task system, PDG).
-- **Both give identical USD** for the same seed and settings; a test checks this.
+- **Both give identical USD** for the same seed and settings: both call the same writer, and hashing a scene written each way matched (checked by hand; a test checks that two headless runs match).
 
 ### 3.2 Inside each stage: decide as data, then build
 ```
@@ -331,7 +331,7 @@ further out, which keeps the cost bounded). Known limits are in `docs/WRITEUP.md
 
 ## 9. How we check it
 
-- **Automated, every run:** Z-up, metres, 60 fps, default prim; same seed → identical files; interactive .hip and headless command → identical files; streets connect (§4.1 checks); 3 cameras per home, none inside geometry; no absolute file paths; real-world sizes; every optional feature forced off and forced on still builds.
+- **Automated, every run:** Z-up, metres, 60 fps, default prim; same seed → identical files (two headless runs); streets connect (§4.1 checks); 3 cameras per home, none inside geometry; no absolute file paths; real-world sizes; every optional feature forced off and forced on still builds.
 - **Visual:** renders from Houdini for each preset and time of day, looked at before a change is called done.
 - **Isaac Sim:** short sessions on a rented cloud GPU (NVIDIA L4). Every feature not yet proven in Isaac was probed there before it was built for real (instancing and labels, MaterialX nodes, lens schemas, kinematic bodies, night emission); the last session measured frame rate, curbs and night on full scenes. Anything not checked there is written down as "checked in Houdini / usdview only".
 
