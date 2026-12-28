@@ -318,7 +318,7 @@ def house_shells(house: House) -> list[tuple[str, str | tuple[str, ...], RGB, hg
             top = hg.roof_faces(p.footprint, "shed", p.roof_axis, p.pitch_deg, p.eave_height, o, t)
             out.append(_roof(house, top, t))
             post_top = p.eave_height + POST * math.tan(math.radians(p.pitch_deg))   # into the sloping slab
-            out += [("Walls", "trim", house.trim_color, shell) for post in _posts(p) for shell in _column(post, post_top)]
+            out += [("Walls", "trim", house.trim_color, shell) for post in _posts(house, p) for shell in _column(post, post_top)]
             out += [("Walls", "trim", house.trim_color, shell) for shell in _porch_rails(house, p)]
             continue
         top = hg.roof_faces(p.footprint, p.roof, p.roof_axis, p.pitch_deg, p.eave_height, o, t)
@@ -373,20 +373,30 @@ def porch_rail_runs(house: House) -> list[tuple[Pt, Pt]]:
 
 
 def _rail_runs(house: House, porch: Part) -> list[tuple[Pt, Pt]]:
-    """One porch's railing centre lines (porch_rail_runs)."""
+    """One porch's railing centre lines (porch_rail_runs): along the front from post face to post
+    face, stopping at the posts that frame the door bay, and back to the house at the ends."""
     out = []
     a, c = hg.frame(porch.roof_axis)                # a: towards the front; c: along it
     a0, a1, c0, c1 = hg.extents(porch.footprint, a, c)
     w = lambda u, v: (a[0] * u + c[0] * v, a[1] * u + c[1] * v)
     s = a1 - POST / 2                               # the posts' centre line
-    land = house.front_door.landing
-    gap = land[0] * c[0] + land[1] * c[1]
-    for lo, hi in ((c0 + POST, gap - RAIL_DOOR_GAP), (gap + RAIL_DOOR_GAP, c1 - POST)):
-        if hi - lo > 0.3:
-            out.append((w(s, lo), w(s, hi)))
+    lo, hi = _door_bay(house, porch)
+    for r0, r1 in ((c0 + POST, lo - POST), (hi + POST, c1 - POST)):
+        if r1 - r0 > 0.3:
+            out.append((w(s, r0), w(s, r1)))
     for v in (c0 + POST / 2, c1 - POST / 2):
         out.append((w(a0, v), w(s - POST / 2, v)))
     return out
+
+
+def _door_bay(house: House, porch: Part) -> tuple[float, float]:
+    """The clear opening in the porch front for the walk to the door, along the porch (its c
+    coordinate, hg.frame(porch.roof_axis)): RAIL_DOOR_GAP either side of the door's landing.
+    The railing stops at it and a post stands either side of it (_posts), never in it."""
+    _, c = hg.frame(porch.roof_axis)
+    land = house.front_door.landing
+    gap = land[0] * c[0] + land[1] * c[1]
+    return gap - RAIL_DOOR_GAP, gap + RAIL_DOOR_GAP
 
 
 def _porch_rails(house: House, porch: Part) -> list[hg.Shell]:
@@ -411,17 +421,22 @@ def _porch_rails(house: House, porch: Part) -> list[hg.Shell]:
     return out
 
 
-def _posts(porch: Part) -> list[list[Pt]]:
-    """Square posts along the porch's front edge, at both ends and at most POST_SPACING apart."""
+def _posts(house: House, porch: Part) -> list[list[Pt]]:
+    """Square posts along the porch's front edge: one at each end, one either side of the door bay
+    (_door_bay) so none stands in front of the door, and more between, at most POST_SPACING apart
+    centre to centre."""
     a, c = hg.frame(porch.roof_axis)            # a: downhill (towards the front)
     a0, a1, c0, c1 = hg.extents(porch.footprint, a, c)
-    n = max(1, math.ceil((c1 - c0 - POST) / POST_SPACING))
+    lo, hi = _door_bay(house, porch)
     s = a1 - POST                               # just inside the front edge
-    out = []
-    for i in range(n + 1):
-        t = c0 + (c1 - c0 - POST) * i / n
-        out.append([(a[0] * u + c[0] * v, a[1] * u + c[1] * v) for u, v in ((s, t), (s + POST, t), (s + POST, t + POST), (s, t + POST))])
-    return [_ccw(Polygon(q)) for q in out]
+    starts = []                                 # each post's low edge along c
+    for end, bay in ((c0, lo - POST), (c1 - POST, hi)):  # each side: from the end post to the bay post
+        span = abs(bay - end)
+        n = math.ceil(span / POST_SPACING) if span >= POST else 0   # 0: no room for both, the end post alone
+        starts += [end + (bay - end) * i / n for i in range(n + 1)] if n else [end]
+    return [_ccw(Polygon([(a[0] * u + c[0] * v, a[1] * u + c[1] * v)
+                          for u, v in ((s, t), (s + POST, t), (s + POST, t + POST), (s, t + POST))]))
+            for t in starts]
 
 
 # --- hand-off helpers ---------------------------------------------------------------------
@@ -558,6 +573,9 @@ def _check_house(h: House, pl: Placement) -> list[str]:
         problems.append("front door isn't on a wall with a free landing")
     if g is not None and math.dist(fd.center, g.door.center) < (fd.width + g.door.width) / 2:
         problems.append("front door runs into the garage door")
+    for p in h.parts:
+        if p.kind == "porch" and any(Polygon(q).intersects(_door_opening(fd, p)) for q in _posts(h, p)):
+            problems.append("a porch post stands in front of the front door")
 
     # 4. Back door: faces away, free landing, not on the garage.
     bd = h.back_door
@@ -582,6 +600,14 @@ def _landing_free(door: Door, shape) -> bool:
     inner = shape.buffer(-TOL)      # a landing on the wall line may round a hair inside
     ray = LineString([door.landing, _add(door.landing, door.facing, CLEAR_OUT)])
     return not inner.contains(Point(door.landing)) and not ray.intersects(inner)
+
+
+def _door_opening(door: Door, porch: Part) -> Polygon:
+    """The door's width swept straight out along its facing to the porch's far edge: what a post
+    must not stand in."""
+    far = max(_dot((q[0] - door.center[0], q[1] - door.center[1]), door.facing) for q in porch.footprint)
+    a, b = _door_span(door)
+    return Polygon([a, b, _add(b, door.facing, far), _add(a, door.facing, far)])
 
 
 def _door_span(door: Door) -> tuple[Pt, Pt]:

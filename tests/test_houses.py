@@ -207,3 +207,35 @@ def test_porch_railings_stay_on_the_porch_and_leave_the_walk_open():
             base = Polygon([p[:2] for p in min(shell, key=lambda f: max(q[2] for q in f))])
             assert deck.contains(base), h.lot
             assert base.distance(land) > RAIL_DOOR_GAP - 0.05, h.lot
+
+
+def _porched(plan):
+    return [(h, p) for h in plan.houses for p in h.parts if p.kind == "porch"]
+
+
+@pytest.mark.parametrize("road_network, seed", seed_cases(SEEDS))
+def test_porch_posts_frame_the_door_and_stay_out_of_its_opening(road_network, seed):
+    """No post in front of the door (seed 7 lot 59 had one: posts spaced evenly over the porch put
+    the middle one on the centred door), one each end, and none further apart than POST_SPACING."""
+    from neighborhood.houses import POST, POST_SPACING, _door_opening, _posts
+    plan = stages(LayoutParams(seed=seed, road_network=road_network), "houses")
+    for h, porch in _porched(plan):
+        posts = [Polygon(q) for q in _posts(h, porch)]
+        opening = _door_opening(h.front_door, porch)
+        assert not any(q.intersects(opening) for q in posts), h.lot
+        a, c = hg.frame(porch.roof_axis)
+        _, _, c0, c1 = hg.extents(porch.footprint, a, c)
+        along = sorted(q.centroid.x * c[0] + q.centroid.y * c[1] for q in posts)
+        assert math.isclose(along[0], c0 + POST / 2) and math.isclose(along[-1], c1 - POST / 2), h.lot
+        assert all(POST <= b - a_ <= POST_SPACING + 1e-9 for a_, b in zip(along, along[1:])), h.lot
+
+
+def test_check_catches_a_post_in_front_of_the_door(monkeypatch):
+    from neighborhood import houses
+    plan = _plan()
+    h, _ = next(iter(_porched(plan)))
+    x, y = h.front_door.landing
+    on_walk = [(x - 0.1, y - 0.1), (x + 0.1, y - 0.1), (x + 0.1, y + 0.1), (x - 0.1, y + 0.1)]
+    monkeypatch.setattr(houses, "_posts", lambda house, porch: [on_walk])
+    assert any("porch post stands in front of the front door" in m
+               for m in check_houses(plan.placements, plan.houses))
