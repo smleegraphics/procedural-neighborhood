@@ -9,6 +9,7 @@
   --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, monospace;
   --wrap: 1400px;
+  --menu-h: 56px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 64px; }
@@ -29,7 +30,7 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 
 /* Sticky menu */
 .menu { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 24px;
-  padding: 0 32px; height: 56px; background: rgba(251, 250, 247, 0.92);
+  padding: 0 32px; height: var(--menu-h); background: rgba(251, 250, 247, 0.92);
   backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .menu .brand { font-family: var(--serif); font-size: 18px; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .menu ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
@@ -39,14 +40,20 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 .menu .gh:hover { border-color: var(--accent); }
 
 /* Hero */
-.hero-media { margin: 0; position: relative; aspect-ratio: 16 / 7; max-height: 50vh; width: 100%; overflow: hidden; background: #ddd; }
-.hero-media .shot img, .hero-media video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }   /* keep the houses and crossroads, not the forest top */
+/* The first screen holds the whole hero, the four results included: the media takes whatever height the text
+   leaves (flex), never less than 28vh and never taller than half the screen or 16:9 of its width. */
+.hero { display: flex; flex-direction: column; min-height: calc(100svh - var(--menu-h)); }
+.hero-media { margin: 0; position: relative; flex: 1 1 0; min-height: 28vh; max-height: min(50vh, 56.25vw); width: 100%; overflow: hidden; background: #ddd; }
+.hero-media .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }   /* keep the houses and crossroads, not the forest top */
 .hero-media video, .hero-media .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-media video { display: none; }
 .hero-media.has-video video { display: block; }
 .hero-media.has-video .shot { display: none; }
-.hero-text { padding-top: 56px; padding-bottom: 24px; }
-.facts { list-style: none; padding: 0; margin: 32px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.hero-text { padding-top: clamp(20px, 4.5vh, 56px); padding-bottom: clamp(16px, 3vh, 32px); }
+.hero h1 { margin-bottom: clamp(10px, 2vh, 20px); }
+.hero .eyebrow { margin-bottom: clamp(6px, 1.4vh, 14px); }
+.hero .lede { margin-bottom: 0; }
+.facts { list-style: none; padding: 0; margin: clamp(16px, 3vh, 32px) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .facts li { border-top: 2px solid var(--ink); padding-top: 12px; font-size: 15px; color: var(--muted); }
 .facts b { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
 
@@ -276,3 +283,18 @@ html.lb-open { overflow: hidden; }
 .lightbox.single .lb-prev, .lightbox.single .lb-next { display: none; }
 @media (max-width: 700px) { .lb-fig, .lb-media img, .lb-media video { max-width: 100vw; } .lb-prev, .lb-next { top: auto; bottom: 16px; transform: none; } }
 .hero-media .credit-tag { background: rgba(0,0,0,.45); color: #fff; font-size: 12px; }
+
+/* Phones: the menu scrolls sideways (fade at its right edge says so), the results stack in one column, and the
+   hero text is a size you read without zooming but doesn't push the results three screens down. */
+@media (max-width: 900px) {
+  .menu ul { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+             mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); padding-right: 28px; }
+}
+@media (max-width: 600px) {
+  .menu { gap: 12px; padding: 0 16px; }
+  .menu ul { gap: 14px; }
+  .menu .gh { padding: 3px 8px; font-size: 13px; }
+  .wrap { padding-left: 20px; padding-right: 20px; }
+  .hero .lede { font-size: 17px; }
+  .facts { grid-template-columns: 1fr; gap: 16px; }
+}
