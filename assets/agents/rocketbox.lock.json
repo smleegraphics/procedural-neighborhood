@@ -1,0 +1,4264 @@
+{
+ "repo": "https://github.com/microsoft/Microsoft-Rocketbox",
+ "commit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+ "tree": "18a36378abdf8dbb7614cf7cd20ce111d8b5f7b3",
+ "license": "MIT",
+ "note": "Pinned subset for pedestrians. Regenerate only on purpose; see scripts/assets/fetch_rocketbox.py.",
+ "files": [
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_crouch_idle.max.fbx",
+   "size": 2108192,
+   "git_sha1": "b38f554fcf6262427d217a421667edb15970adeb"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_documentfile_idle.max.fbx",
+   "size": 4535824,
+   "git_sha1": "a61d97d2ddd83d2aa8565afc7a1c988c9b5924f4"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_documents_idle.max.fbx",
+   "size": 4714768,
+   "git_sha1": "bd64433d8aef7a73bc431a14896225d5b8751ae0"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_drink_idle.max.fbx",
+   "size": 5017600,
+   "git_sha1": "83f760b54faa537048aedaf7ce4ea06afc863306"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_headphones_idle.max.fbx",
+   "size": 5511824,
+   "git_sha1": "602fa32caa93885052c02ddebbfe142d4859a3ea"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_hold_bag_idle_01.max.fbx",
+   "size": 4351872,
+   "git_sha1": "03cace9fa43d0a57d6ed777f3cd4a46415d98bc2"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_angry_01.max.fbx",
+   "size": 4229648,
+   "git_sha1": "60a6728bcb1de93eede0b4fb7de31d62e3772f3f"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_breathe_01.max.fbx",
+   "size": 1379504,
+   "git_sha1": "64d93cc3d5c38dc107d4dad23da70855a64ddb10"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_breathe_02.max.fbx",
+   "size": 2114336,
+   "git_sha1": "f893d627efbf141fb6e10f780d0dd9017fab15ac"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_breathe_03.max.fbx",
+   "size": 2336704,
+   "git_sha1": "fecbe7ce6c66ea3e21bfa3f06e653deceb5aa2cd"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_cough_01.max.fbx",
+   "size": 1646352,
+   "git_sha1": "fc6c1239d92663a6eddb0ba80992c4389bb12a96"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_cough_02.max.fbx",
+   "size": 1735552,
+   "git_sha1": "609e46fce23fa209186a64925d6889eb94720a8a"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_drunk_01.max.fbx",
+   "size": 5237824,
+   "git_sha1": "cb6f1aadaedec800a4e836d4d0c84f05b571f891"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_dust_01.max.fbx",
+   "size": 1692576,
+   "git_sha1": "6a6ce556c79178aab7d8b58f3e758edf884a1a71"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_finger nail_01.max.fbx",
+   "size": 1820608,
+   "git_sha1": "c5237e3228b1556bf95266baf1781ad52a4fc7ff"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_01.max.fbx",
+   "size": 1617760,
+   "git_sha1": "a23f356924457936d90f2c5408d00bba343ae39f"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_02.max.fbx",
+   "size": 1646656,
+   "git_sha1": "9d58bcf3f4863601bca9220070352c094e150e3c"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_look_around_03.max.fbx",
+   "size": 1770960,
+   "git_sha1": "92ff6ab01d8d5ceb1bd012f8357073979b67fe94"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_move_01.max.fbx",
+   "size": 2066688,
+   "git_sha1": "9d0a9978b15dd83742fc8db40e3fe46542c37c00"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_move_leg_01.max.fbx",
+   "size": 2266304,
+   "git_sha1": "9028464adb8f7456d05fa8f946746057db7999b7"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_nervous_01.max.fbx",
+   "size": 7442016,
+   "git_sha1": "02092cc0a8a7faa6b96db5a8df8e1488c8a063de"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_nervous_02.max.fbx",
+   "size": 7452656,
+   "git_sha1": "e6d40fd90292c4b69fbfeaffd649effdeba0c8be"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_nervous_03.max.fbx",
+   "size": 2066688,
+   "git_sha1": "0a67326ef8451f25f3f7b3e59de815dfd4d93f46"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_01.max.fbx",
+   "size": 2959360,
+   "git_sha1": "aecf1d0089ccfc0c381d5395294bb1c8fe0e63ae"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_02.max.fbx",
+   "size": 2335264,
+   "git_sha1": "28ec632624240f1f8ed208c1890f11a5204039b1"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_03.max.fbx",
+   "size": 3058816,
+   "git_sha1": "c2f9df52ba79ed5e26a6929e80df52d246ecc70f"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_04.max.fbx",
+   "size": 5120144,
+   "git_sha1": "9790982b56d0f137f243cf4eff2032bd90f4e916"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_05.max.fbx",
+   "size": 5310288,
+   "git_sha1": "37a213148da7d2fcdb00f2787fe7b2b08371b36f"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_06.max.fbx",
+   "size": 7409216,
+   "git_sha1": "d50988227b52271879e3846bedcc331f3bdda252"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_07.max.fbx",
+   "size": 7686576,
+   "git_sha1": "50ee5a4f6f70e18bee3e29b42ead78bbbb5f9b97"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_08.max.fbx",
+   "size": 5021664,
+   "git_sha1": "8f05beed9cf69d1f40d9f28458008085478c7285"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_neutral_09.max.fbx",
+   "size": 2326688,
+   "git_sha1": "423b33bd7e2a94c0a36f65ad07405730eb0facd4"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_roll_head_01.max.fbx",
+   "size": 2025520,
+   "git_sha1": "618dc63e472a7acd714b8089ecbdaa495bd1ac7a"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_roll_head_02.max.fbx",
+   "size": 1644976,
+   "git_sha1": "5eb50b26f907ca0563c013eceb4b370f74ebff6c"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_scratch_head_01.max.fbx",
+   "size": 1735488,
+   "git_sha1": "3df7b72d0ef648300437d1db5f505d7fc7868b65"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_shake_arms_01.max.fbx",
+   "size": 1659152,
+   "git_sha1": "0264c10f720e1305e95e0a2b8659d7942d63145e"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_shake_leg_01.max.fbx",
+   "size": 2066704,
+   "git_sha1": "283c41645060b9b3a492c044bf258a351e3e2f5b"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_stretch_arms_01.max.fbx",
+   "size": 2192688,
+   "git_sha1": "a2e111bb3d58dda00b014794e409a5f5055c8f11"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_touch_face_01.max.fbx",
+   "size": 1845888,
+   "git_sha1": "576a660fbba989afb34676b4ec2c4ef28b1518ca"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_touch_hair_01.max.fbx",
+   "size": 1696944,
+   "git_sha1": "8fb5d2b0615c246bbcdb090cf4cbec2c5e953e91"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_waiting_01.max.fbx",
+   "size": 7600640,
+   "git_sha1": "bd990bf8b451948e7084917001c37940645b0bf4"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_idle_yawn_01.max.fbx",
+   "size": 2027408,
+   "git_sha1": "2f5f97b4ddd2696f7754585c6ea2a9e93c037c58"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_newspaper_arm_idle.max.fbx",
+   "size": 4531312,
+   "git_sha1": "13bab782321008262435510490e00bd6e03c40e8"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_newspaper_hand_idle.max.fbx",
+   "size": 5641184,
+   "git_sha1": "ecbdd952937a6a18e5eb7a049df411f0d67f4d9a"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_cough.max.fbx",
+   "size": 1602016,
+   "git_sha1": "36a10f64ef70c0274696958ce2d4a99a8c3f740c"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_dust.max.fbx",
+   "size": 1624048,
+   "git_sha1": "4bd3b1c14080dd60bc59b87f5efba2e9a0a3c4b7"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_finger nail.max.fbx",
+   "size": 2100928,
+   "git_sha1": "30f18560d6d503a9d90035540aa180f9f479ac27"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_look_around.max.fbx",
+   "size": 2166576,
+   "git_sha1": "f14844542f03b9383e502d8be080ba947343474d"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_neutral_01.max.fbx",
+   "size": 5562720,
+   "git_sha1": "79951806bd33d35f8302d1d324ac9d265cc5f9dd"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_neutral_02.max.fbx",
+   "size": 5696528,
+   "git_sha1": "a98b2c1a99ff8598115b52d60f7aa9111edd7eaf"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_relaxed_01.max.fbx",
+   "size": 6127488,
+   "git_sha1": "6b0a9081e5c8f4eb2f515c210c2b82f7e58e6d1a"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_roll_head.max.fbx",
+   "size": 2252624,
+   "git_sha1": "8457a1ec3559a75fc5f0183d91bc40c81eb4ed89"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_scratch_head.max.fbx",
+   "size": 1779888,
+   "git_sha1": "a69fcd27b8b3aebfd4f832baf70f308e49a4e256"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_touch_face.max.fbx",
+   "size": 1617584,
+   "git_sha1": "47f926cffb96c1c52c7c23162c795696a9479d91"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_touch_hair.max.fbx",
+   "size": 1833872,
+   "git_sha1": "cbd2534b3adfa8cd82c90b821edfd643b142896e"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_waiting_01.max.fbx",
+   "size": 4509648,
+   "git_sha1": "d079c4e74db4a5a2e78db47607538d315bef2988"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_waiting_02.max.fbx",
+   "size": 4713312,
+   "git_sha1": "2aba630a32004f42d3e45b424236d588614497f3"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_chair_idle_yawn.max.fbx",
+   "size": 2212592,
+   "git_sha1": "ea4ec0e436acfe1b07633b0f5ef953e533f94f74"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_cough.max.fbx",
+   "size": 1486320,
+   "git_sha1": "f1d53770a50808cbd9a4ccd5a37178d9fd386855"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_dust.max.fbx",
+   "size": 1735392,
+   "git_sha1": "f9d43b223d25794cad1e09d6324080f953f74b52"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_look_around.max.fbx",
+   "size": 1735408,
+   "git_sha1": "d94922d2504f664af0ef9b284b37761c1a2c279c"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_neutral_01.max.fbx",
+   "size": 4516208,
+   "git_sha1": "9d9a8f90b4e49cef43944b3134f00a08d0a0f2ca"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_neutral_02.max.fbx",
+   "size": 3890336,
+   "git_sha1": "ad49d2e6dbff56fec04439e5986becb574228cda"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_relaxed_01.max.fbx",
+   "size": 4759104,
+   "git_sha1": "2a18f394e11a9c9342bcb98f1b3d48df46d23fc3"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_roll_head.max.fbx",
+   "size": 2153328,
+   "git_sha1": "711446eb66e123898da155d861647bfd5a36a45b"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_scratch_head.max.fbx",
+   "size": 1539888,
+   "git_sha1": "350295b6d9034863676903784213582ab9cef1ab"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_stretch arms.max.fbx",
+   "size": 2280160,
+   "git_sha1": "a8e0503644f6ac1522d198528193567962805f8b"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_touch_face.max.fbx",
+   "size": 1592496,
+   "git_sha1": "0b29e89af4e1a3857765ec2f99ad9b6eaaab1464"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_touch_hair.max.fbx",
+   "size": 1958544,
+   "git_sha1": "fb0bb82ca2a0a4ba22246655829c33aa73376ba2"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_waiting_01.max.fbx",
+   "size": 4450896,
+   "git_sha1": "977b402e9016975b21b4defe7b6276aca8bf6538"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_sit_table_idle_yawn.max.fbx",
+   "size": 2159248,
+   "git_sha1": "e17ceb590b8187b28f911f866f33b5aca7a38db9"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_trolley_idle.max.fbx",
+   "size": 4249984,
+   "git_sha1": "23ed92d5e182d3c3639c196c792b251d1f8cc042"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_umbrella_idle_01.max.fbx",
+   "size": 5302256,
+   "git_sha1": "af7c57bc277442057ad1591bedacb5b554a3c729"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/f_umbrella_idle_02.max.fbx",
+   "size": 5610880,
+   "git_sha1": "bf8b5ae074a4790f9bd7408c9c84a5c5811cf370"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_crouch_idle.max.fbx",
+   "size": 2106496,
+   "git_sha1": "cded1a52cd9e0683a3fdcda768ac70617a78d88f"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_documentfile_idle.max.fbx",
+   "size": 5551696,
+   "git_sha1": "c6e3a27d89089e68a50e634b8a02fdd594455511"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_documents_idle.max.fbx",
+   "size": 4670352,
+   "git_sha1": "c2dcfbd1df63ac4f5920ca87e0fc98583859a4e1"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_drink_idle.max.fbx",
+   "size": 5229184,
+   "git_sha1": "02acd09ed0ad12d97470f67c01908c35bd219d5d"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_headphones_idle.max.fbx",
+   "size": 4481968,
+   "git_sha1": "63a133ba2d06236d0e029ed91d8be0405cb9f241"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_hold_bag_idle.max.fbx",
+   "size": 5760800,
+   "git_sha1": "326f8ec7ad164ee6523c16a49687a486670313c8"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_angry_01.max.fbx",
+   "size": 4898032,
+   "git_sha1": "48ec25ece47fee39acdbb9f46386d4a1bfe2e7df"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_angry_02.max.fbx",
+   "size": 3233568,
+   "git_sha1": "8637ae432f13e07425fb30ed50218b77c7327991"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_breathe_01.max.fbx",
+   "size": 1397280,
+   "git_sha1": "735b406c2f19cf233f042bfe0424c2a15c053c95"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_breathe_02.max.fbx",
+   "size": 2158176,
+   "git_sha1": "c533945e47b13a6a42af60f9071075713bfa70cc"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_breathe_03.max.fbx",
+   "size": 3092640,
+   "git_sha1": "880bb5ecd0ea8b5b404ea98aa620d7ae1706e334"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_cough_01.max.fbx",
+   "size": 1646352,
+   "git_sha1": "3abdbed154faa1bf185c898caba9da76cd8978ea"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_cough_02.max.fbx",
+   "size": 1651440,
+   "git_sha1": "ceebbcf4e2f6c075959ae5f7d6bd3ec962e1dcd6"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_drunk_01.max.fbx",
+   "size": 7135552,
+   "git_sha1": "06845c1f3a13e08c736fff0286bb2c71a61bdb53"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_drunk_02.max.fbx",
+   "size": 7761792,
+   "git_sha1": "719d221553451a0df6693fb7bb5094967a201d4d"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_dust_01.max.fbx",
+   "size": 1833824,
+   "git_sha1": "261ca567f46e637d4b944092213a51a815ec151c"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_dust_02.max.fbx",
+   "size": 1833824,
+   "git_sha1": "25295f28c39e00328611d0f297bb624a3ad685f3"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_01.max.fbx",
+   "size": 1651456,
+   "git_sha1": "c3c15a1c8b682a13533ea515aa77c44b6476c4b1"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_02.max.fbx",
+   "size": 1624144,
+   "git_sha1": "b7888224d9a01076206d6ecb8d97fe69f2a51ade"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_look_around_03.max.fbx",
+   "size": 2446880,
+   "git_sha1": "a2989b58d93a7b4a343f7e2efd53183e26200fbe"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_nervous_01.max.fbx",
+   "size": 5227600,
+   "git_sha1": "13c98fa7cfc752cb94e25f88919f1307f3337bc3"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_nervous_02.max.fbx",
+   "size": 8150768,
+   "git_sha1": "eba03caa84617560ac9e6a636b1f8360ebd41ec6"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_nervous_03.max.fbx",
+   "size": 2780736,
+   "git_sha1": "8c85d1a8009decd2877d59b2dc90b0a6350393e0"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_01.max.fbx",
+   "size": 2418544,
+   "git_sha1": "a2d92c3326a9c503af677c9fa6082387f060d6c4"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_02.max.fbx",
+   "size": 2938656,
+   "git_sha1": "2695d73f52c4d83540fdc7a49551fbe4a8d5c3b7"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_03.max.fbx",
+   "size": 5466800,
+   "git_sha1": "29ffa05f05f4d5453d7be0e93a4b63a61086dcfb"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_04.max.fbx",
+   "size": 6073920,
+   "git_sha1": "0870f547eca2b20472ad1e884a202c08f21c9785"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_05.max.fbx",
+   "size": 5716640,
+   "git_sha1": "e4e5190fc1ddf207cc3d2a4d65a24dc2aa6893cb"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_06.max.fbx",
+   "size": 5411552,
+   "git_sha1": "31a92917050618d56158d2c0d527b95305d74da9"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_07.max.fbx",
+   "size": 5113152,
+   "git_sha1": "0eeef44989e817ab56b375838a69a473cc09a623"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_08.max.fbx",
+   "size": 8102912,
+   "git_sha1": "66d6f4dd30dee395efa620bf4c9ba9854c7bd573"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_09.max.fbx",
+   "size": 3791648,
+   "git_sha1": "e384f17c67c6b692f4171fb4ad3b433270347bdd"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_roll_head_01.max.fbx",
+   "size": 2265840,
+   "git_sha1": "3a2d6be47c085ddbab8c6c0e980ea31d322006f9"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_scratch_head_01.max.fbx",
+   "size": 1727040,
+   "git_sha1": "ae5d5bae55c09733d6b85583cd22c897803b3e78"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_scratch_head_02.max.fbx",
+   "size": 1585712,
+   "git_sha1": "52551696ce9f6f28487228c6fd2139d25abc0eaf"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_shake_arms_01.max.fbx",
+   "size": 1646368,
+   "git_sha1": "e6866602d56a6ba2633f127b9b85574600087faa"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_shake_leg_01.max.fbx",
+   "size": 1617360,
+   "git_sha1": "07218a31fb8f260e38a02362331f2866c7dd9527"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_stretch_arms_01.max.fbx",
+   "size": 2060592,
+   "git_sha1": "713ec26fcaf817305704647b0f051452f0fc72ee"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_touch_face_01.max.fbx",
+   "size": 1926368,
+   "git_sha1": "71092c184f6f299354102cadf1bcbc0731636218"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_touch_face_02.max.fbx",
+   "size": 2113744,
+   "git_sha1": "aea5c8aab12ffb412f90feec8633fbb4c5b28e4f"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_touch_hair_01.max.fbx",
+   "size": 1733056,
+   "git_sha1": "5cd46abe49d9ba948d868471ee3dc3994e3202c1"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_waiting_01.max.fbx",
+   "size": 7450000,
+   "git_sha1": "d12c10ccf80f0bc821dda6f829fa8939452324ce"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_waiting_02.max.fbx",
+   "size": 5717376,
+   "git_sha1": "a8647505f12e868576fb273e775409a20cffcee0"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_idle_yawn_01.max.fbx",
+   "size": 2089808,
+   "git_sha1": "6d785c251e5cd306c59d34e91d05c12e00bbd80d"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_newspaper_arm_idle.max.fbx",
+   "size": 5732352,
+   "git_sha1": "653c931e443a251f3f54cef46780f2a513c821e4"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_newspaper_hand_idle.max.fbx",
+   "size": 5241040,
+   "git_sha1": "59274f159e66823e0e83830c35cbde6188e706ac"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_cough.max.fbx",
+   "size": 1773824,
+   "git_sha1": "058871bfa643705be9c47950e7ad73469698a9ad"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_dust.max.fbx",
+   "size": 1994256,
+   "git_sha1": "5320f6cdb0b66a04126ace4999c525c30ff49270"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_look_around.max.fbx",
+   "size": 1997872,
+   "git_sha1": "6150958de781ee7dc33597fdb0727eefaa730bc7"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_nervous_01.max.fbx",
+   "size": 7222208,
+   "git_sha1": "2939ade88ffbbaf0feba427884e78c0ec37ad34e"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_neutral_01.max.fbx",
+   "size": 5868640,
+   "git_sha1": "49c0a4e4d666e8d6582486b570a90cc18fd65167"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_neutral_02.max.fbx",
+   "size": 6408736,
+   "git_sha1": "bd3861c9a37e84d164839ac03fa55dc6cb0f88ef"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_relaxed_01.max.fbx",
+   "size": 5949808,
+   "git_sha1": "dd07adaac6e8151be4d3deb8f1f837e52d0122bf"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_roll_head.max.fbx",
+   "size": 2172208,
+   "git_sha1": "06ac06c2b20c75812abdaf44452c05733fd95b0a"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_scratch_head.max.fbx",
+   "size": 2020864,
+   "git_sha1": "77b14f066f634fdc2c16cc85561b44c9a907441d"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_touch_face.max.fbx",
+   "size": 2172512,
+   "git_sha1": "e563aab6425de6f91b002361a5a013aad5547c98"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_touch_hair.max.fbx",
+   "size": 2199088,
+   "git_sha1": "edf98633b56a117c5a9daba82684298d325e5715"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_waiting_01.max.fbx",
+   "size": 7987600,
+   "git_sha1": "0952c2d574374571ea9d461e9fbc69d3dec7b6d6"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_waiting_02.max.fbx",
+   "size": 7669600,
+   "git_sha1": "865616424d311fc374da7ff3be69ed5c91dc4185"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_chair_idle_yawn.max.fbx",
+   "size": 2265648,
+   "git_sha1": "23cd773873a62183c2186c9342ce4468294f9bce"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_cough.max.fbx",
+   "size": 1744192,
+   "git_sha1": "c8bbdc336d52c4f11e3dce75bdc91623152dd2c7"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_dust.max.fbx",
+   "size": 2115536,
+   "git_sha1": "bd47e58b99fae52a8292eb00010e00adf178ac1b"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_look_around.max.fbx",
+   "size": 1983056,
+   "git_sha1": "bd8540cf25de141e02321ea7faff28bc8902cf89"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_nervous_01.max.fbx",
+   "size": 5712096,
+   "git_sha1": "4099cdf6a3b6071b07c532fc3394526686042681"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_neutral_01.max.fbx",
+   "size": 7189408,
+   "git_sha1": "c832ba198e7e45a7077f3d31bae16e351a5cad05"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_neutral_02.max.fbx",
+   "size": 5960992,
+   "git_sha1": "a7a4af5edb9a34e6db1af3cdbb333115fe74ae02"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_relaxed_01.max.fbx",
+   "size": 7158896,
+   "git_sha1": "72e84fd1abd66d45c037fe8fd56039cfc2d77838"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_roll_head.max.fbx",
+   "size": 2374048,
+   "git_sha1": "99865d11139230e78ee5986f501a0a0d6af53184"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_scratch_head.max.fbx",
+   "size": 2133168,
+   "git_sha1": "73a4fcb448ff2134c7f4ddeeed950409efe9afaa"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_touch_face.max.fbx",
+   "size": 2232720,
+   "git_sha1": "9656f4c8eb5629d8fccc9d105259d61ab8f77499"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_touch_hair.max.fbx",
+   "size": 2414176,
+   "git_sha1": "1485f4de5f8928b3f7124d1d34561586f57c9eb4"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_waiting_01.max.fbx",
+   "size": 5398576,
+   "git_sha1": "cc36fb1260428402103a998913c25a464b2336d4"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_sit_table_idle_yawn.max.fbx",
+   "size": 2014752,
+   "git_sha1": "261a53aecbd7f1b579a16d5ae288511c06b38b22"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_trolley_idle.max.fbx",
+   "size": 5322480,
+   "git_sha1": "7da7255c2252bc4cf7cd2a2cf1892b6a0cbb5449"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_umbrella_idle_01.max.fbx",
+   "size": 6778816,
+   "git_sha1": "20e4e59bde5e442c196412491e186e833d3811db"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_static/m_umbrella_idle_02.max.fbx",
+   "size": 5262464,
+   "git_sha1": "d0cc4cac3c1403a8883356a6780fcde6d0740abf"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_run_to_walk.max.fbx",
+   "size": 1147040,
+   "git_sha1": "f73452f3b3db6c005e40fc501187fb87a3cb7ab8"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_bruised.max.fbx",
+   "size": 948912,
+   "git_sha1": "0884a42105665ecbc873a4f7b25be3704f97a557"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_cool_01.max.fbx",
+   "size": 1029584,
+   "git_sha1": "ca3124787f28d5c99fcb3e0d7b51fda2b665490f"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_cool_02.max.fbx",
+   "size": 1119216,
+   "git_sha1": "491553fe4f663909552cc10630328b30c6631900"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_drunk.max.fbx",
+   "size": 1020624,
+   "git_sha1": "d2308cc46b0f25e44c5e0203e7abaded64684e69"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_extremefemale.max.fbx",
+   "size": 939888,
+   "git_sha1": "a29d3cc5fed4d572c05f12c25e00ed800277c720"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_fast_01.max.fbx",
+   "size": 948912,
+   "git_sha1": "c540c1e98b0de244711a5baa7678458b388fe4fc"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_fast_02.max.fbx",
+   "size": 839936,
+   "git_sha1": "b6afd6ca7cca0cbed4dfffc372e1301d4b3daccb"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_fast_03.max.fbx",
+   "size": 958176,
+   "git_sha1": "643ca5e03edcae16ccc75d03fb49afc2d1606135"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_funny_01.max.fbx",
+   "size": 1012352,
+   "git_sha1": "fbe57c03b13eda1ce9c5db7f91cb9f951b7eafec"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_funny_02.max.fbx",
+   "size": 913744,
+   "git_sha1": "e5708b9ae92da5cf5140a069215396e1092c2d99"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_injured.max.fbx",
+   "size": 975776,
+   "git_sha1": "e5c95fa132706974f537345e1ed1918075acb261"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral.max.fbx",
+   "size": 1002832,
+   "git_sha1": "94d6f50765e0865eee6dd439b1ab0ca3511c784e"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_01.max.fbx",
+   "size": 993792,
+   "git_sha1": "c4e604bcbcf46b032533707f2b10a7c4d0b4811c"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_02.max.fbx",
+   "size": 1003600,
+   "git_sha1": "c51e61e132cb17d1894d44507f2569b3d0883365"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_03.max.fbx",
+   "size": 1039536,
+   "git_sha1": "3e6b09caa31834c9c8c6c891ab5ec342c162374c"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral_04.max.fbx",
+   "size": 1002848,
+   "git_sha1": "3bb8200faf2859756a0daf172e1eb2037ae09442"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_self-assured.max.fbx",
+   "size": 994832,
+   "git_sha1": "bf22894dfa8ed1068c560bdfef3706041712b946"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_slow_01.max.fbx",
+   "size": 1075504,
+   "git_sha1": "63be9fe12467c3f61ebaf094fedbbd0261a594bf"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_slow_02.max.fbx",
+   "size": 1039504,
+   "git_sha1": "797cf1e6fc664d55ad4b811a492b451dff6e6834"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_start.max.fbx",
+   "size": 922800,
+   "git_sha1": "196cc8b3e03534d91a3a2b3b3b58d6f18948c6a2"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_stop.max.fbx",
+   "size": 1147184,
+   "git_sha1": "fcf5d47314b68b447ad68280c040c936343128e6"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_stroll_01.max.fbx",
+   "size": 1048576,
+   "git_sha1": "705ca8f5c44dfb5514ccc83a1e2f4fdc4bbb7d4d"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_stroll_02.max.fbx",
+   "size": 1253616,
+   "git_sha1": "8ad0cd09436e2806fa9d0d910a93e8d1ff83dbeb"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_to_run.max.fbx",
+   "size": 1200944,
+   "git_sha1": "9cf4e8a43baf05a956ae781c6b3fed974d91c2ae"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_run_to_walk.max.fbx",
+   "size": 887056,
+   "git_sha1": "c6fa1fe0a40953d94453bc272d4dc0127a50d97d"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_bruised.max.fbx",
+   "size": 1352016,
+   "git_sha1": "99f82beffb35af7ddc3633e0870fb596e3f298fc"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_cool_01.max.fbx",
+   "size": 1012368,
+   "git_sha1": "5db317f8aac610da480814c12076888b1fac4f1b"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_cool_02.max.fbx",
+   "size": 976464,
+   "git_sha1": "04fc939c186452d1a7ca8da0d62e2ca41abfd653"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_drunk.max.fbx",
+   "size": 1342864,
+   "git_sha1": "c4076fe32f13f0b96eccdf2a52f60fc635cf4794"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_fast_01.max.fbx",
+   "size": 957776,
+   "git_sha1": "c1c691e1b654565282bd15cf49df81af0b18626f"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_fast_02.max.fbx",
+   "size": 913536,
+   "git_sha1": "b2e0a69a5132839a55522c8cecdc2656a3e8ac4e"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_funny_01.max.fbx",
+   "size": 1030528,
+   "git_sha1": "e4e004c76dcb85335a7391a4c1331b55dbb1a12c"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_funny_02.max.fbx",
+   "size": 949648,
+   "git_sha1": "b7318479ebca0e6187fe6b3dd7f5df3e0f8e61ad"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral.max.fbx",
+   "size": 958512,
+   "git_sha1": "f8816638330d02fb31920d46851188b920d66ab1"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_01.max.fbx",
+   "size": 994336,
+   "git_sha1": "33955a38a7db608935477e7a0fd605dee5230c0c"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_02.max.fbx",
+   "size": 958640,
+   "git_sha1": "b4fc372186ed1c7f0efd52dae4e542534d9323f2"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_03.max.fbx",
+   "size": 958528,
+   "git_sha1": "53680bf8d8e948f9befc5f4c16961a9da7b44a75"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_slow_01.max.fbx",
+   "size": 1066224,
+   "git_sha1": "45e516056396f2be70a533689c45ce8b144209a4"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_slow_02.max.fbx",
+   "size": 1012240,
+   "git_sha1": "51a64f52193e1a8ae1664f2a6c6239f6a80963bf"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_start.max.fbx",
+   "size": 931792,
+   "git_sha1": "ea49c0c4972ad1bf4d0124ea8ecb3d1f451698e9"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_stop.max.fbx",
+   "size": 1209760,
+   "git_sha1": "ce2f2359034c5df29f03cd4d645356af3da20881"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_stroll_01.max.fbx",
+   "size": 1093264,
+   "git_sha1": "3a32fdcb3b027923c0f76dd4e82a419072e2a33a"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_stroll_02.max.fbx",
+   "size": 1163680,
+   "git_sha1": "c0b3485ed4690dce7e4d694b82a3d19044415110"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xy/m_walk_to_run.max.fbx",
+   "size": 922608,
+   "git_sha1": "c951f90b607c083e9b12da69d0af92d984c1bcc6"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/f_turn_left_120_to_walk.max.fbx",
+   "size": 1220496,
+   "git_sha1": "c8f013fe5bbd49e5b18ebbef139c8df64b0ce937"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/f_turn_left_180_to_walk.max.fbx",
+   "size": 1130496,
+   "git_sha1": "89ba6260566a2705a5e180144e865d45b5485e3b"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/f_turn_left_60_to_walk.max.fbx",
+   "size": 1094400,
+   "git_sha1": "5a416149844012cac4d90b62b1b561264dd933c8"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/f_turn_right_120_to_walk.max.fbx",
+   "size": 950496,
+   "git_sha1": "4262abd0166f5289453da27c20110105ee840cb1"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/f_turn_right_180_to_walk.max.fbx",
+   "size": 1022304,
+   "git_sha1": "e9f1e9c9ae26933e27a71832fca90d478af3bd23"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/f_turn_right_60_to_walk.max.fbx",
+   "size": 878496,
+   "git_sha1": "e4c5d3058f1053d7358a3192cd8a4d9bf444a1ee"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/f_waiting_walk.max.fbx",
+   "size": 10017216,
+   "git_sha1": "33eefda187796289170429339671b76aeeaaa248"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/m_turn_left_120_to_walk.max.fbx",
+   "size": 1085408,
+   "git_sha1": "ee8bea96350b6dd5f2d4fc0247f1662d910667f9"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/m_turn_left_180_to_walk.max.fbx",
+   "size": 1112400,
+   "git_sha1": "e1fd0d76ea4f9a810368d7d0040e18c1f24a450a"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/m_turn_left_60_to_walk.max.fbx",
+   "size": 725408,
+   "git_sha1": "8622d2bc5ccab0aed3cf2c987e93ac83f38236ce"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/m_turn_right_120_to_walk.max.fbx",
+   "size": 932512,
+   "git_sha1": "9ed3668df1c92a2866e826df43ffb27851659a8f"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/m_turn_right_180_to_walk.max.fbx",
+   "size": 1229504,
+   "git_sha1": "1064ffca9a2597b36023249faffb74ba655af095"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/m_turn_right_60_to_walk.max.fbx",
+   "size": 1022208,
+   "git_sha1": "4f33c88522f910dade485b83696296b1c2f3d0c3"
+  },
+  {
+   "path": "Assets/Animations/all_animations_max_motextr_xyz/m_waiting_walk.max.fbx",
+   "size": 5651936,
+   "git_sha1": "fca2a1bca7fc2547c23e46e2269a253747ff0480"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_01/Export/Female_Adult_01.fbx",
+   "size": 609152,
+   "git_sha1": "59e6c03fa86691cda806ef5d5b040e462c0fb9c1"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_01/Female_Adult_01.png",
+   "size": 434013,
+   "git_sha1": "58adfb9b4ce686b7255ac75d93cf21ecb1306d43"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_01/Textures/WrinklesNormal.shader",
+   "size": 699,
+   "git_sha1": "036deb8e50874725042b8809d9611e4d2af16c82"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_01/Textures/f001_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "25852db0db1f44a0de0643ce1e09c88aef587e6f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_01/Textures/f001_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "345ba24adc6d429a1e0967c0010588b88892be46"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_01/Textures/f001_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "4cb0a66433aac02a3899c2ceeceb4e11880e6395"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_01/Textures/f001_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "0cdc62ab47da3dca01aff0bb179159865a559c63"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_01/Textures/f001_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "6de1fb458c746154713e8c34039add24f4ba9f6d"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_01/Textures/f001_head_normal_wrinkle.tga",
+   "size": 12582956,
+   "git_sha1": "3e45bb8665b06c0feb6ffe7e765315059dc75bed"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_01/Textures/f001_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "47a70e2ff5ed71ff3152019bc46845ef7ff3fbf8"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_01/Textures/f001_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "de21a9e69c88e539da6a5050eaceadd026e99b62"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_01/Textures/head.mat",
+   "size": 2824,
+   "git_sha1": "e6c3aa790a4d589e0ecf757189dc26f7f2181b1e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_02/Export/Female_Adult_02.fbx",
+   "size": 580800,
+   "git_sha1": "9a165315f36c7a34e339919f84419a9f0b90fa0a"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_02/Female_Adult_02.png",
+   "size": 415947,
+   "git_sha1": "9446975f5f04e5de5f8365b5c3205c9abc2e4848"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_02/Textures/f002_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "5eb8ee83281a7526544a80ddf9804507670eb049"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_02/Textures/f002_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "abf938f475ef06475fe8b9e4438c101a768bdfe1"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_02/Textures/f002_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "4180db9edd1ddf97e87f1f313edd8a6c30cdbf4b"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_02/Textures/f002_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "8f59bb553f24d3581de68bcf4683695c014bcc0f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_02/Textures/f002_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "87599b637b1816a17a02cadc0a74c944f1fe33ee"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_02/Textures/f002_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "8ee35bf04070d796e76a950747f2832085108bea"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_02/Textures/f002_opacity_color.tga",
+   "size": 4194348,
+   "git_sha1": "3d930c42ed476ab3f58548e5ee33e10ea9f02a27"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_03/Export/Female_Adult_03.fbx",
+   "size": 791312,
+   "git_sha1": "9ff910a80e1572c35f9064bfe649c58898f946c2"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_03/Female_Adult_03.png",
+   "size": 400279,
+   "git_sha1": "35cec2f4a349a8d082b498aa65a09097de9150c1"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_03/Textures/f003_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "6e7e0bba4a2c5fd119c2f40bf3886ec2ebd89af0"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_03/Textures/f003_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "9d67f0877bd2a0c3cf7bc87f6912fb08d0e9961e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_03/Textures/f003_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "b8380ac1d5129b580b4beb3f30773a41cbe3c116"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_03/Textures/f003_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "b185268832e1b05b2e30434b714ed1a50c79726f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_03/Textures/f003_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "cbbd2e6c901da2c10c37556ac4324e3a4d2b8f40"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_03/Textures/f003_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "e5074769477d1c60287e92e8e2ab1439e9152e6e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_03/Textures/f003_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "7967eb62237314e3c76ae437a259f94052a032c3"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_04/Export/Female_Adult_04.fbx",
+   "size": 635552,
+   "git_sha1": "cf5a84ba111473c662e1ad77ae6c68d840e4ec71"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_04/Female_Adult_04.png",
+   "size": 430066,
+   "git_sha1": "0b9d73e3fad02961c2ae3b27118274f1a9b5cb43"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_04/Textures/f004_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "d087c788a3d06ddff161f7d726e5964d10ab5679"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_04/Textures/f004_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "f4a57692ebc603687d65eda16a8286c03e745963"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_04/Textures/f004_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "c1d4bb6286f05fe8dfb95d8cfe9adbb776b2088c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_04/Textures/f004_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "8431d9774e3d416447096367fecf4a0f75bc7ea5"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_04/Textures/f004_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "ab4de4da7bd926286f7088a5e9caeb0a2344a479"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_04/Textures/f004_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "f214cdb37ef002377784c73cd27b38bffddbcfee"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_04/Textures/f004_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "86f656686004a338b13026515c7395c946170352"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_05/Export/Female_Adult_05.fbx",
+   "size": 594160,
+   "git_sha1": "274cecdf013dc574f9739f24ed52c31b19f45f0b"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_05/Female_Adult_05.png",
+   "size": 420293,
+   "git_sha1": "58b8ad0219b1e0ced5030365e66bfa1b1101d054"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_05/Textures/f005_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "9d5cbf117974d4b0d72f5c7a5dd690d2da0713f3"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_05/Textures/f005_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "37d064fd445d3e8e2ecf152bdfa05f36e4345c65"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_05/Textures/f005_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "a71d6fdc98b588a477832a6cb575c58ee448088e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_05/Textures/f005_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "7cf9fba106546281fba14bb9d67c4234e45b069c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_05/Textures/f005_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "25be0c99e1231b421a4eb0eacb22d13cdc669a2f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_05/Textures/f005_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "e58052affb00e1b0b14cabb9f738d355df598008"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_05/Textures/f005_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "7c94e9b9b0bad515023e5e3509a58c874bce29d6"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_06/Export/Female_Adult_06.fbx",
+   "size": 529632,
+   "git_sha1": "e9e4ab1ae4bf91387bf239984d4b07f875db8f6f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_06/Female_Adult_06.png",
+   "size": 466661,
+   "git_sha1": "7c1d74f0450d9c5db56ab707d45af8bcf3914e6e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_06/Textures/f202_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "ef6cb97a6e4fa9c7608d6688e6778384b9419606"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_06/Textures/f202_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "1887885a0ded37dd9bdf329b3371223142a0e91a"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_06/Textures/f202_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "0c488202785eefe9c02cfa5c436de4d15f78e98b"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_06/Textures/f202_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "a9ba3b91c36f00ab080f18ba9b34794dd43f1dd7"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_06/Textures/f202_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "ae8a529c6c503fa7cb64b8086b19cf5b9634dc68"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_06/Textures/f202_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "5806475b59e256018d0575aec77d926156ab1138"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_06/Textures/f202_opacity_color.tga",
+   "size": 4194348,
+   "git_sha1": "b776361993d745d54ac6a5d66002c4840254e5d1"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_07/Export/Female_Adult_07.fbx",
+   "size": 591744,
+   "git_sha1": "0b8373661b0ba139a9e5bb0058c701b8760a4388"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_07/Female_Adult_07.png",
+   "size": 421304,
+   "git_sha1": "55bd827766cea6a734d9cbbd3d276a660aea24c4"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_07/Textures/f007_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "680a60b978fc8cdb769c1b934df002849c9a117f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_07/Textures/f007_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "7cd6fb54b9e395667bc8887eb1c2b7b9c089bb9f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_07/Textures/f007_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "fdb2d29273a8b76fe341408b4b2ddf39bc572576"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_07/Textures/f007_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "002178145d7acf33268183ceb639c72e60ebb81a"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_07/Textures/f007_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "6dcc7b40e0efc268990ec384a81ee02289381886"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_07/Textures/f007_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "6c3bc5518a3d28b3b4bf583829b59e6eedcfa33c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_07/Textures/f007_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "cb855dcfacb50fe670642822d9323513720d70eb"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_08/Export/Female_Adult_08.fbx",
+   "size": 594640,
+   "git_sha1": "06bd911984cc8e1b3db7ea71b01416875427c51b"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_08/Female_Adult_08.png",
+   "size": 407395,
+   "git_sha1": "59a9e6cbb6039588c50fc9848bee26a8f5a302d9"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_08/Textures/f008_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "3be6c34c2e052b0da560bfc93e90ca6902c87530"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_08/Textures/f008_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "e0321620159d5bc71e89fbf48553671e4a15a874"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_08/Textures/f008_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "9bb15b59d36a3e3cb932f9aa9785a401e9c06bbe"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_08/Textures/f008_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "3b23b78796a1ae82557128b85e6c6387b5c521a6"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_08/Textures/f008_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "5e7cd7482e572bf8d5015af5db4baa5f55a1fbce"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_08/Textures/f008_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "96abf7c510c6625d2bc9d6335cf1794cc85ffcdb"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_08/Textures/f008_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "bb23136e3a44738487b774cdf798a0d5593a2143"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_09/Export/Female_Adult_09.fbx",
+   "size": 611632,
+   "git_sha1": "44874e79c90d36a84ca754c14d56e893ac21dff1"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_09/Female_Adult_09.png",
+   "size": 430008,
+   "git_sha1": "cd774c5d8c75530745bafb52a2448bd4268f2a1b"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_09/Textures/f009_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "a1f63096b3e712c07c6812315f74f4abb79c1fd9"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_09/Textures/f009_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "3a12915026c7939a4ad37616d9d9bbf4f8b40d20"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_09/Textures/f009_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "b104004ae06e36c4c6c160b3720ffc70f7f3b21f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_09/Textures/f009_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "946e89b15a23173457d17ae3a7e6627d3e5b2166"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_09/Textures/f009_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "ffce60e5e001b7532ef841fce106446feed5ffc9"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_09/Textures/f009_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "32a55874a3896f1fb639c1e76a8badb2e88d57d0"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_09/Textures/f009_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "fef407c359ae03e257944ec1b530cdd1b1f921ea"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_10/Export/Female_Adult_10.fbx",
+   "size": 509024,
+   "git_sha1": "9f4ca19b4450e888ca5b52955f0dae823bdf6bd1"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_10/Female_Adult_10.png",
+   "size": 549154,
+   "git_sha1": "b3d075093b5fd37df73201c4a216c1fc50d7e4f4"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_10/Textures/f201_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "cdab97835021bd3c27fe6c134ca4bc073d09a54b"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_10/Textures/f201_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "648dc4f63e2f8ab0722fc5f025adbfe8a6b5760b"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_10/Textures/f201_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "57ccd32e01014672b28e59a74c565a3df4a82da6"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_10/Textures/f201_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "a57d6e52f4301760c3049a48ea2e1a8b800eb657"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_10/Textures/f201_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "5e772085fa7149e7b13780032c4d82b9717e8e48"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_10/Textures/f201_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "f524605a29b03b2a471b73375a1aae5fc9182b3a"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_10/Textures/f201_opacity_color.tga",
+   "size": 524332,
+   "git_sha1": "e7530d9fef155a0e4f7a9ae4ca39a6a6598bd180"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_11/Export/Female_Adult_11.fbx",
+   "size": 612192,
+   "git_sha1": "429ca315a7bf742addc4509fe46d93bd8553a343"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_11/Female_Adult_11.png",
+   "size": 440534,
+   "git_sha1": "5a16f481015e059d4d567bc0f70c10472806e432"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_11/Textures/f011_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "ecf3094eb13c47388c61cc9022eddfedc4004de7"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_11/Textures/f011_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "6e9579ec792ff4b59a36643af5ce2a6211b10d1e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_11/Textures/f011_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "51bc712bc52299bb0e6dbe6254ed0962e5b18d27"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_11/Textures/f011_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "f0c90595950a7d7cd677e09960e28a4cec9c03b4"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_11/Textures/f011_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "1fcb039bdc9226685f1b6c9d5d150cea556b787d"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_11/Textures/f011_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "6a82b6de5b33fcea2a9bd6373ac5b209d75bfa52"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_11/Textures/f011_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "c2ad85f17b180e2a1da5a08c0b49130222b7af7a"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_12/Export/Female_Adult_12.fbx",
+   "size": 610352,
+   "git_sha1": "991062920109d72ef7ecd9aee859fc6eaadf1d67"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_12/Female_Adult_12.png",
+   "size": 419481,
+   "git_sha1": "47c49b516b69df5313defa875501d723feed7e2a"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_12/Textures/f012_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "8beaff6c63dd1070d4e903e6c9caeb6915f58a81"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_12/Textures/f012_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "2bacdeec46e61508369c7e7de528d35132627cb5"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_12/Textures/f012_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "31a935a7fce636507d8b84850dc2625ec2efe56c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_12/Textures/f012_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "e932e4e53f8f5f456d3ca85ad3a0876bbc21dcdd"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_12/Textures/f012_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "0a54cd225bc3c57af003f8dc9b6eb7a3ee66fcb2"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_12/Textures/f012_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "58eb7467c65015402d7d47deffe7ad0ffe4f36b3"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_12/Textures/f012_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "8b0f1297045b2d5a448648640a7cc88a2aa9d405"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_13/Export/Female_Adult_13.fbx",
+   "size": 605168,
+   "git_sha1": "a1299e19788000dab993077e33911ec4511eefb0"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_13/Female_Adult_13.png",
+   "size": 421123,
+   "git_sha1": "9bec2f90d8f57e78d28362aa207cd3e0257c6993"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_13/Textures/f019_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "8ac627d95db5125cabacd38568669aa3b9d674cb"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_13/Textures/f019_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "4aacf70a5ba0e22c00e096583c8e17a5ba87e724"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_13/Textures/f019_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "64be89c6c04effebb915b886f3e3a64d503b3563"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_13/Textures/f019_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "446c2b74e64e073325486113038ee8990aaadb23"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_13/Textures/f019_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "d196909a1dbf74c794fec8ead417979bfbe3d6c8"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_13/Textures/f019_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "255729399f85cb64ca0ec72f421dd5dd7a45fbc5"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_13/Textures/f019_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "55a9e142e667e6c01d5001e6fba7b46413aaf2dd"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_14/Export/Female_Adult_14.fbx",
+   "size": 608528,
+   "git_sha1": "869e5ce1c438f305aead7404fde21b8668053a8c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_14/Female_Adult_14.png",
+   "size": 446721,
+   "git_sha1": "3ec7a9ab6f7d4f56828c2bc44fd61f957c99d3ce"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_14/Textures/f017_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "67b1eb46b42cdd38ae974e201003568c21472aa6"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_14/Textures/f017_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "8ccb1105c0a57e1603e8e48bf1238576f0028960"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_14/Textures/f017_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "4190c16a8f04c904e6eacd3371449cc10d43b401"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_14/Textures/f017_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "4905123421ac87d74b15bda7e3e59c944e035e97"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_14/Textures/f017_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "d62c54b9538950bc35128be757a51679258b6f35"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_14/Textures/f017_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "83b2f9a9ec57f166e7839e49e78c4b5185eaf8e5"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_14/Textures/f017_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "9794bd11e6b465fcd140122863204cb9bbd7cb3b"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_15/Export/Female_Adult_15.fbx",
+   "size": 651088,
+   "git_sha1": "4ba89224f99fb8b9139f6c6ed31927238bd1f565"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_15/Female_Adult_15.png",
+   "size": 438817,
+   "git_sha1": "4b538f043daf2157431e876af7f5509c32875e90"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_15/Textures/f018_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "4636f4dbe6da255187038d7765d8786abdcda393"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_15/Textures/f018_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "3619d3a63c2effbc69c1c4e17901003ac091c219"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_15/Textures/f018_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "3f967477865ecbee50f38d80d8bf59d7135940d6"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_15/Textures/f018_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "5e35ad71ccf6cac670a3c55a8aecfee4e4c7038c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_15/Textures/f018_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "b7c016147cf2efd5496688d0bc7632131fb38aff"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_15/Textures/f018_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "35ee362c09d8b37ba82dc0fe6495fea9094f326a"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_15/Textures/f018_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "8fcbb41c3d537049e0ed1b6e07d0c94bb6a8e3fb"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_16/Export/Female_Adult_16.fbx",
+   "size": 373120,
+   "git_sha1": "99e60c6d5e1f01edca7e48927f0c6baef7aa2489"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_16/Female_Adult_16.png",
+   "size": 662767,
+   "git_sha1": "925ba08a198fc66a83b2850a757b58bab10602a2"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_16/Textures/f204_color.tga",
+   "size": 12582956,
+   "git_sha1": "4002dccf2a8a13147b9f6b75143f3f2a25d1e764"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_16/Textures/f204_normal.tga",
+   "size": 12582956,
+   "git_sha1": "bfe6895ba7e9896bcd5313f38ed924b5f219aae8"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_16/Textures/f204_specular.tga",
+   "size": 12582956,
+   "git_sha1": "4f9809d3cd14a1633ef995914fe38f5a71428d91"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_17/Export/Female_Adult_17.fbx",
+   "size": 593440,
+   "git_sha1": "a3c977942d7e321966d80d8e95697b752b701f47"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_17/Female_Adult_17.png",
+   "size": 409100,
+   "git_sha1": "83e2d8f5d0ef4f06f01c49fa277b8f4f8d02fc36"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_17/Textures/f006_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "9902508406abee3a281fb8d277456976920d68d4"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_17/Textures/f006_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "014592f657fa23653516e9a42bf33e6af4bcf8ef"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_17/Textures/f006_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "4a3a5b39780ff7f281f95984b416d62c591e3564"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_17/Textures/f006_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "9c037ab08fb2b95a6d97123e3c558ea1e4ed9280"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_17/Textures/f006_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "26e2681e51068541c222986f04b14392197e2324"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_17/Textures/f006_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "7f46738ec4340a2a7cc485d1db894c985bbfe753"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Adult_17/Textures/f006_opacity_color.tga",
+   "size": 4194348,
+   "git_sha1": "912274783a784715593d8ca4c2132b931f994bbd"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_01/Export/Female_Party_01.fbx",
+   "size": 683648,
+   "git_sha1": "0a76ca91004a07ca0722222da734b64fd718166d"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_01/Female_Party_01.png",
+   "size": 352838,
+   "git_sha1": "c3dfceb9826e60424dcc2cd438ba4f171db88bd6"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_01/Textures/f010_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "035d03a38d07d59a00a90ec6473c06636aa4859e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_01/Textures/f010_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "6e9eaa185bc3bd0651a078b539ae62f710451aa8"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_01/Textures/f010_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "304bf770d11367006362431e48debd4760eb8536"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_01/Textures/f010_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "98487fb717c60cd08abd76af690c26a27909ea2d"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_01/Textures/f010_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "d72ac7cf47a9e443ce87cd0b8f2b57b2eb0f4639"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_01/Textures/f010_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "dec5edcd11d65e5318de01784bc7396aa218b30f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_01/Textures/f010_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "c496373f406817155720b7b76a88c5df3db0277c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_02/Export/Female_Party_02.fbx",
+   "size": 657232,
+   "git_sha1": "dab4a4ab4d4ec8442debcbe859a2701d7fb408fd"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_02/Female_Party_02.png",
+   "size": 434370,
+   "git_sha1": "30e2a03a2dd1199e5cc5c2a7a8af62ce072684ed"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_02/Textures/f022_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "b18eeaf76bdcd40607b98b656e4e79a35b765168"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_02/Textures/f022_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "a6b1320d8b52a77344d91567537ee9f485fda7bd"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_02/Textures/f022_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "d6066e793fee537378d21a6b710acf495d6b9b6f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_02/Textures/f022_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "776d044828427f9d7e6ff40dbfd639b6f8712472"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_02/Textures/f022_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "5e46c30b4a1eaf815977457548a870283da6717b"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_02/Textures/f022_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "4aed1d20d7c1ddc781f192e14983646e958c3c62"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Female_Party_02/Textures/f022_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "fa6cbaa121dcd820bfb5fbab9a24792d1e1d708e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_01/Export/Male_Adult_01.fbx",
+   "size": 521472,
+   "git_sha1": "fdaf4aa7d15054f1601740ea1a09cf111938d210"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_01/Male_Adult_01.png",
+   "size": 450889,
+   "git_sha1": "104f167bd2d1102cd4eee063c7570dd5820abc62"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_01/Textures/m002_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "818ec72b6c69655c5853ab0eb1efdd6ab40b2bf0"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_01/Textures/m002_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "31168ae5dca1085bb433988ff18f37fefe7dba0a"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_01/Textures/m002_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "525c3d89d06bc75b5fd1de4b310f17ee03aff148"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_01/Textures/m002_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "0becf592ac705b4a2be8a63aa164266ac2a09d9c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_01/Textures/m002_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "9d2385bd43ec4e2bbc1712168d5317d06f9941e7"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_01/Textures/m002_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "52b700ec4766105fad73bfc8415036d5db26d2a4"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_01/Textures/m002_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "a4088df07a8896761bd209d304b12310f90e5003"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_02/Export/Male_Adult_02.fbx",
+   "size": 539920,
+   "git_sha1": "26ff800005a7624afa37fc212d870ea4bf0b5a02"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_02/Male_Adult_02.png",
+   "size": 478395,
+   "git_sha1": "f3a00b1d8ac76274b015c7768de6b1d04a8dd8b6"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_02/Textures/m003_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "23e54f1b4e06ca411aa166a016d77f7536316151"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_02/Textures/m003_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "41ca68e957b5b17bb9a95221aebe686c2a3265ef"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_02/Textures/m003_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "e7d176ff8a58324015ce39f807f272ea13478d1c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_02/Textures/m003_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "ec68799915ff8aa26cd18a85c09b1e86c51b17a4"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_02/Textures/m003_head_normal - wr.tga",
+   "size": 12582956,
+   "git_sha1": "8aa92659559a4453b303805a0e5c536b763a8c41"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_02/Textures/m003_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "8aa92659559a4453b303805a0e5c536b763a8c41"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_02/Textures/m003_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "182059682eb22600c98001fd85a667d024a6759f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_02/Textures/m003_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "8860d347a396261f06cbb2f620a28efffe11c334"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_03/Export/Male_Adult_03.fbx",
+   "size": 513728,
+   "git_sha1": "9e81e1cee43804851693c7874840e4f76f762126"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_03/Male_Adult_03.png",
+   "size": 515426,
+   "git_sha1": "45b4b5b2e72d6f91a27feccee7f9fd6129f45d01"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_03/Textures/m004_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "6c74391f617e383371c9cd77775ebbae16998f8e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_03/Textures/m004_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "c1ae5c98e3d11d7266fff2e0cd693869da21e3a9"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_03/Textures/m004_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "3305e77aade42d20e17cbabeebf6a128c97b149c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_03/Textures/m004_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "bc8c4b56be8bef30ea204ea772451a03457a9d85"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_03/Textures/m004_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "01cbe98b0d29bfe9b5c8949800e199234014453f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_03/Textures/m004_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "3bf7d8c4741a7b051d59bd1a23e61dfc2fc7db10"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_03/Textures/m004_opacity_color.tga",
+   "size": 8388652,
+   "git_sha1": "7a705836b26da41fbd46d5cf41835bcff82b1e0d"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_04/Export/Male_Adult_04.fbx",
+   "size": 571296,
+   "git_sha1": "b74a2a8e261a16bebb7acd7335dc41f8c6b7b41e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_04/Male_Adult_04.png",
+   "size": 511910,
+   "git_sha1": "b17a6934c0ec88bbbe76e103ae087840b60ca249"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_04/Textures/m006_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "eb98a1056b856d117f54145abef183c93721b8a7"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_04/Textures/m006_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "4b9f8db2edbbf6ebb61d3b88b49085ecd1cd0aa7"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_04/Textures/m006_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "172d970935d72dabce9071961f7890b37f50a044"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_04/Textures/m006_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "b8d9af1e5337c9a5ed8969395e73f8fdd6abdda6"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_04/Textures/m006_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "ea4f35b0aa2f2326d4a82eff022627f50ce1ff4a"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_04/Textures/m006_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "2e08c0dcc2f80cc0ad0f6684f846b0e68eb7059c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_04/Textures/m006_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "dca7411aadf0ba5b62ab314981591fad88dbf1b0"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_05/Export/Male_Adult_05.fbx",
+   "size": 536496,
+   "git_sha1": "41ae8205dfc179e1243c487ffd50c02461e02d01"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_05/Male_Adult_05.png",
+   "size": 488838,
+   "git_sha1": "06f4726e5f3b2629c3b742b9cb60455f170686d9"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_05/Textures/m009_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "6ec8e41be51f762e55143b706bdde9636c74316e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_05/Textures/m009_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "9f69c6957943d60027d99c63aa0f2578af86b437"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_05/Textures/m009_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "061e2e14f69c032bfec3df38121c648115c83394"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_05/Textures/m009_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "beb0be85c3783d4fbb15e24aba253b67ed10fadc"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_05/Textures/m009_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "351bf548aaaea5926467fbbfbae38f57541fa815"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_05/Textures/m009_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "5a242341c002010323214d2764f866b13503bcbc"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_05/Textures/m009_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "1eda6be82167a0956c40000eaaabe96094c70dbd"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_06/Export/Male_Adult_06.fbx",
+   "size": 548576,
+   "git_sha1": "ef6f0bcc0bb271effe791b3922fe5044ca881e19"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_06/Male_Adult_06.png",
+   "size": 485364,
+   "git_sha1": "3b908bb71b8d825cd009a22e8506e03d22b31bff"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_06/Textures/m011_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "900ab34cf22b1569fe41d5e5e1c656510484fa34"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_06/Textures/m011_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "c66042c256b1e6f22a95e961ddc2a0c2191338f8"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_06/Textures/m011_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "d7a8312a509d9d28840fd04e266611621d9a5933"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_06/Textures/m011_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "a24a6e2f77473f30d94ae7b4a0a34515cb215ba7"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_06/Textures/m011_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "f64d4853967ac001ad57ba2954fedd020d3b23ea"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_06/Textures/m011_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "ec49889a6e8a35bcb14523f142acb856d6715215"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_06/Textures/m011_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "5b304a95d22629e6d9abf3e6515a7e6b236708f6"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_07/Export/Male_Adult_07.fbx",
+   "size": 516064,
+   "git_sha1": "58490c5a1483e873c00ad9114ebef5b5eff3eab6"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_07/Male_Adult_07.png",
+   "size": 482710,
+   "git_sha1": "6188b7d7f60c6b8a6a6b7c2078eac6eefb62bbf9"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_07/Textures/m013_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "cc86e5dd5fd1247fc15b6965c7e95876ae4074ac"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_07/Textures/m013_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "24ad96a084439b9ef03170727d2fbf845a0a1c5c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_07/Textures/m013_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "2ae13de2342cb50dc84e495cde9a2ba75499ad58"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_07/Textures/m013_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "3a4039e40d02b39fe4de0321d597b3cea42d7556"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_07/Textures/m013_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "1448c90183f81d45beb1e973f0690f5d19a7a459"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_07/Textures/m013_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "1679def9ca25cad1c2196701fee08111ed5bdfc3"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_07/Textures/m013_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "5885f9f683f682ab666290503b3503010fbab8aa"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_08/Export/Male_Adult_08.fbx",
+   "size": 508784,
+   "git_sha1": "2e6936c594c9c65b44916839340be3b4eecd2202"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_08/Male_Adult_08.png",
+   "size": 448126,
+   "git_sha1": "a9b511103ee48f36ed64f0d59eae7ed9f5a5daef"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_08/Textures/m014_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "c6162d348435623eb44fa0f2114dc9109a0e0a8d"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_08/Textures/m014_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "f2d9f6ea9e075fbd8dba9bbae1a01f57224d4765"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_08/Textures/m014_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "32e0fac7dd354d0aec2794fb3ccfa8854861d788"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_08/Textures/m014_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "66e3ac3c72cfdbd661e36dd9fd98ac611f21a6e4"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_08/Textures/m014_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "02be43d9b025eee79fd53de048d335ccd97be6be"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_08/Textures/m014_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "0d7fbed1d18aa408a1fcd50fb2aa2babe4da40a1"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_08/Textures/m014_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "e008b9abf4901a2f23f32cb9d1e2bc7ef5a60587"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_09/Export/Male_Adult_09.fbx",
+   "size": 522176,
+   "git_sha1": "78796aac1565ed324548de9b04d5eb7ed6efd6cc"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_09/Male_Adult_09.png",
+   "size": 472224,
+   "git_sha1": "de22527f506cfcab89093441d6a3c58bf5d80a88"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_09/Textures/m017_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "717e91ac80e12c53621c3669ed5602eda6354b3e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_09/Textures/m017_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "00b4758ae302162932d480d6b6180e177d358cad"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_09/Textures/m017_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "a48d68ea47c5ac78c91bc0ebcf108116bbb4cde4"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_09/Textures/m017_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "378695b6c2717f2c2be37db515dbb0ca07e67f81"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_09/Textures/m017_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "c699e61ae9d1a171e539247a7ab7da539b3d1afb"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_09/Textures/m017_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "1adf14fd961f609dd16376bb6b067ebb69061751"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_09/Textures/m017_opacity_color.tga",
+   "size": 8388652,
+   "git_sha1": "36b026f6c66e150cbf89f2ec38071eae60e91081"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_10/Export/Male_Adult_10.fbx",
+   "size": 541104,
+   "git_sha1": "b7ab6eb1c2e4611c6cf2435b11717de23c60fb14"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_10/Male_Adult_10.png",
+   "size": 457608,
+   "git_sha1": "25b6d9deed0d75d6ec8403150021fdb9eb0ecc28"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_10/Textures/m024_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "b978eb0ff3fd3e6cebee133a7a2ff594b4e8eeaf"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_10/Textures/m024_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "52e8d633f28ffeb69b48d4939b840c8d46cbdc0e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_10/Textures/m024_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "dbcc2c5fdfdca558e8c8615c7c7a112eb9e06808"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_10/Textures/m024_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "df934ee3e279fb844e8c8217d214d3d139587dab"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_10/Textures/m024_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "09c52c5789540a1975bfa46ba8abe00d0dfbca63"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_10/Textures/m024_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "bf4316afb77e8cf8f790414a06d47155fa6b82e8"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_10/Textures/m024_opacity_color.tga",
+   "size": 4194348,
+   "git_sha1": "51ddd6bec6e6f3abb9a6ce2522d1416082a31474"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_11/Export/Male_Adult_11.fbx",
+   "size": 487744,
+   "git_sha1": "31d4e255d6fb1660ba35bae4cf6412f1c0a54770"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_11/Male_Adult_11.png",
+   "size": 419506,
+   "git_sha1": "c09063bdd6b7d702f4e9c293f610f25feea6520f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_11/Textures/m001_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "43197cfee141efc8ea36052559274b8506242a8c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_11/Textures/m001_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "b68ec56efc18dfd25067945f41a9d340f9477bb9"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_11/Textures/m001_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "e8d7f9064ef389c1e5b3dfa276d8368ce5997d81"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_11/Textures/m001_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "c5925e8401109056cd5a5f7cdabef8edf85532e7"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_11/Textures/m001_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "0a01adc06c7f5d6ccd1c9da116f2f5cf76cfe2f4"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_11/Textures/m001_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "c11cd2aa9a67e185b7e8b33653d896532faba35c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_12/Export/Male_Adult_12.fbx",
+   "size": 487776,
+   "git_sha1": "15d4f8501d5703600cb3d8a94765a3de1029aaf6"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_12/Male_Adult_12.png",
+   "size": 506050,
+   "git_sha1": "2b4e07161df2786c8cde85952403bc71eaabc031"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_12/Textures/m007_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "1757150789a5fdcf733394ff21a60512530b4f1a"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_12/Textures/m007_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "5bc8f98e588d55964e2b6a2d0029778f4a9db9e6"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_12/Textures/m007_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "611bbd149179a52c6fbded07375904d462e49c19"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_12/Textures/m007_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "e5b23c4f55e499893c2a92ec7e52d0252bee2ae3"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_12/Textures/m007_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "0a99ce9aa6014e94c3385555f66a14da7599b757"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_12/Textures/m007_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "81fe377939cf8eaedd5d14dfb5261650de86bf1e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_13/Export/Male_Adult_13.fbx",
+   "size": 494816,
+   "git_sha1": "db17e5295a0726bc6a13c1a7d6eb3da4ebf610fc"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_13/Male_Adult_13.png",
+   "size": 473462,
+   "git_sha1": "68f9d5743a0e9b5b79e6aca80eff9a10fcabbb8b"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_13/Textures/m010_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "9edfa935aa69262f295606088495df34d777b746"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_13/Textures/m010_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "12f65989e874b8bd9d942a9cfcf346fa1e8ed847"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_13/Textures/m010_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "864ee87c89eb8eed0dfe939dcd82babb2aeb1940"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_13/Textures/m010_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "6f53314c60a01d1ae8f425178c7ab4148603e9d3"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_13/Textures/m010_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "4e7cc7e66c9d8747c3d73266eeedc5cacd8bb76c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_13/Textures/m010_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "e0a9c24779534ea5ab1f260bd69f52a15cffa734"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_14/Export/Male_Adult_14.fbx",
+   "size": 486032,
+   "git_sha1": "af041c19f5f0e1de4e2ef8531f9e4f34a34f1f36"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_14/Male_Adult_14.png",
+   "size": 465232,
+   "git_sha1": "5b0cd11a74f7ceab2b6a9218d060a4b187a9aea2"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_14/Textures/m012_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "5c1fbd9f483d84ac97feec84a72773bb3b90762c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_14/Textures/m012_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "b7a3ea9c4c3b90d63f116ee7595016f77ea97652"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_14/Textures/m012_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "05899b0b7465288fddeda3d566b11944c0317b93"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_14/Textures/m012_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "d3a74ca56b46de52af2d1c8cb49c874f094785b6"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_14/Textures/m012_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "86e0bb61379344a5e870db3152241382ee161af5"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_14/Textures/m012_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "72b01964c9c2ea78d68b612d95bc88e139e95a16"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_15/Export/Male_Adult_15.fbx",
+   "size": 532528,
+   "git_sha1": "6dcbafe442f74e614c8eff16a7cd736870e54757"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_15/Male_Adult_15.png",
+   "size": 389579,
+   "git_sha1": "ce0858b9f8b8b5479550cd97bf3e3fe3922b2104"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_15/Textures/m204_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "f7c95bfe928b5fc20a191921e1515596fb73caea"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_15/Textures/m204_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "12a74447f110d12babf71c36a6f611f50c4f4dee"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_15/Textures/m204_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "4239b492411f557ac22cfecb57ebacd34cde7ac5"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_15/Textures/m204_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "08011be46ab1f8a76768d633378b8ba4cb326906"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_15/Textures/m204_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "bd56e123ba25d3ad0cb51c25bbd6dde530debae1"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_15/Textures/m204_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "09f8284e52deadf4a3a1dced49fa85ceda44a64e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_16/Export/Male_Adult_16.fbx",
+   "size": 531664,
+   "git_sha1": "c4e2ede0ba75005741094533e964c04a323a79b0"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_16/Male_Adult_16.png",
+   "size": 462484,
+   "git_sha1": "7995dbcda7efa2ee8af57621612046de1f435007"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_16/Textures/m019_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "459b042cc353d69bb4d2f1a1186f28e9f5e6b4e7"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_16/Textures/m019_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "2f6251830be034a8e16555542e8235f5b6c6c7ca"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_16/Textures/m019_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "d971137f834c2d9e3157f76e16986942734633b5"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_16/Textures/m019_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "a7bc5e6aa018e5ddcc96fa2303cf395ac1bbe863"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_16/Textures/m019_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "b4e53d4654bb7cb40ff8a6f151433f72b059b858"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_16/Textures/m019_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "bb9b2afff4de7842cd937cdd42a6f8d4b2306396"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_17/Export/Male_Adult_17.fbx",
+   "size": 495328,
+   "git_sha1": "4f48dac347ff0456eb5bc182ff621f3e3b6cc1c0"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_17/Male_Adult_17.png",
+   "size": 483358,
+   "git_sha1": "16202b90a02310b1ddabf3ee31218933e984ccc2"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_17/Textures/m022_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "b3ddf7e662510eff72bc06603b53bef6f67c01e2"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_17/Textures/m022_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "d80124dd5b4c6d78adae7f1b13e7e3a7235269fd"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_17/Textures/m022_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "9d10b0f25ee599c36bf2711e50b997939f233b59"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_17/Textures/m022_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "625d89815c5f74ea80a7718849393f7182906e71"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_17/Textures/m022_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "aff7efc9d167a78dba3c66c67ae2aa095b7f49bd"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_17/Textures/m022_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "b1acef56a4c3d76f7d441c8d0210f0faf3f1d928"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_18/Export/Male_Adult_18.fbx",
+   "size": 475888,
+   "git_sha1": "a5add3c14299549fa9670e9499daf23e19f56032"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_18/Male_Adult_18.png",
+   "size": 458613,
+   "git_sha1": "9c618ba99e6aa8e086b32011687a81a71c326698"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_18/Textures/m023_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "5bd02815a216aa092c6cd30454aa057ac05242eb"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_18/Textures/m023_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "b6cf4f8fb80039d5f708a8c3ce076fcde1ed4eae"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_18/Textures/m023_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "94da41adefb49b19aaf76888eb3c00b83fb82c0b"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_18/Textures/m023_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "1053c0d4b0710a3c0b6c1b8941a93269e6276767"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_18/Textures/m023_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "52dd610cce0fa87d8f1dd90202b364af2feb51a3"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_18/Textures/m023_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "93f673b75891dfe66d1ca87fac8d483e3c79c522"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_19/Export/Male_Adult_19.fbx",
+   "size": 522160,
+   "git_sha1": "574dc67b60aa2279bbc4aa026053dde814238142"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_19/Male_Adult_19.png",
+   "size": 439455,
+   "git_sha1": "0d389d6b968864949ba171cbc9354a4fe5c06ff0"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_19/Textures/m250_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "1b98fe126abc6b54c4f327228c965946694efc3b"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_19/Textures/m250_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "5a0195b7d88277c25eaefabc69775df86a2cda5c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_19/Textures/m250_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "0353b9431a7b37dd3891aedfa755be4d80b9ef14"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_19/Textures/m250_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "cb63f7cc1b1e50ea88552a4e46dd2b3664e8a3ca"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_19/Textures/m250_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "eabac297a8640234de9636e148bd74838f461048"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_19/Textures/m250_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "b1b3879c2e487536b6c2511bf661eb34810aeb51"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_19/Textures/m250_keffiyeh_color.tga",
+   "size": 12582956,
+   "git_sha1": "b4c382cf6eb360d760954aced4c30f6015618a4d"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_19/Textures/m250_keffiyeh_normal.tga",
+   "size": 12582956,
+   "git_sha1": "d11a4067931b5dfd0041d66498669bbbbafc37a7"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_19/Textures/m250_keffiyeh_specular.tga",
+   "size": 12582956,
+   "git_sha1": "9fba4a5155517f4e53cda8063a92ab0e47a71d76"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_20/Export/Male_Adult_20.fbx",
+   "size": 519408,
+   "git_sha1": "fdd6a591e946e12e4e7c4d6fbf2acd1e743c38fd"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_20/Male_Adult_20.png",
+   "size": 463415,
+   "git_sha1": "d7b2b435627fdc3bfb832858fa4e999a59e86216"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_20/Textures/m027_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "7258cf12c5bd20635df1fd443dc21eef27037dad"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_20/Textures/m027_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "c1160d4c29b556b7407aa9a2794c296dfe393c88"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_20/Textures/m027_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "b6021dc762e2c32bb85bd12dd6b54583b6dd2068"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_20/Textures/m027_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "9efe471b09ab2b10bb79c75bfb98d2467e6dcb78"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_20/Textures/m027_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "cc18e65f638589c02dda8d4f129e0b305af5d94f"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_20/Textures/m027_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "5fe67d01e0e8d3ea83c40138ed04f6116e663c9e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_21/Export/Male_Adult_21.fbx",
+   "size": 518928,
+   "git_sha1": "fffe19be4c1f76b603c858baf90cc49ee2fd4df8"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_21/Male_Adult_21.png",
+   "size": 352293,
+   "git_sha1": "85742b8d5b79fb347a6f63246a7ebe36a96111de"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_21/Textures/m251_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "4bea33e6fcb94c54192514e7a2c706a21d8dbd8e"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_21/Textures/m251_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "3d4d3f424319a1f9e6695cf762d54fccf679f2de"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_21/Textures/m251_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "a465f822f8201a1b4f23962140cef6303aa0641c"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_21/Textures/m251_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "103118ea646490375ef6aabeb072c8c76325395d"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_21/Textures/m251_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "aa7e6a82b9dc850ade6d309d5e3b339b2e3262a9"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_21/Textures/m251_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "6d8f3331ffb5a1579ee57c5092a2c965a6e6a4f8"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_21/Textures/m251_keffiyeh_color.tga",
+   "size": 12582956,
+   "git_sha1": "d660cf6c46694d8eb165f372bd9672448525bb8d"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_21/Textures/m251_keffiyeh_normal.tga",
+   "size": 12582956,
+   "git_sha1": "261b12064919e4fd908b515afb8d6d19d4c46b34"
+  },
+  {
+   "path": "Assets/Avatars/Adults/Male_Adult_21/Textures/m251_keffiyeh_specular.tga",
+   "size": 12582956,
+   "git_sha1": "e6b6725f4f3911d54c812a118114a5ce2661f1fb"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_01/Export/Female_Child_01.fbx",
+   "size": 521968,
+   "git_sha1": "24882ec1809ae617788ccc63c686479a5fea67e4"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_01/Female_Child_01.png",
+   "size": 396354,
+   "git_sha1": "4709e9f1d34ad5d7b96340b2effef17ccb892c91"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_01/Textures/cf001_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "ef91edfdcbc95ef6a26e5b3fa4b4f4f8388b0348"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_01/Textures/cf001_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "96f031026568aa1f48383b16e0b58335254104f4"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_01/Textures/cf001_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "0314af64a36bf9fc07910d608b90d43957854645"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_01/Textures/cf001_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "611ce1b19a1a12207b3ee1dc0a467e95af0e59c3"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_01/Textures/cf001_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "ad8667341cdffcd78ad6f02468a869eefc09a283"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_01/Textures/cf001_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "a45eb1562dd736c54d8a154a726d47193f118b0b"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_02/Export/Female_Child_02.fbx",
+   "size": 519088,
+   "git_sha1": "505c74be38f823178b0b5fda88a09ba71ee3b1e7"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_02/Female_Child_02.png",
+   "size": 436854,
+   "git_sha1": "78fcce369c2f86350b7c592c516db068888df9c9"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_02/Textures/cf011_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "8764e6f4749f9c526c909f1130fd2e54b0fef888"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_02/Textures/cf011_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "36bc2d7a93ded4b28ca92e27d79a8e954b914a53"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_02/Textures/cf011_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "b10e8df194d92570667a60bae75f53dd96076aec"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_02/Textures/cf011_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "72953e211787f725ed047efafc8d195ae7f62dbd"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_02/Textures/cf011_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "973d9960346690845577d9c40c02057d2ed16517"
+  },
+  {
+   "path": "Assets/Avatars/Children/Female_Child_02/Textures/cf011_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "fcd48efca9fd417c35f2401069994feb71dee20e"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_01/Export/Male_Child_01.fbx",
+   "size": 506912,
+   "git_sha1": "c203ce7399bc611f71e2cf7fe418e3706aa92fee"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_01/Male_Child_01.png",
+   "size": 461151,
+   "git_sha1": "15d7e6b0c6ddc89ee594a068395bae93bab063d7"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_01/Textures/cm001_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "afee29cc2289eb1403cbe6e6a68c26b8d7618c31"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_01/Textures/cm001_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "2961be0dd27769dc438a48a6f06bec06868c9ba5"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_01/Textures/cm001_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "101e1a4af155faacd316992c38be3c2230d279b7"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_01/Textures/cm001_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "aa7d4cb1931eab13a6227562038b1ecb34110dbb"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_01/Textures/cm001_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "9c72c998d9e4e7704ae15ac2dbfd38a9fdc6fbc2"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_01/Textures/cm001_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "f075debd4149b867b642758d0fede3d155b3da10"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_02/Export/Male_Child_02.fbx",
+   "size": 538256,
+   "git_sha1": "395d432e4f69d2637079eab562b79557bf70c5bd"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_02/Male_Child_02.png",
+   "size": 416786,
+   "git_sha1": "af76a4b342b1dfa872b9507c0ef724ec98650327"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_02/Textures/cm012_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "11e5406d5270364089ed7489f1497c994ad7cf81"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_02/Textures/cm012_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "2dde60fc2f3b41366f19029017f0c38bee0ae4fb"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_02/Textures/cm012_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "e86d2db2a175f570cef78f57d2ce2a25dac12484"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_02/Textures/cm012_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "899fac07d89cf85696beb33ee0b782a6056420f3"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_02/Textures/cm012_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "8ba1f8002f94f8dca163cd68be0608ac9e06bb16"
+  },
+  {
+   "path": "Assets/Avatars/Children/Male_Child_02/Textures/cm012_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "72ed9755ee46b2cb98cb203a6393f02cc6b8b018"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_01/Business_Female_01.png",
+   "size": 420187,
+   "git_sha1": "61b122e82ead5280082694fa04c13e6b9f271d36"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_01/Export/Business_Female_01.fbx",
+   "size": 616576,
+   "git_sha1": "408977c02f0ccc970cbac76137d966569cb63914"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_01/Textures/f014_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "0af4f272bb58a0108eb5b67fca27a4529be9bc46"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_01/Textures/f014_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "d99cb1bdc7cd1f1db627bee00ff6557d8596d173"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_01/Textures/f014_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "e473d5077456d253ac988df3b9374b78a185e94d"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_01/Textures/f014_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "e9c636056a5c8414347653757656f8af4b102b88"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_01/Textures/f014_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "9861572ab4b683b9bf6b025ce048385821338806"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_01/Textures/f014_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "ed2ac41bbeec3598f80d9e13b892d8479d70f39e"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_01/Textures/f014_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "6b87a2b0f9e53a843a39112013ef9785e0110742"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_02/Business_Female_02.png",
+   "size": 455239,
+   "git_sha1": "faea6e96e38249d6ba00d6fbff6353853d0c0a15"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_02/Export/Business_Female_02.fbx",
+   "size": 612848,
+   "git_sha1": "b574cf754e39b1fe4bf43e02aef8e7dc6f5a82ca"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_02/Textures/f015_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "9a3d5fbd2b69e34628ec0220572b64cb314c51d7"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_02/Textures/f015_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "f8fd6f901665a43b3c46ae151734bbf1cc610ff9"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_02/Textures/f015_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "4119436fd3dbbff1f5f3fd778e815b10f4004d9e"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_02/Textures/f015_glasses_normal.tga",
+   "size": 393260,
+   "git_sha1": "bd00a20c0ba7391d69ca3d7bad2dd0c899f7ddb7"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_02/Textures/f015_glasses_opacity_color.tga",
+   "size": 524332,
+   "git_sha1": "4041db975842d4655e0fb76ff673ee59fd9a7c3d"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_02/Textures/f015_glasses_specular.tga",
+   "size": 393260,
+   "git_sha1": "f79aaba70c682b4e7c7724d9ce1836f938cddf1f"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_02/Textures/f015_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "41eac4aaed7ed8f36b32d53ae96599694a7fd687"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_02/Textures/f015_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "83b20203ee6d2597ea2626e765d350b8e94ffc69"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_02/Textures/f015_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "ad0011158390d1527669ce58424de788cace3bfd"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_02/Textures/f015_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "b96abab3f5c8fae7bd72fab26a17a31b91c70ac5"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_03/Business_Female_03.png",
+   "size": 418711,
+   "git_sha1": "81204831af158aca3c33f4e5531c89c168febf91"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_03/Export/Business_Female_03.fbx",
+   "size": 603024,
+   "git_sha1": "6411eddfa4deacd6ed2a3213eea19bd5a430a9d6"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_03/Textures/f016_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "a6ab28709927f82df72e32e4d61c0ba575998832"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_03/Textures/f016_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "578ab283b4f22c10cbf668725b6b4a6d373a4a2d"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_03/Textures/f016_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "2c3c773a9a1d465f6c06bcbc55f70c1bb1fdfdbf"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_03/Textures/f016_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "7ce72e3977de2cd0fa4d05a67743b783d8c4dc05"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_03/Textures/f016_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "d66d605e48b1bc4a48c5d3bfa1df14711e48c40b"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_03/Textures/f016_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "ac3b78b4df630c02c3c1ffa28e4408c5cdb85d18"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_03/Textures/f016_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "1ca7fcd8030c6630cf000e6e9ce39057838251bc"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_04/Business_Female_04.png",
+   "size": 399801,
+   "git_sha1": "7e48e999f15587157298c05d481a0f1b6e9fbd83"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_04/Export/Business_Female_04.fbx",
+   "size": 588672,
+   "git_sha1": "649706db3132dbee6ecfe17df504a0c6245d21c0"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_04/Textures/f020_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "560b52b40ddd056def5385176a76897645ea322a"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_04/Textures/f020_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "ed74302140c4838722ccbcc57ab0dc8c2826fb5d"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_04/Textures/f020_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "670d103d9e794c3e65ae9367ea2a65b3a34f6192"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_04/Textures/f020_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "8ea1df2f4d723f98548c5456e3cb7a17e8f8120e"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_04/Textures/f020_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "fc5624d844bd7c91a5b5bd9f75f7243123225723"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_04/Textures/f020_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "7bbd424331cf70b72ca95de4433864fa95036cee"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Female_04/Textures/f020_opacity_color.tga",
+   "size": 2097196,
+   "git_sha1": "e3d2d54055c606fac90d5c176a71377bd8d8bf60"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_01/Business_Male_01.png",
+   "size": 429864,
+   "git_sha1": "ddf8abe391cf47c70c5c8f9e130e36ca06bc6e22"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_01/Export/Business_Male_01.fbx",
+   "size": 520704,
+   "git_sha1": "705ee1b9ce18c3ddb3e4e5850d9272f2e8607738"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_01/Textures/m005_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "3ae157b9ee900809770d4754cc7fd5ccefbbe106"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_01/Textures/m005_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "ea909bede4186c54d2dbd96ddd6534f0ea4d564c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_01/Textures/m005_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "6ddb098b5c6098e83543491ed6fa3dfc9b1f29e4"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_01/Textures/m005_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "25473b6a8daf5b92f13be239ac6c758c41e9b466"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_01/Textures/m005_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "bfe21707c2f4393bbe7a629191b232722077b2f3"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_01/Textures/m005_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "aebf1755db451ddce90a4fe48bc3b82196d3ca9b"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_01/Textures/m005_opacity_color.tga",
+   "size": 4194348,
+   "git_sha1": "85521bcee9b307ca431fdad86926e997ce7d3e0a"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_02/Business_Male_02.png",
+   "size": 454042,
+   "git_sha1": "2f84e2b3489ce3f4f3e8cd5a40ad3e1aa847e00d"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_02/Export/Business_Male_02.fbx",
+   "size": 521088,
+   "git_sha1": "a9c2440c2ca9695fcf8b4bee950d5218ef8deda4"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_02/Textures/m008_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "9269c2726510ad15a348bbca9ff27ac2672353f6"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_02/Textures/m008_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "8f0dd6b3306fe2987035c013c75baa51bf5b0aec"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_02/Textures/m008_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "a96c7482093cf0a428a5e2921a8e60d8f32e4f22"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_02/Textures/m008_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "c5b559bf94fa6ed2cfd99393bcced92ed790ef0e"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_02/Textures/m008_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "b3ee673b13fef3dc00452c41863f158a901fe213"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_02/Textures/m008_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "7c062336f6d65e678eedea5e14c30e3987aa88ff"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_02/Textures/m008_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "ea9aa0391466411756111e880f0cfed25bbd7f58"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_03/Business_Male_03.png",
+   "size": 455906,
+   "git_sha1": "472be9a1bf5b007d44c4e4670164238c1334be01"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_03/Export/Business_Male_03.fbx",
+   "size": 534112,
+   "git_sha1": "90d5a0ef48c870a33ec31c3d3160e084a83b45a8"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_03/Textures/m020_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "67e0fdf3f2c94386f490c2cb00b2576fe479c572"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_03/Textures/m020_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "8433c2ca7eb8dde767e3de48ca20893996ab957c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_03/Textures/m020_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "1eb1a6fca6f03a15e218c010ab341103db068b91"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_03/Textures/m020_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "2a9997ac7f28cdd63bc34b8607725f488be37351"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_03/Textures/m020_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "0def77d382d3f1d1896a2459b2da24434c85f115"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_03/Textures/m020_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "4c2796939e2c64554cfb8601d5200d244d8cd41c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_03/Textures/m020_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "72972c248d2ebbd5b744914ccf17a0f28ad06e02"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_04/Business_Male_04.png",
+   "size": 472137,
+   "git_sha1": "1185b537e44c046dfb967bd0e47188264f28a244"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_04/Export/Business_Male_04.fbx",
+   "size": 505728,
+   "git_sha1": "c853fc5a70ade21d0abb45674ed4ce11af99c0fe"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_04/Textures/m015_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "8b5bce3ea6ced893565cac1d9668654eaee0f06b"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_04/Textures/m015_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "7094b2ea9280444ef1626fb6049e2bac6306ee5c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_04/Textures/m015_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "fb7d270d55cb7b09525f1a55ed68b69e6f648857"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_04/Textures/m015_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "4b4b314a1ce905f9d47d4eb83b2c97d3494f2d1e"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_04/Textures/m015_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "df24085f383c6e95621a682401d8e575f00a21a2"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_04/Textures/m015_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "ebcd1363675204009e106b3830d0769ea2b9eb7f"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_05/Business_Male_05.png",
+   "size": 429227,
+   "git_sha1": "f339e86244a5bf7e56762ecebe225a84486f5811"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_05/Export/Business_Male_05.fbx",
+   "size": 501296,
+   "git_sha1": "cc6000ade33c05bc8a5c4c5be178c3537a7efe8d"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_05/Textures/m016_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "349b93755c48862d47b2fe6aba9094ea07693d51"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_05/Textures/m016_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "5caf2ed4dcb8cbfb427b82b0a458ceac68f5a24e"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_05/Textures/m016_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "05e1ca184bf17cd75ff61550845570484f687a3a"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_05/Textures/m016_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "a9f6b6f4a36352089639dcd42c7e3b0fcea128ea"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_05/Textures/m016_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "f69fc7e74a5aab546b8ec8b52d3623c53fea0cd5"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_05/Textures/m016_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "4700a1707ea11d86eac3ad16b41f0453b0147b65"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_06/Business_Male_06.png",
+   "size": 297811,
+   "git_sha1": "48779d8d23fbe1843acc8b4712215b88d25d3d2b"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_06/Export/Business_Male_06.fbx",
+   "size": 507712,
+   "git_sha1": "206130a1b01ae0320773fff4088a4a14e12d1f83"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_06/Textures/m025_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "cec2659255236a8fc25232ba19073e313921a4c2"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_06/Textures/m025_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "8530628f74914ad941b2e696ff5815ecc6605fbb"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_06/Textures/m025_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "075e5ecadf79cb60369d63aac8d1b7c1e9cb8f93"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_06/Textures/m025_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "90de47970d57dcb4ff2e8657656b52fb8cbd8217"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_06/Textures/m025_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "c88353acc675b9a5955157133bc16d2b4896c028"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_06/Textures/m025_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "8110aee1a6cc486576c912c292b7f211c02c0048"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_07/Business_Male_07.png",
+   "size": 413980,
+   "git_sha1": "da43ada51829d0ae9c1002abd60296ffa82d2d6b"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_07/Export/Business_Male_07.fbx",
+   "size": 487360,
+   "git_sha1": "875a53c8ac45a7098c7e155dfe4d45e71109899d"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_07/Textures/m018_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "d81c12017038658f81bc7940306a9118052f519f"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_07/Textures/m018_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "3f4a48d87bd43e42f0105989b1d82d7ee24e1e20"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_07/Textures/m018_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "827c29b24352b89addabc9fa364e1647f33e4aa2"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_07/Textures/m018_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "22b418ad5270d11747c66f27b0217b19691d7c0a"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_07/Textures/m018_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "656edbd870fca950c5d03b1c9cc7cf59edaef6eb"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Business_Male_07/Textures/m018_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "e0875b74273ec69f74a6a763495d3cde034090cc"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Chef_Female_01/Chef_Female_01.png",
+   "size": 285234,
+   "git_sha1": "010ee74cb2488a75fe61bcffb0975668a001f4cb"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Chef_Female_01/Export/Chef_Female_01.fbx",
+   "size": 544192,
+   "git_sha1": "1815e2d6362e673dfd118e8f6d8f8636160806af"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Chef_Female_01/Textures/f110_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "4dee4a0a54a06918cf17eff6801c8c9a17086d93"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Chef_Female_01/Textures/f110_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "0a83acde0d10a53e1273baf255becf6f684a5731"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Chef_Female_01/Textures/f110_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "e2095b9c45853ee57e722b46acbc4554765a9afe"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Chef_Female_01/Textures/f110_head_color_a.tga",
+   "size": 12582956,
+   "git_sha1": "4de4a886c8e92d20a085e47dfcc1e216961790bb"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Chef_Female_01/Textures/f110_head_normal_a.tga",
+   "size": 12582956,
+   "git_sha1": "113385b2b386dcf8768fd46783247d9f21483570"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Chef_Female_01/Textures/f110_head_specular_a.tga",
+   "size": 12582956,
+   "git_sha1": "f7c65eea96df71df4747dc160ceb28885b776033"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Delivery_Male_01/Delivery_Male_01.png",
+   "size": 502652,
+   "git_sha1": "0bcdc8f5f7a3f8da19a37330449390eeb3b142e5"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Delivery_Male_01/Export/Delivery_Male_01.fbx",
+   "size": 511312,
+   "git_sha1": "b1d9677ab745d09b6807f12422db8dece3532dba"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Delivery_Male_01/Textures/m112_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "a2453085d7c7050948e3b5a80a080f1c3ae329b2"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Delivery_Male_01/Textures/m112_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "d3fad9f6d29474e4173bd2e2215d838f891b084f"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Delivery_Male_01/Textures/m112_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "cf076816d3cb4e3f3ba59d49a70b778430c766e2"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Delivery_Male_01/Textures/m112_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "5e6ef334c1a4af3f8670201d35c0edf7d34725e2"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Delivery_Male_01/Textures/m112_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "058e2dddab9027559cc0f025c669b8a0ea263d88"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Delivery_Male_01/Textures/m112_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "be520f8c0709dc34f25978c4077448cdc5631440"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Gardener_Male_01/Export/Gardener_Male_01.fbx",
+   "size": 517152,
+   "git_sha1": "d1def87bb530743db2df841edb77c607d8924937"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Gardener_Male_01/Gardener_Male_01.png",
+   "size": 458679,
+   "git_sha1": "36531b57453063ed1ac11a00942d9a2a3ca02524"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "5ccd297d5609765d8d6cfccbc34113a94944d27a"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "0296d982f9657f6296a82f680762c185efd1badd"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "38cb8ff9a89d6f6ce0d28c2815fbee2696ceaae9"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "cbcb8b66787378c76bb74c810f14208d721606ba"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "2fefd2d9076cc0a3dcf0d2b90e37e373428c8f7c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "dbd4720ab6906d93efaffec6d2dc9939947fd234"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Gardener_Male_01/Textures/m106_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "1eda6be82167a0956c40000eaaabe96094c70dbd"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_01/Export/Medical_Female_01.fbx",
+   "size": 583200,
+   "git_sha1": "dad7fc77e6c1f33404f0ee0d1dbfb885de88cc35"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_01/Medical_Female_01.png",
+   "size": 295429,
+   "git_sha1": "1c4865a29d6c5d10df0396e0c1330e3d04e8934e"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_01/Textures/f152_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "6eda5f78c726625bad60516b742e524637ee3459"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_01/Textures/f152_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "0b2fbae207bf23bea64132abdeef321f18b8ac13"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_01/Textures/f152_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "cbda47bc495b55044ce18f3faf2ad5d1afeecfd1"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_01/Textures/f152_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "13a42d44b341c9f122230bfd16868d7e3dc619d9"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_01/Textures/f152_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "781f6c1bb8bd3e5c4422a323ea0acb2c8afbef44"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_01/Textures/f152_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "7fba3340dab1b0cb0962e480cc18a091ae61f5a2"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_01/Textures/f152_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "c2ad85f17b180e2a1da5a08c0b49130222b7af7a"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_02/Export/Medical_Female_02.fbx",
+   "size": 629008,
+   "git_sha1": "1a7f1f167dd31ce8e9f8f9af7fe94036ee817d63"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_02/Medical_Female_02.png",
+   "size": 353174,
+   "git_sha1": "0402ce76ced313fb0319aee3c49ac807784309f4"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_02/Textures/f153_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "c2440cb565374f0e9780a9f36b14e286d8b77f58"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_02/Textures/f153_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "d5d213541c7e7405b08caf2a1c4de0bb7f3f2c00"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_02/Textures/f153_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "0d70ef00771fb8389f15ada5034d919f31a101dd"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_02/Textures/f153_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "6a51a9a4970b1c8fbc5829ed8e88ad9c394aa3cb"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_02/Textures/f153_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "c1cfd135a3866a36ecced60923435a61a450fbe9"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_02/Textures/f153_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "3eb3f1315b40da53a08fbd0dd7dc0be412e97c9f"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_02/Textures/f153_opacity_color.tga",
+   "size": 2097196,
+   "git_sha1": "e3d2d54055c606fac90d5c176a71377bd8d8bf60"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_02/Textures/f153_stetoskop_color.tga",
+   "size": 786476,
+   "git_sha1": "9e5a7f7d898bdf8a1ec046dce5591664966ee0d9"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_02/Textures/f153_stetoskop_normal.tga",
+   "size": 786476,
+   "git_sha1": "9aa25950dab804901f2440ef453b9fe52470169d"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_02/Textures/f153_stetoskop_specular.tga",
+   "size": 786476,
+   "git_sha1": "821baba1446a5700ecaba3ec57775247bdcc7d2c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_03/Export/Medical_Female_03.fbx",
+   "size": 551376,
+   "git_sha1": "9ef3c861d3d04f5871521462729f9e6208d23b2c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_03/Medical_Female_03.png",
+   "size": 458811,
+   "git_sha1": "d1e9bd5ebe520f0031cb8da4989825f9a1bf1def"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_03/Textures/f154_body_color_blue.tga",
+   "size": 12582956,
+   "git_sha1": "f63937f66d033f1a4d854b280bc77847687edc75"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_03/Textures/f154_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "4c9f7eb2ee10cbacac019118f120dc194089576e"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_03/Textures/f154_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "4024a35b4cfa7e045255b10c3ff49100ee8c2e8b"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_03/Textures/f154_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "68111c2a73a3c7a5f0d4915f86461faf0e03dcd6"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_03/Textures/f154_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "88ef9920a551dacb8a59d460dc5b005ad89cda25"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_03/Textures/f154_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "1d25cd13605fbfae8a56713f97648c4b062d8378"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Female_03/Textures/f154_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "fef407c359ae03e257944ec1b530cdd1b1f921ea"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_01/Export/Medical_Male_01.fbx",
+   "size": 552016,
+   "git_sha1": "612eb4d79de6588c2e2fdf91fc06e20093d08170"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_01/Medical_Male_01.png",
+   "size": 405256,
+   "git_sha1": "3123e4e7d077ef309ae7b41fe3afb0d3f61b9117"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_01/Textures/m152_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "aee1de062c7a59c96fa8528ef97b51ba574a742e"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_01/Textures/m152_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "18458694edd9ae657b76450b1f66ba185c8e86bc"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_01/Textures/m152_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "433955de06d36a05aaa2c2f707d5bed48c9ebc77"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_01/Textures/m152_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "7d53da68e92a39a224b5df11ab429f9cd1f32e72"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_01/Textures/m152_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "fe749c47ce07ea1ada84519110e0f232ff30dd41"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_01/Textures/m152_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "876fb04b709c95bfc1d4b501c316cb0569073b55"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_01/Textures/m152_opacity_color.tga",
+   "size": 4194348,
+   "git_sha1": "85521bcee9b307ca431fdad86926e997ce7d3e0a"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_02/Export/Medical_Male_02.fbx",
+   "size": 542416,
+   "git_sha1": "d3106c31cc3972dbbdb832a1cb36009df7485fca"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_02/Medical_Male_02.png",
+   "size": 492998,
+   "git_sha1": "a894d2c4a5852d6d6f492e08287771cb132425ea"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_02/Textures/m154_body_color_blue.tga",
+   "size": 12582956,
+   "git_sha1": "19be527a4ef0b40fa6fa7cec3613d05b349247bc"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_02/Textures/m154_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "e9b3f94cdbaf5a280cfbd62939c668ecd92d8a6f"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_02/Textures/m154_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "c7bc28f7a58f815c83754019fa3b9dd833f2bd29"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_02/Textures/m154_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "5529918adebc20d594946fb078be05324e8a4468"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_02/Textures/m154_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "9b5ebc412332a2b26cb7ea53fc0904701154a110"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_02/Textures/m154_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "387d82f1436c57cdbaad0d085115ff51f75853cb"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_02/Textures/m154_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "5b304a95d22629e6d9abf3e6515a7e6b236708f6"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_03/Export/Medical_Male_03.fbx",
+   "size": 573120,
+   "git_sha1": "c2033a653554dcf2b35c5d2bdcd14fa61f005968"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_03/Medical_Male_03.png",
+   "size": 392458,
+   "git_sha1": "a2ef05b1d133a9c79eb63a331f564ff591b662fe"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "2159913d68a2feadef620ab9bfab838cc7b909b2"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "002a3b3dbcc3fdd0372f705a066963069c4ed4f6"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "24fabf437552e8f3d6782303a615716bcf8dfacc"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "1e5156289e3e51e9d38bbb3fbd55f2b631ce2f26"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "5944774e0e744c13e78be60e75c5d1951c016d1d"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "3e701238d9b4830c139e75ddb5f1d40c5239d49c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_stetoskop_color.tga",
+   "size": 786476,
+   "git_sha1": "9e5a7f7d898bdf8a1ec046dce5591664966ee0d9"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_03/Textures/m153_stetoskop_normal.tga",
+   "size": 786476,
+   "git_sha1": "9aa25950dab804901f2440ef453b9fe52470169d"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_04/Export/Medical_Male_04.fbx",
+   "size": 580928,
+   "git_sha1": "3917f4052beeb59df0de3a40b90af92e9d2670b1"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_04/Medical_Male_04.png",
+   "size": 452171,
+   "git_sha1": "08c043b2197be9ee70adfb502245694269c213c9"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "18f7b6bde75d89befb56160b676552e30afb4f31"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "73d511454ba0d7e67c076b78976348608c745fbc"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "26b509429d89547c05d00fe2d80e213c7b4a5bd5"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "02f877e92d9f698a7bc63e0faae263edffe24142"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "e55f53d155adc6170c7d209ca4e1fdd3960ad386"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "8c1334d7217dd71d53d4fbde9e8ef2abbe203e85"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_protection_color.tga",
+   "size": 12582956,
+   "git_sha1": "e2ee1f8759cdccf551827f7e971e7ef7f6e8adb7"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_protection_normal.tga",
+   "size": 12582956,
+   "git_sha1": "93e48ab1e03764d7943640a72241c9f5df27d5ae"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_04/Textures/m162_protection_specular.tga",
+   "size": 12582956,
+   "git_sha1": "6ae2bf31c33d91b0a100ec09b8807fd7a4b816ea"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_05/Export/Medical_Male_05.fbx",
+   "size": 613456,
+   "git_sha1": "00f8642c34ec5351dcc6866ca5badc260a12e934"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_05/Medical_Male_05.png",
+   "size": 396635,
+   "git_sha1": "9471ea347fe04af23f9214e30604b4547848d59a"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_05/Textures/m163_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "f5ade20fb2c43970ee86fa7e0501d466fbcf59f9"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_05/Textures/m163_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "6dc7ad6bf2ccb853c5751ccb47315ffc37722b51"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_05/Textures/m163_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "a6fa6873617a5515d1ea34aae30ff5a84f49ed4f"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_05/Textures/m163_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "4fa7d323d4aeeb7dc978b5b0d4b71afd68229d06"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_05/Textures/m163_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "018fffaccda04df692f9867f8932640600160961"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_05/Textures/m163_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "07f889ed388f1c0aca02376689af26097c347554"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_05/Textures/m163_protection_color.tga",
+   "size": 12582956,
+   "git_sha1": "9240da6ae6d7cc40ebb5bb9773b8253f669eb19c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_05/Textures/m163_protection_normal.tga",
+   "size": 12582956,
+   "git_sha1": "99800ca766b1fe08b9856ab02b862f3c9eaea3aa"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Medical_Male_05/Textures/m163_protection_specular.tga",
+   "size": 12582956,
+   "git_sha1": "e2ffcf042ef35ed731a059fda0016ab19e367d8c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_01/Export/Sports_Female_01.fbx",
+   "size": 593872,
+   "git_sha1": "d020af6fde28ba7a9f5077f4cbe7f3b2414c49a9"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_01/Sports_Female_01.png",
+   "size": 369363,
+   "git_sha1": "3194a26e5670ca1cfd3020ef8d3122e49c8169d0"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_01/Textures/f021_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "e22068125d9d35388f48ccbc493af021c55fecd0"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_01/Textures/f021_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "8c65fe177ce466e2847db870f879e8a2fc409b1c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_01/Textures/f021_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "9ab334d9c5c9ce14d61a7f066b1616b8b4992d22"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_01/Textures/f021_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "cb4258da46d21ef5ae2b3017cefba6b5bf5d3acc"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_01/Textures/f021_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "804553aad3323cdd88e54fab62bbc3a25b4f20bc"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_01/Textures/f021_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "d3f9953c208dac1bd940115cc54001f116da3d82"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_02/Export/Sports_Female_02.fbx",
+   "size": 600576,
+   "git_sha1": "7d54ba3eca8dfcf351a8b1192ed774f08f87b64c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_02/Sports_Female_02.png",
+   "size": 406747,
+   "git_sha1": "601e276370f2afb035cd79edf2903ca4ec9d334b"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_02/Textures/f013_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "73b94869174021c871b8efc199b1b78d23e43559"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_02/Textures/f013_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "9922df7cdb1f7dd3dd3bdede4d62ed04c5eae47d"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_02/Textures/f013_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "c8e8def5746f0ebfeb8e214a033e881d110ace01"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_02/Textures/f013_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "1985d9eb2cdc1df50020cf73848dce1716c6165e"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_02/Textures/f013_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "92ea37320c8f0bff33fa1959f5820a190a5d72d9"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_02/Textures/f013_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "321039079599dc27017dad4ea510e4d97a17ee45"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Female_02/Textures/f013_opacity_color.tga",
+   "size": 16777260,
+   "git_sha1": "8897f1280689b5aab5ed6ea089880a3a7d17319c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_01/Export/Sports_Male_01.fbx",
+   "size": 509504,
+   "git_sha1": "e06668c448908b434f1032cf5922953aa9c58393"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_01/Sports_Male_01.png",
+   "size": 385802,
+   "git_sha1": "1c7dff80155bfa3a0b4445ef21ac4680bf828dc5"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_01/Textures/m021_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "fc031787b8c19d93ff8e06bc814456f5646e7c85"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_01/Textures/m021_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "68433f2e188f57e1a0ba4d4b9d1b44ab922580b3"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_01/Textures/m021_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "63127d5090ce4c6c1c9f8473f3bdbaccf1b4e349"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_01/Textures/m021_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "67d497afd907ff3a5dceded82dbed8bef5c8636e"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_01/Textures/m021_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "55c197f2e060eca983d34ee7e43f81f81ccf2898"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_01/Textures/m021_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "b9c1270adf3865468780d28c03bacb22562d8828"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_02/Export/Sports_Male_02.fbx",
+   "size": 538656,
+   "git_sha1": "0f49c77aef3d53e7cc37e7b8261f64541e7fa05b"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_02/Sports_Male_02.png",
+   "size": 410182,
+   "git_sha1": "ee89b935d541c8cb5d873b7c03f515068160eac6"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_02/Textures/m301_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "88777511e802c39a97701393aca916c8ca7b3ff8"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_02/Textures/m301_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "3e998be40cc7a0d438ad8808ffe1b333d275bb71"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_02/Textures/m301_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "bf42b934c4c920d314bafeefe1c24e7b8b24d0cf"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_02/Textures/m301_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "27b77586c21bb0920a26fc0f0796ea595177cdff"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_02/Textures/m301_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "ecc0ba2e994653f931bb6ddfd90de26cd41a3727"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_02/Textures/m301_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "61c4860ef788266f1e99019b8994f83a8476a138"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_03/Export/Sports_Male_03.fbx",
+   "size": 592864,
+   "git_sha1": "6e1a3e6cb6bb5a52a5fc17968c70ef64132e3a9f"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_03/Sports_Male_03.png",
+   "size": 465534,
+   "git_sha1": "f87d22b25aa87d2cdd5b9de995f78671c234e941"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_03/Textures/m300_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "6c4920e8c657e9e829326fce37c6e65447922259"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_03/Textures/m300_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "c8ef0c2fa3dd3503cb3b573c4d49a069b16268a3"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_03/Textures/m300_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "1ce5a857c64d8799dd4de871b2afd1c828748c8a"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_03/Textures/m300_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "8acd8ddcbc5d2ede2756d30afcc1d84c75b299c5"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_03/Textures/m300_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "465b2f0a2b877006486bed46e13631ea93d7469c"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_03/Textures/m300_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "ecc06788fab35e1501e3fc57a164329f143caf7b"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_03/Textures/m300_opacity_color.tga",
+   "size": 4194348,
+   "git_sha1": "7cc874572152015161e98069bd1400dc301b6ebd"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_04/Export/Sports_Male_04.fbx",
+   "size": 536704,
+   "git_sha1": "b299eddcf835389d7f94670437da138703449c00"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_04/Sports_Male_04.png",
+   "size": 389111,
+   "git_sha1": "c4256f1394ceaf842ef6d10b516c8a42134eeb93"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_04/Textures/m026_body_color.tga",
+   "size": 12582956,
+   "git_sha1": "60558a42a11ede73bd6f612d5119640de2836c6e"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_04/Textures/m026_body_normal.tga",
+   "size": 12582956,
+   "git_sha1": "f161a886d464ff1c57c08d3de756f315c1723016"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_04/Textures/m026_body_specular.tga",
+   "size": 12582956,
+   "git_sha1": "572b1dab2ef810d7cb84c5799e7bfa384ed8292b"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_04/Textures/m026_head_color.tga",
+   "size": 12582956,
+   "git_sha1": "17383635513bfbca88dcf6514a6ea9c8c101052a"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_04/Textures/m026_head_normal.tga",
+   "size": 12582956,
+   "git_sha1": "6c36a8de648b9a87f1c12344a4582d2ad94e9b1f"
+  },
+  {
+   "path": "Assets/Avatars/Professions/Sports_Male_04/Textures/m026_head_specular.tga",
+   "size": 12582956,
+   "git_sha1": "aba449b5dae6ef5e2790941d83e7c2b34e868d12"
+  },
+  {
+   "path": "LICENSE.md",
+   "size": 1066,
+   "git_sha1": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13"
+  },
+  {
+   "path": "README.md",
+   "size": 5345,
+   "git_sha1": "a23370fd4258e59784970d941bf15b53aad38924"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# (a) Everything on one workstation: Houdini, Isaac Sim (NVIDIA GPU) and the agent.
+# Isaac reads the scenes straight from this repo's out/ folder (sync = shared, same paths).
+[generator]
+backend = "hython"
+hython = "/opt/hfs20.5/bin/hython"     # your Houdini 20.5's hython
+
+[isaac]
+backend = "kit"
+host = "127.0.0.1"
+port = 8899
+# Optional: how to restart Isaac with a scene if a reload hangs ({scene} = scene.usda path).
+restart_cmd = ""
+
+[sync]
+mode = "shared"
+isaac_dir = ""                         # empty: Isaac sees the same paths

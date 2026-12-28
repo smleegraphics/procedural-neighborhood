@@ -1,0 +1,489 @@
+{
+ "models": [
+  {
+   "name": "Business_Female_01",
+   "sex": "f",
+   "child": false,
+   "file": "Business_Female_01/Business_Female_01.usda",
+   "files": [
+    "Business_Female_01/Business_Female_01.usda",
+    "Business_Female_01/posed.usdc",
+    "Business_Female_01/textures/f014_body_color.jpg",
+    "Business_Female_01/textures/f014_head_color.jpg",
+    "Business_Female_01/textures/f014_opacity_color.png",
+    "Business_Female_01/skel.usdc",
+    "Business_Female_01/walk.usdc",
+    "Business_Female_01/idle.usdc"
+   ],
+   "tris": 8966,
+   "height": 1.6884,
+   "bounds_min": [
+    -0.4543,
+    -0.2549,
+    0.0
+   ],
+   "bounds_max": [
+    0.5192,
+    0.2519,
+    1.6884
+   ],
+   "pose_clip": "f_walk_neutral_01",
+   "pose_time": 0.2833,
+   "skinned": true,
+   "stride": 1.4565,
+   "walk_tc": 72.0,
+   "idle_tc": 932.0,
+   "leg_ratio": 1.0
+  },
+  {
+   "name": "Delivery_Male_01",
+   "sex": "m",
+   "child": false,
+   "file": "Delivery_Male_01/Delivery_Male_01.usda",
+   "files": [
+    "Delivery_Male_01/Delivery_Male_01.usda",
+    "Delivery_Male_01/posed.usdc",
+    "Delivery_Male_01/textures/m112_body_color.jpg",
+    "Delivery_Male_01/textures/m112_head_color.jpg",
+    "Delivery_Male_01/skel.usdc",
+    "Delivery_Male_01/walk.usdc",
+    "Delivery_Male_01/idle.usdc"
+   ],
+   "tris": 6800,
+   "height": 1.7611,
+   "bounds_min": [
+    -0.4366,
+    -0.2894,
+    0.0
+   ],
+   "bounds_max": [
+    0.5609,
+    0.3118,
+    1.7611
+   ],
+   "pose_clip": "m_walk_neutral_02",
+   "pose_time": 0.8,
+   "skinned": true,
+   "stride": 1.4386,
+   "walk_tc": 64.0,
+   "idle_tc": 700.0,
+   "leg_ratio": 1.0
+  },
+  {
+   "name": "Female_Adult_01",
+   "sex": "f",
+   "child": false,
+   "file": "Female_Adult_01/Female_Adult_01.usda",
+   "files": [
+    "Female_Adult_01/Female_Adult_01.usda",
+    "Female_Adult_01/posed.usdc",
+    "Female_Adult_01/textures/f001_body_color.jpg",
+    "Female_Adult_01/textures/f001_head_color.jpg",
+    "Female_Adult_01/textures/f001_opacity_color.png",
+    "Female_Adult_01/skel.usdc",
+    "Female_Adult_01/walk.usdc",
+    "Female_Adult_01/idle.usdc"
+   ],
+   "tris": 8732,
+   "height": 1.6992,
+   "bounds_min": [
+    -0.4359,
+    -0.2507,
+    0.0
+   ],
+   "bounds_max": [
+    0.5408,
+    0.246,
+    1.6992
+   ],
+   "pose_clip": "f_walk_neutral_01",
+   "pose_time": 0.2833,
+   "skinned": true,
+   "stride": 1.4565,
+   "walk_tc": 72.0,
+   "idle_tc": 932.0,
+   "leg_ratio": 1.0
+  },
+  {
+   "name": "Female_Adult_04",
+   "sex": "f",
+   "child": false,
+   "file": "Female_Adult_04/Female_Adult_04.usda",
+   "files": [
+    "Female_Adult_04/Female_Adult_04.usda",
+    "Female_Adult_04/posed.usdc",
+    "Female_Adult_04/textures/f004_body_color.jpg",
+    "Female_Adult_04/textures/f004_head_color.jpg",
+    "Female_Adult_04/textures/f004_opacity_color.png",
+    "Female_Adult_04/skel.usdc",
+    "Female_Adult_04/walk.usdc",
+    "Female_Adult_04/idle.usdc"
+   ],
+   "tris": 9284,
+   "height": 1.7365,
+   "bounds_min": [
+    -0.4262,
+    -0.2588,
+    0.0
+   ],
+   "bounds_max": [
+    0.5362,
+    0.2529,
+    1.7365
+   ],
+   "pose_clip": "f_walk_neutral_01",
+   "pose_time": 0.2833,
+   "skinned": true,
+   "stride": 1.4565,
+   "walk_tc": 72.0,
+   "idle_tc": 932.0,
+   "leg_ratio": 1.0
+  },
+  {
+   "name": "Female_Adult_06",
+   "sex": "f",
+   "child": false,
+   "file": "Female_Adult_06/Female_Adult_06.usda",
+   "files": [
+    "Female_Adult_06/Female_Adult_06.usda",
+    "Female_Adult_06/posed.usdc",
+    "Female_Adult_06/textures/f202_body_color.jpg",
+    "Female_Adult_06/textures/f202_head_color.jpg",
+    "Female_Adult_06/textures/f202_opacity_color.png",
+    "Female_Adult_06/skel.usdc",
+    "Female_Adult_06/walk.usdc",
+    "Female_Adult_06/idle.usdc"
+   ],
+   "tris": 6992,
+   "height": 1.6873,
+   "bounds_min": [
+    -0.4337,
+    -0.2603,
+    0.0
+   ],
+   "bounds_max": [
+    0.5464,
+    0.2569,
+    1.6873
+   ],
+   "pose_clip": "f_walk_neutral_01",
+   "pose_time": 0.2833,
+   "skinned": true,
+   "stride": 1.4565,
+   "walk_tc": 72.0,
+   "idle_tc": 932.0,
+   "leg_ratio": 1.0
+  },
+  {
+   "name": "Female_Adult_09",
+   "sex": "f",
+   "child": false,
+   "file": "Female_Adult_09/Female_Adult_09.usda",
+   "files": [
+    "Female_Adult_09/Female_Adult_09.usda",
+    "Female_Adult_09/posed.usdc",
+    "Female_Adult_09/textures/f009_body_color.jpg",
+    "Female_Adult_09/textures/f009_head_color.jpg",
+    "Female_Adult_09/textures/f009_opacity_color.png",
+    "Female_Adult_09/skel.usdc",
+    "Female_Adult_09/walk.usdc",
+    "Female_Adult_09/idle.usdc"
+   ],
+   "tris": 9032,
+   "height": 1.6874,
+   "bounds_min": [
+    -0.4368,
+    -0.2507,
+    0.0
+   ],
+   "bounds_max": [
+    0.5327,
+    0.2465,
+    1.6874
+   ],
+   "pose_clip": "f_walk_neutral_01",
+   "pose_time": 0.2833,
+   "skinned": true,
+   "stride": 1.4565,
+   "walk_tc": 72.0,
+   "idle_tc": 932.0,
+   "leg_ratio": 1.0
+  },
+  {
+   "name": "Female_Adult_14",
+   "sex": "f",
+   "child": false,
+   "file": "Female_Adult_14/Female_Adult_14.usda",
+   "files": [
+    "Female_Adult_14/Female_Adult_14.usda",
+    "Female_Adult_14/posed.usdc",
+    "Female_Adult_14/textures/f017_body_color.jpg",
+    "Female_Adult_14/textures/f017_head_color.jpg",
+    "Female_Adult_14/textures/f017_opacity_color.png",
+    "Female_Adult_14/skel.usdc",
+    "Female_Adult_14/walk.usdc",
+    "Female_Adult_14/idle.usdc"
+   ],
+   "tris": 8724,
+   "height": 1.7007,
+   "bounds_min": [
+    -0.4279,
+    -0.2521,
+    0.0
+   ],
+   "bounds_max": [
+    0.5438,
+    0.2499,
+    1.7007
+   ],
+   "pose_clip": "f_walk_neutral_01",
+   "pose_time": 0.2833,
+   "skinned": true,
+   "stride": 1.4565,
+   "walk_tc": 72.0,
+   "idle_tc": 932.0,
+   "leg_ratio": 1.0
+  },
+  {
+   "name": "Female_Child_01",
+   "sex": "f",
+   "child": true,
+   "file": "Female_Child_01/Female_Child_01.usda",
+   "files": [
+    "Female_Child_01/Female_Child_01.usda",
+    "Female_Child_01/posed.usdc",
+    "Female_Child_01/textures/cf001_body_color.jpg",
+    "Female_Child_01/textures/cf001_head_color.jpg",
+    "Female_Child_01/skel.usdc",
+    "Female_Child_01/walk.usdc",
+    "Female_Child_01/idle.usdc"
+   ],
+   "tris": 7102,
+   "height": 1.3913,
+   "bounds_min": [
+    -0.3588,
+    -0.2019,
+    0.0
+   ],
+   "bounds_max": [
+    0.4393,
+    0.1974,
+    1.3913
+   ],
+   "pose_clip": "f_walk_neutral_01",
+   "pose_time": 0.2833,
+   "skinned": true,
+   "stride": 1.2225,
+   "walk_tc": 72.0,
+   "idle_tc": 932.0,
+   "leg_ratio": 0.8391
+  },
+  {
+   "name": "Male_Adult_03",
+   "sex": "m",
+   "child": false,
+   "file": "Male_Adult_03/Male_Adult_03.usda",
+   "files": [
+    "Male_Adult_03/Male_Adult_03.usda",
+    "Male_Adult_03/posed.usdc",
+    "Male_Adult_03/textures/m004_body_color.jpg",
+    "Male_Adult_03/textures/m004_head_color.jpg",
+    "Male_Adult_03/textures/m004_opacity_color.png",
+    "Male_Adult_03/skel.usdc",
+    "Male_Adult_03/walk.usdc",
+    "Male_Adult_03/idle.usdc"
+   ],
+   "tris": 7200,
+   "height": 1.7567,
+   "bounds_min": [
+    -0.433,
+    -0.2905,
+    0.0
+   ],
+   "bounds_max": [
+    0.579,
+    0.3015,
+    1.7567
+   ],
+   "pose_clip": "m_walk_neutral_02",
+   "pose_time": 0.8,
+   "skinned": true,
+   "stride": 1.4383,
+   "walk_tc": 64.0,
+   "idle_tc": 700.0,
+   "leg_ratio": 1.0
+  },
+  {
+   "name": "Male_Adult_04",
+   "sex": "m",
+   "child": false,
+   "file": "Male_Adult_04/Male_Adult_04.usda",
+   "files": [
+    "Male_Adult_04/Male_Adult_04.usda",
+    "Male_Adult_04/posed.usdc",
+    "Male_Adult_04/textures/m006_body_color.jpg",
+    "Male_Adult_04/textures/m006_head_color.jpg",
+    "Male_Adult_04/textures/m006_opacity_color.png",
+    "Male_Adult_04/skel.usdc",
+    "Male_Adult_04/walk.usdc",
+    "Male_Adult_04/idle.usdc"
+   ],
+   "tris": 8684,
+   "height": 1.8177,
+   "bounds_min": [
+    -0.4206,
+    -0.2974,
+    0.0
+   ],
+   "bounds_max": [
+    0.5708,
+    0.3137,
+    1.8177
+   ],
+   "pose_clip": "m_walk_neutral_02",
+   "pose_time": 0.8,
+   "skinned": true,
+   "stride": 1.4383,
+   "walk_tc": 64.0,
+   "idle_tc": 700.0,
+   "leg_ratio": 1.0
+  },
+  {
+   "name": "Male_Adult_08",
+   "sex": "m",
+   "child": false,
+   "file": "Male_Adult_08/Male_Adult_08.usda",
+   "files": [
+    "Male_Adult_08/Male_Adult_08.usda",
+    "Male_Adult_08/posed.usdc",
+    "Male_Adult_08/textures/m014_body_color.jpg",
+    "Male_Adult_08/textures/m014_head_color.jpg",
+    "Male_Adult_08/textures/m014_opacity_color.png",
+    "Male_Adult_08/skel.usdc",
+    "Male_Adult_08/walk.usdc",
+    "Male_Adult_08/idle.usdc"
+   ],
+   "tris": 7364,
+   "height": 1.7766,
+   "bounds_min": [
+    -0.4305,
+    -0.2873,
+    0.0
+   ],
+   "bounds_max": [
+    0.5797,
+    0.304,
+    1.7766
+   ],
+   "pose_clip": "m_walk_neutral_02",
+   "pose_time": 0.8,
+   "skinned": true,
+   "stride": 1.4383,
+   "walk_tc": 64.0,
+   "idle_tc": 700.0,
+   "leg_ratio": 1.0
+  },
+  {
+   "name": "Male_Adult_12",
+   "sex": "m",
+   "child": false,
+   "file": "Male_Adult_12/Male_Adult_12.usda",
+   "files": [
+    "Male_Adult_12/Male_Adult_12.usda",
+    "Male_Adult_12/posed.usdc",
+    "Male_Adult_12/textures/m007_body_color.jpg",
+    "Male_Adult_12/textures/m007_head_color.jpg",
+    "Male_Adult_12/skel.usdc",
+    "Male_Adult_12/walk.usdc",
+    "Male_Adult_12/idle.usdc"
+   ],
+   "tris": 6722,
+   "height": 1.7597,
+   "bounds_min": [
+    -0.4334,
+    -0.2859,
+    0.0
+   ],
+   "bounds_max": [
+    0.579,
+    0.3077,
+    1.7597
+   ],
+   "pose_clip": "m_walk_neutral_02",
+   "pose_time": 0.8,
+   "skinned": true,
+   "stride": 1.4383,
+   "walk_tc": 64.0,
+   "idle_tc": 700.0,
+   "leg_ratio": 1.0
+  },
+  {
+   "name": "Male_Adult_17",
+   "sex": "m",
+   "child": false,
+   "file": "Male_Adult_17/Male_Adult_17.usda",
+   "files": [
+    "Male_Adult_17/Male_Adult_17.usda",
+    "Male_Adult_17/posed.usdc",
+    "Male_Adult_17/textures/m022_body_color.jpg",
+    "Male_Adult_17/textures/m022_head_color.jpg",
+    "Male_Adult_17/skel.usdc",
+    "Male_Adult_17/walk.usdc",
+    "Male_Adult_17/idle.usdc"
+   ],
+   "tris": 7084,
+   "height": 1.7649,
+   "bounds_min": [
+    -0.4352,
+    -0.289,
+    0.0
+   ],
+   "bounds_max": [
+    0.5764,
+    0.3038,
+    1.7649
+   ],
+   "pose_clip": "m_walk_neutral_02",
+   "pose_time": 0.8,
+   "skinned": true,
+   "stride": 1.4383,
+   "walk_tc": 64.0,
+   "idle_tc": 700.0,
+   "leg_ratio": 1.0
+  },
+  {
+   "name": "Male_Child_02",
+   "sex": "m",
+   "child": true,
+   "file": "Male_Child_02/Male_Child_02.usda",
+   "files": [
+    "Male_Child_02/Male_Child_02.usda",
+    "Male_Child_02/posed.usdc",
+    "Male_Child_02/textures/cm012_body_color.jpg",
+    "Male_Child_02/textures/cm012_head_color.jpg",
+    "Male_Child_02/skel.usdc",
+    "Male_Child_02/walk.usdc",
+    "Male_Child_02/idle.usdc"
+   ],
+   "tris": 7310,
+   "height": 1.3886,
+   "bounds_min": [
+    -0.3397,
+    -0.2164,
+    0.0
+   ],
+   "bounds_max": [
+    0.4571,
+    0.2278,
+    1.3886
+   ],
+   "pose_clip": "m_walk_neutral_02",
+   "pose_time": 0.8,
+   "skinned": true,
+   "stride": 1.1363,
+   "walk_tc": 64.0,
+   "idle_tc": 700.0,
+   "leg_ratio": 0.79
+  }
+ ]
+}

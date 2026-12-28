@@ -1,0 +1,10 @@
+{
+  "description": "The calibrated defaults, the reference the others are told apart from: a mixed Main Line map (seed 7: a loop, a cul-de-sac and two grid blocks), mid-size lots, all four house styles equally likely, sidewalks on about a third of the streets, a few stone walls, light traffic. Mid-October, 3 pm, clear.",
+  "seed": 7,
+  "road_network": "mainline",
+  "settings": {
+    "month": 10,
+    "day": 15,
+    "hour": 15.0
+  }
+}

@@ -1,0 +1,339 @@
+#usda 1.0
+(
+    defaultPrim = "Body"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Body" (
+    prepend payload = @./body.usdc@</Body>
+)
+{
+    def Scope "Looks"
+    {
+        def Material "Carbadges_misc_U"
+        {
+            token outputs:surface.connect = </Body/Looks/Carbadges_misc_U/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Body/Looks/Carbadges_misc_U/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/Carbadges_misc_U_dif.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Body/Looks/Carbadges_misc_U/St.outputs:result>
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "Kiri10_bodymat"
+        {
+            token outputs:surface.connect = </Body/Looks/Kiri10_bodymat/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Body/Looks/Kiri10_bodymat/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.3
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/Generic_bodymat_dif.jpg@
+                float4 inputs:scale.connect = </Body/Looks/Kiri10_bodymat/Paint.outputs:result>
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Body/Looks/Kiri10_bodymat/St.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "Paint"
+            {
+                uniform token info:id = "UsdPrimvarReader_float4"
+                float4 inputs:fallback = (0.6, 0.6, 0.6, 1)
+                string inputs:varname = "paint"
+                float4 outputs:result
+            }
+        }
+
+        def Material "Numberplates_Misk_U"
+        {
+            token outputs:surface.connect = </Body/Looks/Numberplates_Misk_U/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Body/Looks/Numberplates_Misk_U/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/Numberplates_Misk_U_Dif.png@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Body/Looks/Numberplates_Misk_U/St.outputs:result>
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "UCB_BOTTOM_LT"
+        {
+            token outputs:surface.connect = </Body/Looks/UCB_BOTTOM_LT/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Body/Looks/UCB_BOTTOM_LT/Color.outputs:rgb>
+                float inputs:metallic.connect = </Body/Looks/UCB_BOTTOM_LT/Metallic.outputs:r>
+                float inputs:roughness.connect = </Body/Looks/UCB_BOTTOM_LT/Roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/UCB_BOTTOM_LT_DIF.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Body/Looks/UCB_BOTTOM_LT/St.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/UCB_BOTTOM_LT_Rough.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Body/Looks/UCB_BOTTOM_LT/St.outputs:result>
+                float outputs:r
+            }
+
+            def Shader "Metallic"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/UCB_BOTTOM_LT_Met.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Body/Looks/UCB_BOTTOM_LT/St.outputs:result>
+                float outputs:r
+            }
+        }
+
+        def Material "UCB_Interiors_2"
+        {
+            token outputs:surface.connect = </Body/Looks/UCB_Interiors_2/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Body/Looks/UCB_Interiors_2/Color.outputs:rgb>
+                float inputs:metallic.connect = </Body/Looks/UCB_Interiors_2/Metallic.outputs:r>
+                float inputs:roughness.connect = </Body/Looks/UCB_Interiors_2/Roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/UCB_Interiors_2_Dif.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Body/Looks/UCB_Interiors_2/St.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/UCB_Interiors_2_Rough.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Body/Looks/UCB_Interiors_2/St.outputs:result>
+                float outputs:r
+            }
+
+            def Shader "Metallic"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/UCB_Interiors_2_Met.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Body/Looks/UCB_Interiors_2/St.outputs:result>
+                float outputs:r
+            }
+        }
+
+        def Material "UCB_Lights_and_Glass"
+        {
+            token outputs:surface.connect = </Body/Looks/UCB_Lights_and_Glass/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Body/Looks/UCB_Lights_and_Glass/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.5
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/UCB_Lights_and_Glass_Dif.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Body/Looks/UCB_Lights_and_Glass/St.outputs:result>
+                float3 outputs:rgb
+            }
+        }
+
+        def Material "UCB_Lights_and_Glass_Transperent"
+        {
+            token outputs:surface.connect = </Body/Looks/UCB_Lights_and_Glass_Transperent/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Body/Looks/UCB_Lights_and_Glass_Transperent/Color.outputs:rgb>
+                float inputs:metallic = 0
+                float inputs:opacity = 0.35
+                float inputs:roughness = 0.05
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/UCB_Lights_and_Glass_Dif.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Body/Looks/UCB_Lights_and_Glass_Transperent/St.outputs:result>
+                float3 outputs:rgb
+            }
+        }
+    }
+
+    def Cube "Collider" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+        uniform token purpose = "guide"
+        double size = 1
+        float3 xformOp:scale = (4.556065, 1.9271233, 1.5658153)
+        double3 xformOp:translate = (-0.07080425259893786, -0.0001740800767747186, 0.782907683412744)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}
+
+def Xform "Wheel" (
+    prepend payload = @./wheel.usdc@</Wheel>
+)
+{
+    def Scope "Looks"
+    {
+        def Material "RB1c_Tire_1k"
+        {
+            token outputs:surface.connect = </Wheel/Looks/RB1c_Tire_1k/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Wheel/Looks/RB1c_Tire_1k/Color.outputs:rgb>
+                float inputs:metallic.connect = </Wheel/Looks/RB1c_Tire_1k/Metallic.outputs:r>
+                float inputs:roughness.connect = </Wheel/Looks/RB1c_Tire_1k/Roughness.outputs:r>
+                token outputs:surface
+            }
+
+            def Shader "St"
+            {
+                uniform token info:id = "UsdPrimvarReader_float2"
+                string inputs:varname = "st"
+                float2 outputs:result
+            }
+
+            def Shader "Color"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/RB1c_Tire_1k_Dif.jpg@
+                token inputs:sourceColorSpace = "sRGB"
+                float2 inputs:st.connect = </Wheel/Looks/RB1c_Tire_1k/St.outputs:result>
+                float3 outputs:rgb
+            }
+
+            def Shader "Roughness"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/RB1c_Tire_1k_Rough.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Wheel/Looks/RB1c_Tire_1k/St.outputs:result>
+                float outputs:r
+            }
+
+            def Shader "Metallic"
+            {
+                uniform token info:id = "UsdUVTexture"
+                asset inputs:file = @../textures/kiri-10-low-poly-model/RB1c_Tire_1k_Met.jpg@
+                token inputs:sourceColorSpace = "raw"
+                float2 inputs:st.connect = </Wheel/Looks/RB1c_Tire_1k/St.outputs:result>
+                float outputs:r
+            }
+        }
+    }
+}
+

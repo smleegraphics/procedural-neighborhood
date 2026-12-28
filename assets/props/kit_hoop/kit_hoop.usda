@@ -1,0 +1,78 @@
+#usda 1.0
+(
+    defaultPrim = "Prop"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Prop" (
+    prepend payload = @./geom.usdc@</Prop>
+)
+{
+    def Scope "Looks"
+    {
+        def Material "backboard"
+        {
+            token outputs:surface.connect = </Prop/Looks/backboard/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.92, 0.92, 0.9)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.35
+                token outputs:surface
+            }
+        }
+
+        def Material "finish_metal"
+        {
+            token outputs:surface.connect = </Prop/Looks/finish_metal/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Prop/Looks/finish_metal/Finish.outputs:result>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "UsdPrimvarReader_float3"
+                float3 inputs:fallback = (0.05, 0.05, 0.05)
+                string inputs:varname = "finish_rgb"
+                float3 outputs:result
+            }
+        }
+
+        def Material "rim"
+        {
+            token outputs:surface.connect = </Prop/Looks/rim/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.85, 0.3, 0.06)
+                float inputs:metallic = 0.3
+                float inputs:roughness = 0.4
+                token outputs:surface
+            }
+        }
+    }
+
+    def Cube "Collider" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+        uniform token purpose = "guide"
+        double size = 1
+        token visibility = "invisible"
+        float3 xformOp:scale = (1.3905807, 1.8, 3.95)
+        double3 xformOp:translate = (0.5752903072463715, 0, 1.975)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}
+

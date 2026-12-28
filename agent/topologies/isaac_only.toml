@@ -1,0 +1,17 @@
+# (c) Isaac only (option B): explore pre-generated scenes; no Houdini anywhere, so no generate.
+# The scenes were exported elsewhere and copied to the Isaac machine;
+# a copy next to the agent (scenes.dir) adds streets, corner lots and camera details from the plan.
+[scenes]
+dir = "scenes"
+
+[generator]
+backend = "none"
+
+[isaac]
+backend = "kit"
+host = "127.0.0.1"
+port = 8899
+
+[sync]
+mode = "shared"
+isaac_dir = ""                         # agent and Isaac on one machine; or "none" + isaac_dir for a remote Isaac

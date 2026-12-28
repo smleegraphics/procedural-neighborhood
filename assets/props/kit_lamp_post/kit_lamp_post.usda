@@ -1,0 +1,247 @@
+#usda 1.0
+(
+    defaultPrim = "Prop"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "Prop" (
+    prepend payload = @./geom.usdc@</Prop>
+)
+{
+    def Scope "Looks"
+    {
+        def Material "finish_metal"
+        {
+            token outputs:surface.connect = </Prop/Looks/finish_metal/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor.connect = </Prop/Looks/finish_metal/Finish.outputs:result>
+                float inputs:metallic = 0
+                float inputs:roughness = 0.45
+                token outputs:surface
+            }
+
+            def Shader "Finish"
+            {
+                uniform token info:id = "UsdPrimvarReader_float3"
+                float3 inputs:fallback = (0.05, 0.05, 0.05)
+                string inputs:varname = "finish_rgb"
+                float3 outputs:result
+            }
+        }
+
+        def Material "lantern_glass"
+        {
+            token outputs:mtlx:surface.connect = </Prop/Looks/lantern_glass/Surface.outputs:out>
+            token outputs:surface.connect = </Prop/Looks/lantern_glass/Preview.outputs:surface>
+
+            def Shader "glow"
+            {
+                uniform token info:id = "ND_geompropvalue_vector3"
+                float3 inputs:default = (0, 0, 0)
+                string inputs:geomprop = "night_color"
+                float3 outputs:out
+            }
+
+            def Shader "glow_rgb"
+            {
+                uniform token info:id = "ND_convert_vector3_color3"
+                float3 inputs:in.connect = </Prop/Looks/lantern_glass/glow.outputs:out>
+                color3f outputs:out
+            }
+
+            def Shader "night_on_deg"
+            {
+                uniform token info:id = "ND_geompropvalue_float"
+                float inputs:default = 90
+                string inputs:geomprop = "night_on_deg"
+                float outputs:out
+            }
+
+            def Shader "night_dark"
+            {
+                uniform token info:id = "ND_geompropvalue_float"
+                float inputs:default = -90
+                string inputs:geomprop = "night_dark"
+                float outputs:out
+            }
+
+            def Shader "night_dark_lo"
+            {
+                uniform token info:id = "ND_geompropvalue_float"
+                float inputs:default = -90.5
+                string inputs:geomprop = "night_dark_lo"
+                float outputs:out
+            }
+
+            def Shader "up_dark_remap"
+            {
+                uniform token info:id = "ND_remap_float"
+                float inputs:in.connect = </Prop/Looks/lantern_glass/night_on_deg.outputs:out>
+                float inputs:inhigh.connect = </Prop/Looks/lantern_glass/night_dark_lo.outputs:out>
+                float inputs:inlow.connect = </Prop/Looks/lantern_glass/night_dark.outputs:out>
+                float inputs:outhigh = 1
+                float inputs:outlow = 0
+                float outputs:out
+            }
+
+            def Shader "up_dark_clamp"
+            {
+                uniform token info:id = "ND_clamp_float"
+                float inputs:high = 1
+                float inputs:in.connect = </Prop/Looks/lantern_glass/up_dark_remap.outputs:out>
+                float inputs:low = 0
+                float outputs:out
+            }
+
+            def Shader "night_on_clock"
+            {
+                uniform token info:id = "ND_geompropvalue_float"
+                float inputs:default = 0
+                string inputs:geomprop = "night_on_clock"
+                float outputs:out
+            }
+
+            def Shader "night_clock"
+            {
+                uniform token info:id = "ND_geompropvalue_float"
+                float inputs:default = 0
+                string inputs:geomprop = "night_clock"
+                float outputs:out
+            }
+
+            def Shader "night_clock_lo"
+            {
+                uniform token info:id = "ND_geompropvalue_float"
+                float inputs:default = -0.1
+                string inputs:geomprop = "night_clock_lo"
+                float outputs:out
+            }
+
+            def Shader "up_clock_remap"
+            {
+                uniform token info:id = "ND_remap_float"
+                float inputs:in.connect = </Prop/Looks/lantern_glass/night_on_clock.outputs:out>
+                float inputs:inhigh.connect = </Prop/Looks/lantern_glass/night_clock_lo.outputs:out>
+                float inputs:inlow.connect = </Prop/Looks/lantern_glass/night_clock.outputs:out>
+                float inputs:outhigh = 1
+                float inputs:outlow = 0
+                float outputs:out
+            }
+
+            def Shader "up_clock_clamp"
+            {
+                uniform token info:id = "ND_clamp_float"
+                float inputs:high = 1
+                float inputs:in.connect = </Prop/Looks/lantern_glass/up_clock_remap.outputs:out>
+                float inputs:low = 0
+                float outputs:out
+            }
+
+            def Shader "night_off_clock"
+            {
+                uniform token info:id = "ND_geompropvalue_float"
+                float inputs:default = 0
+                string inputs:geomprop = "night_off_clock"
+                float outputs:out
+            }
+
+            def Shader "night_clock_hi"
+            {
+                uniform token info:id = "ND_geompropvalue_float"
+                float inputs:default = 0.1
+                string inputs:geomprop = "night_clock_hi"
+                float outputs:out
+            }
+
+            def Shader "down_clock_remap"
+            {
+                uniform token info:id = "ND_remap_float"
+                float inputs:in.connect = </Prop/Looks/lantern_glass/night_off_clock.outputs:out>
+                float inputs:inhigh.connect = </Prop/Looks/lantern_glass/night_clock_hi.outputs:out>
+                float inputs:inlow.connect = </Prop/Looks/lantern_glass/night_clock.outputs:out>
+                float inputs:outhigh = 1
+                float inputs:outlow = 0
+                float outputs:out
+            }
+
+            def Shader "down_clock_clamp"
+            {
+                uniform token info:id = "ND_clamp_float"
+                float inputs:high = 1
+                float inputs:in.connect = </Prop/Looks/lantern_glass/down_clock_remap.outputs:out>
+                float inputs:low = 0
+                float outputs:out
+            }
+
+            def Shader "on"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Prop/Looks/lantern_glass/up_dark_clamp.outputs:out>
+                float inputs:in2.connect = </Prop/Looks/lantern_glass/up_clock_clamp.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "night_scale"
+            {
+                uniform token info:id = "ND_geompropvalue_float"
+                float inputs:default = 0
+                string inputs:geomprop = "night_scale"
+                float outputs:out
+            }
+
+            def Shader "scaled"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Prop/Looks/lantern_glass/down_clock_clamp.outputs:out>
+                float inputs:in2.connect = </Prop/Looks/lantern_glass/night_scale.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "lit"
+            {
+                uniform token info:id = "ND_multiply_float"
+                float inputs:in1.connect = </Prop/Looks/lantern_glass/on.outputs:out>
+                float inputs:in2.connect = </Prop/Looks/lantern_glass/scaled.outputs:out>
+                float outputs:out
+            }
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "ND_standard_surface_surfaceshader"
+                float inputs:base = 1
+                color3f inputs:base_color = (0.86, 0.82, 0.68)
+                float inputs:emission.connect = </Prop/Looks/lantern_glass/lit.outputs:out>
+                color3f inputs:emission_color.connect = </Prop/Looks/lantern_glass/glow_rgb.outputs:out>
+                float inputs:specular = 1
+                float inputs:specular_roughness = 0.25
+                token outputs:out
+            }
+
+            def Shader "Preview"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.86, 0.82, 0.68)
+                float inputs:roughness = 0.25
+                token outputs:surface
+            }
+        }
+    }
+
+    def Cube "Collider" (
+        prepend apiSchemas = ["PhysicsCollisionAPI"]
+    )
+    {
+        float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+        uniform token purpose = "guide"
+        double size = 1
+        token visibility = "invisible"
+        float3 xformOp:scale = (0.28, 0.28, 2.1)
+        double3 xformOp:translate = (0, 0, 1.05)
+        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+    }
+}
+

@@ -1,0 +1,41 @@
+{
+ "note": "Ranked from ../integ-final/out/gpu_session/bryn_mawr_default/scene.usda: lot cameras + 9 s windows where a MOVING car >= 150 px wide and a walker >= 80 px tall are both in view (at 1920 px across; sizes from distance, no occlusion), beds/plants <= {a.max_bed} of the frame. The session takes the first --sec-n that pass its near-field filter. sec_lot_0034_drive (beds 0.062) kept first: Sam OK'd it (Dec 8).",
+ "clips": [
+  {
+   "id": "sec_lot_0034_drive",
+   "camera": "/World/Lots/Lot_0034/Cameras/Drive",
+   "start_s": 64.5,
+   "dur_s": 9.0,
+   "both_big": 4,
+   "walker_big": 18,
+   "car_big": 4,
+   "max_walker_px": 217,
+   "max_car_px": 194,
+   "bed_share": 0.062
+  },
+  {
+   "id": "sec_lot_0001_drive",
+   "camera": "/World/Lots/Lot_0001/Cameras/Drive",
+   "start_s": 1.5,
+   "dur_s": 9.0,
+   "both_big": 2,
+   "walker_big": 17,
+   "car_big": 2,
+   "max_walker_px": 234,
+   "max_car_px": 213,
+   "bed_share": 0.039
+  },
+  {
+   "id": "sec_lot_0038_drive",
+   "camera": "/World/Lots/Lot_0038/Cameras/Drive",
+   "start_s": 4.0,
+   "dur_s": 9.0,
+   "both_big": 1,
+   "walker_big": 18,
+   "car_big": 1,
+   "max_walker_px": 132,
+   "max_car_px": 157,
+   "bed_share": 0.019
+  }
+ ]
+}

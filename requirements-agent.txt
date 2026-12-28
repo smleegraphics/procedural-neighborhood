@@ -1,0 +1,2 @@
+# The scene agent's model client (python -m scene_agent chat). Not needed by the tests.
+anthropic>=1.0

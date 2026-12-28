@@ -1,0 +1,687 @@
+{
+ "models": [
+  {
+   "name": "kit_hoop",
+   "kinds": [
+    "hoop"
+   ],
+   "file": "kit_hoop/kit_hoop.usda",
+   "files": [
+    "kit_hoop/kit_hoop.usda",
+    "kit_hoop/geom.usdc"
+   ],
+   "tris": 296,
+   "bounds_min": [
+    -0.12,
+    -0.9,
+    0.0
+   ],
+   "bounds_max": [
+    1.2706,
+    0.9,
+    3.95
+   ],
+   "ground_min": [
+    -0.12,
+    -0.12
+   ],
+   "ground_max": [
+    0.12,
+    0.12
+   ],
+   "fit": "exact"
+  },
+  {
+   "name": "kit_lamp_post",
+   "kinds": [
+    "lamp_post"
+   ],
+   "file": "kit_lamp_post/kit_lamp_post.usda",
+   "files": [
+    "kit_lamp_post/kit_lamp_post.usda",
+    "kit_lamp_post/geom.usdc"
+   ],
+   "tris": 146,
+   "bounds_min": [
+    -0.14,
+    -0.14,
+    0.0
+   ],
+   "bounds_max": [
+    0.14,
+    0.14,
+    2.1
+   ],
+   "ground_min": [
+    -0.14,
+    -0.14
+   ],
+   "ground_max": [
+    0.14,
+    0.14
+   ],
+   "fit": "exact"
+  },
+  {
+   "name": "kit_pool_gate",
+   "kinds": [
+    "pool_gate"
+   ],
+   "file": "kit_pool_gate/kit_pool_gate.usda",
+   "files": [
+    "kit_pool_gate/kit_pool_gate.usda",
+    "kit_pool_gate/geom.usdc"
+   ],
+   "tris": 144,
+   "bounds_min": [
+    -0.025,
+    -0.47,
+    0.0
+   ],
+   "bounds_max": [
+    0.025,
+    0.47,
+    1.22
+   ],
+   "ground_min": [
+    -0.025,
+    -0.47
+   ],
+   "ground_max": [
+    0.025,
+    0.47
+   ],
+   "fit": "exact"
+  },
+  {
+   "name": "kit_table_long",
+   "kinds": [
+    "table_long"
+   ],
+   "file": "kit_table_long/kit_table_long.usda",
+   "files": [
+    "kit_table_long/kit_table_long.usda",
+    "kit_table_long/geom.usdc",
+    "textures/kit_table_long/oak_veneer_01_diff_1k_neutral.jpg",
+    "textures/kit_table_long/oak_veneer_01_nor_gl_1k.jpg",
+    "textures/kit_table_long/oak_veneer_01_rough_1k.jpg"
+   ],
+   "tris": 156,
+   "bounds_min": [
+    -0.475,
+    -0.95,
+    0.0
+   ],
+   "bounds_max": [
+    0.475,
+    0.95,
+    0.75
+   ],
+   "ground_min": [
+    -0.475,
+    -0.95
+   ],
+   "ground_max": [
+    0.475,
+    0.95
+   ],
+   "fit": "exact"
+  },
+  {
+   "name": "ph_monobloc_chair",
+   "kinds": [
+    "chair"
+   ],
+   "file": "ph_monobloc_chair/ph_monobloc_chair.usda",
+   "files": [
+    "ph_monobloc_chair/ph_monobloc_chair.usda",
+    "ph_monobloc_chair/geom.usdc",
+    "textures/ph_monobloc_chair/plastic_monobloc_chair_01_arm_1k.jpg",
+    "textures/ph_monobloc_chair/plastic_monobloc_chair_01_diff_1k_neutral.jpg",
+    "textures/ph_monobloc_chair/plastic_monobloc_chair_01_nor_gl_1k.jpg"
+   ],
+   "tris": 3356,
+   "bounds_min": [
+    -0.3138,
+    -0.3209,
+    0.0
+   ],
+   "bounds_max": [
+    0.3138,
+    0.3209,
+    0.8798
+   ],
+   "ground_min": [
+    -0.3138,
+    -0.3209
+   ],
+   "ground_max": [
+    0.3138,
+    0.3209
+   ],
+   "fit": "box"
+  },
+  {
+   "name": "ph_painted_chair",
+   "kinds": [
+    "chair"
+   ],
+   "file": "ph_painted_chair/ph_painted_chair.usda",
+   "files": [
+    "ph_painted_chair/ph_painted_chair.usda",
+    "ph_painted_chair/geom.usdc",
+    "textures/ph_painted_chair/painted_wooden_chair_01_arm_1k.jpg",
+    "textures/ph_painted_chair/painted_wooden_chair_01_diff_1k_neutral.jpg",
+    "textures/ph_painted_chair/painted_wooden_chair_01_nor_gl_1k.jpg"
+   ],
+   "tris": 724,
+   "bounds_min": [
+    -0.2699,
+    -0.2159,
+    0.0
+   ],
+   "bounds_max": [
+    0.2699,
+    0.2159,
+    0.9565
+   ],
+   "ground_min": [
+    -0.2699,
+    -0.2159
+   ],
+   "ground_max": [
+    0.2699,
+    0.2159
+   ],
+   "fit": "box"
+  },
+  {
+   "name": "ph_round_table",
+   "kinds": [
+    "table",
+    "bistro_table"
+   ],
+   "file": "ph_round_table/ph_round_table.usda",
+   "files": [
+    "ph_round_table/ph_round_table.usda",
+    "ph_round_table/geom.usdc",
+    "textures/ph_round_table/round_wooden_table_02_arm_1k.jpg",
+    "textures/ph_round_table/round_wooden_table_02_diff_1k_neutral.jpg",
+    "textures/ph_round_table/round_wooden_table_02_nor_gl_1k.jpg"
+   ],
+   "tris": 4254,
+   "bounds_min": [
+    -0.3981,
+    -0.3981,
+    0.0
+   ],
+   "bounds_max": [
+    0.3981,
+    0.3981,
+    0.746
+   ],
+   "ground_min": [
+    -0.3981,
+    -0.3981
+   ],
+   "ground_max": [
+    0.3981,
+    0.3981
+   ],
+   "fit": "box"
+  },
+  {
+   "name": "ph_side_table",
+   "kinds": [
+    "side_table"
+   ],
+   "file": "ph_side_table/ph_side_table.usda",
+   "files": [
+    "ph_side_table/ph_side_table.usda",
+    "ph_side_table/geom.usdc",
+    "textures/ph_side_table/side_table_01_arm_1k.jpg",
+    "textures/ph_side_table/side_table_01_diff_1k_neutral.jpg",
+    "textures/ph_side_table/side_table_01_nor_gl_1k.jpg"
+   ],
+   "tris": 2756,
+   "bounds_min": [
+    -0.275,
+    -0.225,
+    0.0
+   ],
+   "bounds_max": [
+    0.275,
+    0.225,
+    0.5507
+   ],
+   "ground_min": [
+    -0.275,
+    -0.225
+   ],
+   "ground_max": [
+    0.275,
+    0.225
+   ],
+   "fit": "box"
+  },
+  {
+   "name": "sf_garden_shed",
+   "kinds": [
+    "shed"
+   ],
+   "file": "sf_garden_shed/sf_garden_shed.usda",
+   "files": [
+    "sf_garden_shed/sf_garden_shed.usda",
+    "sf_garden_shed/geom.usdc",
+    "textures/sf_garden_shed/scene_img0.jpg",
+    "textures/sf_garden_shed/scene_img1.jpg",
+    "textures/sf_garden_shed/scene_img10.jpg",
+    "textures/sf_garden_shed/scene_img11.jpg",
+    "textures/sf_garden_shed/scene_img12.jpg",
+    "textures/sf_garden_shed/scene_img13.jpg",
+    "textures/sf_garden_shed/scene_img14.jpg",
+    "textures/sf_garden_shed/scene_img15.jpg",
+    "textures/sf_garden_shed/scene_img16.jpg",
+    "textures/sf_garden_shed/scene_img2.jpg",
+    "textures/sf_garden_shed/scene_img3.jpg",
+    "textures/sf_garden_shed/scene_img4.jpg",
+    "textures/sf_garden_shed/scene_img5.jpg",
+    "textures/sf_garden_shed/scene_img6.jpg",
+    "textures/sf_garden_shed/scene_img6.jpg",
+    "textures/sf_garden_shed/scene_img6.jpg",
+    "textures/sf_garden_shed/scene_img7.jpg",
+    "textures/sf_garden_shed/scene_img7.jpg",
+    "textures/sf_garden_shed/scene_img7.jpg",
+    "textures/sf_garden_shed/scene_img8.jpg",
+    "textures/sf_garden_shed/scene_img8.jpg",
+    "textures/sf_garden_shed/scene_img8.jpg",
+    "textures/sf_garden_shed/scene_img9.jpg"
+   ],
+   "tris": 3707,
+   "bounds_min": [
+    -1.5924,
+    -1.5375,
+    0.0
+   ],
+   "bounds_max": [
+    1.5924,
+    1.5375,
+    3.1888
+   ],
+   "ground_min": [
+    -1.3431,
+    -1.3646
+   ],
+   "ground_max": [
+    1.3802,
+    1.3406
+   ],
+   "fit": "box"
+  },
+  {
+   "name": "sf_gas_grill",
+   "kinds": [
+    "grill"
+   ],
+   "file": "sf_gas_grill/sf_gas_grill.usda",
+   "files": [
+    "sf_gas_grill/sf_gas_grill.usda",
+    "sf_gas_grill/geom.usdc",
+    "textures/sf_gas_grill/lambert3_baseColor.jpg",
+    "textures/sf_gas_grill/lambert3_metallicRoughness.jpg",
+    "textures/sf_gas_grill/lambert3_normal.jpg"
+   ],
+   "tris": 16140,
+   "bounds_min": [
+    -0.602,
+    -1.6152,
+    0.0
+   ],
+   "bounds_max": [
+    0.602,
+    1.6152,
+    2.6834
+   ],
+   "ground_min": [
+    -0.5584,
+    -1.6152
+   ],
+   "ground_max": [
+    0.602,
+    1.6152
+   ],
+   "fit": "box"
+  },
+  {
+   "name": "sf_market_umbrella_canopy",
+   "kinds": [
+    "umbrella_canopy"
+   ],
+   "file": "sf_market_umbrella_canopy/sf_market_umbrella_canopy.usda",
+   "files": [
+    "sf_market_umbrella_canopy/sf_market_umbrella_canopy.usda",
+    "sf_market_umbrella_canopy/geom.usdc",
+    "textures/sf_market_umbrella_canopy/Patio_Umbrella_baseColor_neutral.jpg",
+    "textures/sf_market_umbrella_canopy/Patio_Umbrella_normal.jpg"
+   ],
+   "tris": 452,
+   "bounds_min": [
+    -1.4811,
+    -1.4811,
+    0.0
+   ],
+   "bounds_max": [
+    1.4811,
+    1.4811,
+    0.5123
+   ],
+   "ground_min": [
+    -1.4811,
+    -1.4811
+   ],
+   "ground_max": [
+    1.4811,
+    1.4811
+   ],
+   "fit": "footprint"
+  },
+  {
+   "name": "sf_market_umbrella_pole",
+   "kinds": [
+    "umbrella_pole"
+   ],
+   "file": "sf_market_umbrella_pole/sf_market_umbrella_pole.usda",
+   "files": [
+    "sf_market_umbrella_pole/sf_market_umbrella_pole.usda",
+    "sf_market_umbrella_pole/geom.usdc",
+    "textures/sf_market_umbrella_pole/Patio_Umbrella_baseColor.jpg",
+    "textures/sf_market_umbrella_pole/Patio_Umbrella_normal.jpg"
+   ],
+   "tris": 912,
+   "bounds_min": [
+    -0.0693,
+    -0.0693,
+    0.0
+   ],
+   "bounds_max": [
+    0.0693,
+    0.0693,
+    2.6784
+   ],
+   "ground_min": [
+    -0.06,
+    -0.0569
+   ],
+   "ground_max": [
+    0.0485,
+    0.0517
+   ],
+   "fit": "height"
+  },
+  {
+   "name": "sf_patio_umbrella_canopy",
+   "kinds": [
+    "umbrella_canopy"
+   ],
+   "file": "sf_patio_umbrella_canopy/sf_patio_umbrella_canopy.usda",
+   "files": [
+    "sf_patio_umbrella_canopy/sf_patio_umbrella_canopy.usda",
+    "sf_patio_umbrella_canopy/geom.usdc",
+    "textures/sf_patio_umbrella_canopy/Patio_Umbrella_baseColor_neutral.jpg"
+   ],
+   "tris": 138,
+   "bounds_min": [
+    -1.4858,
+    -1.4858,
+    0.0
+   ],
+   "bounds_max": [
+    1.4858,
+    1.4858,
+    0.5085
+   ],
+   "ground_min": [
+    -1.4858,
+    -1.4858
+   ],
+   "ground_max": [
+    1.4858,
+    1.4858
+   ],
+   "fit": "footprint"
+  },
+  {
+   "name": "sf_patio_umbrella_pole",
+   "kinds": [
+    "umbrella_pole"
+   ],
+   "file": "sf_patio_umbrella_pole/sf_patio_umbrella_pole.usda",
+   "files": [
+    "sf_patio_umbrella_pole/sf_patio_umbrella_pole.usda",
+    "sf_patio_umbrella_pole/geom.usdc",
+    "textures/sf_patio_umbrella_pole/Patio_Umbrella_baseColor.jpg"
+   ],
+   "tris": 157,
+   "bounds_min": [
+    -0.06,
+    -0.06,
+    0.0
+   ],
+   "bounds_max": [
+    0.06,
+    0.06,
+    2.6862
+   ],
+   "ground_min": [
+    -0.0423,
+    -0.0312
+   ],
+   "ground_max": [
+    0.0336,
+    0.0298
+   ],
+   "fit": "height"
+  },
+  {
+   "name": "sf_play_set",
+   "kinds": [
+    "play_set"
+   ],
+   "file": "sf_play_set/sf_play_set.usda",
+   "files": [
+    "sf_play_set/sf_play_set.usda",
+    "sf_play_set/geom.usdc",
+    "textures/sf_play_set/scene_img0.jpg"
+   ],
+   "tris": 7080,
+   "bounds_min": [
+    -2.1118,
+    -1.9802,
+    0.0
+   ],
+   "bounds_max": [
+    2.1118,
+    1.9802,
+    3.0353
+   ],
+   "ground_min": [
+    -2.1118,
+    -1.9802
+   ],
+   "ground_max": [
+    2.1118,
+    1.9802
+   ],
+   "fit": "box"
+  },
+  {
+   "name": "sf_propane_grill",
+   "kinds": [
+    "grill"
+   ],
+   "file": "sf_propane_grill/sf_propane_grill.usda",
+   "files": [
+    "sf_propane_grill/sf_propane_grill.usda",
+    "sf_propane_grill/geom.usdc"
+   ],
+   "tris": 4640,
+   "bounds_min": [
+    -1.2057,
+    -2.1509,
+    0.0
+   ],
+   "bounds_max": [
+    1.2057,
+    2.1509,
+    4.1561
+   ],
+   "ground_min": [
+    -0.7789,
+    -1.1324
+   ],
+   "ground_max": [
+    0.9082,
+    1.1324
+   ],
+   "fit": "footprint"
+  },
+  {
+   "name": "sf_rural_mailbox",
+   "kinds": [
+    "mailbox",
+    "mailbox_white"
+   ],
+   "file": "sf_rural_mailbox/sf_rural_mailbox.usda",
+   "files": [
+    "sf_rural_mailbox/sf_rural_mailbox.usda",
+    "sf_rural_mailbox/geom.usdc",
+    "textures/sf_rural_mailbox/lambert3_baseColor_neutral.png",
+    "textures/sf_rural_mailbox/lambert3_metallicRoughness.jpg",
+    "textures/sf_rural_mailbox/lambert3_normal.jpg"
+   ],
+   "tris": 576,
+   "bounds_min": [
+    -1.3736,
+    -0.7092,
+    0.0
+   ],
+   "bounds_max": [
+    1.3736,
+    0.7092,
+    5.2233
+   ],
+   "ground_min": [
+    -0.5942,
+    -0.7092
+   ],
+   "ground_max": [
+    0.8972,
+    0.7092
+   ],
+   "fit": "box"
+  },
+  {
+   "name": "sf_sun_lounger",
+   "kinds": [
+    "lounger"
+   ],
+   "file": "sf_sun_lounger/sf_sun_lounger.usda",
+   "files": [
+    "sf_sun_lounger/sf_sun_lounger.usda",
+    "sf_sun_lounger/geom.usdc",
+    "textures/sf_sun_lounger/cadeira_baseColor_neutral.jpg"
+   ],
+   "tris": 4846,
+   "bounds_min": [
+    -1.1194,
+    -0.4102,
+    0.0
+   ],
+   "bounds_max": [
+    1.1194,
+    0.4102,
+    1.1227
+   ],
+   "ground_min": [
+    -1.1194,
+    -0.4102
+   ],
+   "ground_max": [
+    1.1194,
+    0.4102
+   ],
+   "fit": "footprint"
+  },
+  {
+   "name": "sf_teak_lounger",
+   "kinds": [
+    "lounger"
+   ],
+   "file": "sf_teak_lounger/sf_teak_lounger.usda",
+   "files": [
+    "sf_teak_lounger/sf_teak_lounger.usda",
+    "sf_teak_lounger/geom.usdc",
+    "textures/sf_teak_lounger/lounger_mat01_baseColor.jpg",
+    "textures/sf_teak_lounger/lounger_mat01_baseColor.jpg",
+    "textures/sf_teak_lounger/lounger_mat01_baseColor.jpg",
+    "textures/sf_teak_lounger/lounger_mat01_normal.jpg",
+    "textures/sf_teak_lounger/lounger_mat01_normal.jpg",
+    "textures/sf_teak_lounger/lounger_mat01_normal.jpg"
+   ],
+   "tris": 3366,
+   "bounds_min": [
+    -1.01,
+    -0.3675,
+    0.0
+   ],
+   "bounds_max": [
+    1.01,
+    0.3675,
+    0.9028
+   ],
+   "ground_min": [
+    -1.01,
+    -0.3675
+   ],
+   "ground_max": [
+    1.01,
+    0.3675
+   ],
+   "fit": "footprint"
+  },
+  {
+   "name": "sf_us_mailbox",
+   "kinds": [
+    "mailbox"
+   ],
+   "file": "sf_us_mailbox/sf_us_mailbox.usda",
+   "files": [
+    "sf_us_mailbox/sf_us_mailbox.usda",
+    "sf_us_mailbox/geom.usdc",
+    "textures/sf_us_mailbox/M_Mailbox_baseColor.jpg",
+    "textures/sf_us_mailbox/M_Mailbox_metallicRoughness.jpg",
+    "textures/sf_us_mailbox/M_Mailbox_normal.jpg"
+   ],
+   "tris": 2072,
+   "bounds_min": [
+    -0.7458,
+    -0.3656,
+    0.0
+   ],
+   "bounds_max": [
+    0.7458,
+    0.3656,
+    3.562
+   ],
+   "ground_min": [
+    -0.1833,
+    -0.0952
+   ],
+   "ground_max": [
+    0.1035,
+    0.055
+   ],
+   "fit": "box"
+  }
+ ]
+}

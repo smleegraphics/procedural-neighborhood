@@ -1,0 +1,18 @@
+{
+  "description": "Superblocks round two parks: up to three green blocks allowed and seed 28 makes two of the four green, framed by wide collectors and arterial (13 m and 16 m), two cul-de-sac blocks of houses between them, open parkland trees 12 m apart; 40 walkers asked for (as many as its 32 households send out: 13 on seed 28). (Stands in for a ring-road superblock: the generator has no ring-road street pattern.) A clear late-September afternoon, 3:30 pm.",
+  "seed": 28,
+  "road_network": "mainline",
+  "settings": {
+    "green_blocks_max": 3,
+    "arterial_width": 16.0,
+    "collector_width": 13.0,
+    "parkland_spacing": 12.0,
+    "woods_spacing": 6.0,
+    "sidewalk_share": 0.7,
+    "walkers": 40,
+    "moving_cars": 12,
+    "month": 9,
+    "day": 26,
+    "hour": 15.5
+  }
+}

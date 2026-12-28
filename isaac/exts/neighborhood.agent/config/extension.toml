@@ -1,0 +1,21 @@
+[package]
+title = "Neighborhood scene agent"
+description = "Lets the neighborhood generator's scene agent drive Isaac Sim over a loopback socket (JSON lines)."
+version = "0.1.0"
+category = "Simulation"
+keywords = ["neighborhood", "agent"]
+
+[dependencies]
+"omni.usd" = {}
+"omni.kit.viewport.utility" = {}
+
+[[python.module]]
+name = "nbhd_agent"
+
+[settings]
+# Loopback only by default. Any other address is OPT-IN and UNAUTHENTICATED: anyone who can reach
+# the port can drive Isaac Sim. Prefer an ssh tunnel (ssh -L 8899:127.0.0.1:8899 <host>).
+exts."neighborhood.agent".host = "127.0.0.1"
+exts."neighborhood.agent".port = 8899
+# Optional scene to open when the extension starts ("" = none).
+exts."neighborhood.agent".scene = ""

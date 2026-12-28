@@ -1,0 +1,38 @@
+[
+ {
+  "camera": "/World/Lots/Lot_0046/Cameras/FrontDoor",
+  "start_s": 60.5,
+  "dur_s": 9.0,
+  "both_moving_in_view_halfsec": 18
+ },
+ {
+  "camera": "/World/Lots/Lot_0045/Cameras/FrontDoor",
+  "start_s": 85.0,
+  "dur_s": 9.0,
+  "both_moving_in_view_halfsec": 18
+ },
+ {
+  "camera": "/World/Lots/Lot_0038/Cameras/Drive",
+  "start_s": 10.5,
+  "dur_s": 9.0,
+  "both_moving_in_view_halfsec": 18
+ },
+ {
+  "camera": "/World/Lots/Lot_0035/Cameras/Drive",
+  "start_s": 68.5,
+  "dur_s": 9.0,
+  "both_moving_in_view_halfsec": 18
+ },
+ {
+  "camera": "/World/Lots/Lot_0032/Cameras/Drive",
+  "start_s": 9.5,
+  "dur_s": 9.0,
+  "both_moving_in_view_halfsec": 18
+ },
+ {
+  "camera": "/World/Lots/Lot_0005/Cameras/FrontDoor",
+  "start_s": 12.5,
+  "dur_s": 9.0,
+  "both_moving_in_view_halfsec": 18
+ }
+]

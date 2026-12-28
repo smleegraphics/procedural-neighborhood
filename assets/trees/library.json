@@ -1,0 +1,472 @@
+{
+ "prototypes": [
+  {
+   "species": "Azalea",
+   "variant": 0,
+   "file": "Azalea_v0.usdc",
+   "height": 3.844,
+   "crown_diameter": 7.28,
+   "bark_tris": 15000,
+   "leaf_tris": 9914,
+   "seed": 9643,
+   "crown_reach": 3.929,
+   "density": "A",
+   "coverage_side": 0.784,
+   "coverage_below": 0.798,
+   "render_bounds": [
+    [
+     -3.5484,
+     -3.4559,
+     -0.0265
+    ],
+    [
+     3.6411,
+     3.824,
+     3.8436
+    ]
+   ],
+   "proxy_bounds": [
+    [
+     -3.9536,
+     -3.8334,
+     -0.4502
+    ],
+    [
+     4.022,
+     4.2069,
+     4.2298
+    ]
+   ],
+   "dbh": 0.0
+  },
+  {
+   "species": "Azalea",
+   "variant": 1,
+   "file": "Azalea_v1.usdc",
+   "height": 4.058,
+   "crown_diameter": 7.304,
+   "bark_tris": 15000,
+   "leaf_tris": 9806,
+   "seed": 5314,
+   "crown_reach": 4.108,
+   "density": "A",
+   "coverage_side": 0.768,
+   "coverage_below": 0.777,
+   "render_bounds": [
+    [
+     -3.6236,
+     -3.4251,
+     -0.0331
+    ],
+    [
+     3.2212,
+     3.8786,
+     4.0584
+    ]
+   ],
+   "proxy_bounds": [
+    [
+     -4.0145,
+     -3.827,
+     -0.4475
+    ],
+    [
+     3.5988,
+     4.2512,
+     4.4709
+    ]
+   ],
+   "dbh": 0.0
+  },
+  {
+   "species": "Azalea",
+   "variant": 2,
+   "file": "Azalea_v2.usdc",
+   "height": 4.262,
+   "crown_diameter": 6.955,
+   "bark_tris": 15001,
+   "leaf_tris": 9795,
+   "seed": 295,
+   "crown_reach": 4.115,
+   "density": "A",
+   "coverage_side": 0.753,
+   "coverage_below": 0.801,
+   "render_bounds": [
+    [
+     -3.4567,
+     -2.9922,
+     -0.0228
+    ],
+    [
+     3.3847,
+     3.9629,
+     4.2618
+    ]
+   ],
+   "proxy_bounds": [
+    [
+     -3.8233,
+     -3.3593,
+     -0.4567
+    ],
+    [
+     3.7829,
+     4.3675,
+     4.681
+    ]
+   ],
+   "dbh": 0.0
+  },
+  {
+   "species": "Oak",
+   "variant": 0,
+   "file": "Oak_v0.usdc",
+   "height": 20.88,
+   "crown_diameter": 26.366,
+   "bark_tris": 15000,
+   "leaf_tris": 136908,
+   "seed": 7976,
+   "crown_reach": 13.855,
+   "density": "A",
+   "coverage_side": 0.507,
+   "coverage_below": 0.588,
+   "render_bounds": [
+    [
+     -13.1017,
+     -11.1208,
+     -0.0023
+    ],
+    [
+     13.2641,
+     13.7653,
+     20.8805
+    ]
+   ],
+   "proxy_bounds": [
+    [
+     -13.269,
+     -11.4791,
+     -0.2713
+    ],
+    [
+     13.3006,
+     13.9899,
+     20.9258
+    ]
+   ],
+   "dbh": 0.642
+  },
+  {
+   "species": "Oak",
+   "variant": 1,
+   "file": "Oak_v1.usdc",
+   "height": 18.918,
+   "crown_diameter": 20.398,
+   "bark_tris": 15000,
+   "leaf_tris": 128421,
+   "seed": 1867,
+   "crown_reach": 10.92,
+   "density": "A",
+   "coverage_side": 0.614,
+   "coverage_below": 0.732,
+   "render_bounds": [
+    [
+     -10.0624,
+     -9.7924,
+     -0.0018
+    ],
+    [
+     10.336,
+     9.0668,
+     18.9177
+    ]
+   ],
+   "proxy_bounds": [
+    [
+     -10.2079,
+     -9.9952,
+     -0.3034
+    ],
+    [
+     10.6258,
+     9.4286,
+     19.0514
+    ]
+   ],
+   "dbh": 0.552
+  },
+  {
+   "species": "Oak",
+   "variant": 2,
+   "file": "Oak_v2.usdc",
+   "height": 17.911,
+   "crown_diameter": 16.018,
+   "bark_tris": 15004,
+   "leaf_tris": 104161,
+   "seed": 8888,
+   "crown_reach": 9.213,
+   "density": "A",
+   "coverage_side": 0.676,
+   "coverage_below": 0.744,
+   "render_bounds": [
+    [
+     -7.2641,
+     -8.259,
+     -0.0019
+    ],
+    [
+     8.3711,
+     7.7587,
+     17.9109
+    ]
+   ],
+   "proxy_bounds": [
+    [
+     -7.3948,
+     -8.4819,
+     0.0
+    ],
+    [
+     8.6124,
+     7.9834,
+     18.012
+    ]
+   ],
+   "dbh": 0.654
+  },
+  {
+   "species": "Oak",
+   "variant": 3,
+   "file": "Oak_v3.usdc",
+   "height": 23.832,
+   "crown_diameter": 23.408,
+   "bark_tris": 15000,
+   "leaf_tris": 116649,
+   "seed": 5305,
+   "crown_reach": 13.246,
+   "density": "A",
+   "coverage_side": 0.484,
+   "coverage_below": 0.58,
+   "render_bounds": [
+    [
+     -9.7302,
+     -13.0272,
+     -0.0011
+    ],
+    [
+     11.2911,
+     10.3804,
+     23.8316
+    ]
+   ],
+   "proxy_bounds": [
+    [
+     -9.9351,
+     -12.9844,
+     0.0
+    ],
+    [
+     11.4735,
+     10.7275,
+     23.8925
+    ]
+   ],
+   "dbh": 0.532
+  },
+  {
+   "species": "Oak",
+   "variant": 4,
+   "file": "Oak_v4.usdc",
+   "height": 16.697,
+   "crown_diameter": 16.753,
+   "bark_tris": 15000,
+   "leaf_tris": 132180,
+   "seed": 336,
+   "crown_reach": 9.579,
+   "density": "A",
+   "coverage_side": 0.703,
+   "coverage_below": 0.767,
+   "render_bounds": [
+    [
+     -8.2691,
+     -8.8506,
+     -0.0021
+    ],
+    [
+     8.4835,
+     6.7177,
+     16.6969
+    ]
+   ],
+   "proxy_bounds": [
+    [
+     -8.4662,
+     -9.1592,
+     0.0
+    ],
+    [
+     8.7352,
+     7.0704,
+     16.8534
+    ]
+   ],
+   "dbh": 0.604
+  },
+  {
+   "species": "Oak",
+   "variant": 5,
+   "file": "Oak_v5.usdc",
+   "height": 18.201,
+   "crown_diameter": 21.224,
+   "bark_tris": 15003,
+   "leaf_tris": 114530,
+   "seed": 7718,
+   "crown_reach": 12.701,
+   "density": "A",
+   "coverage_side": 0.519,
+   "coverage_below": 0.598,
+   "render_bounds": [
+    [
+     -8.8781,
+     -9.9937,
+     -0.0017
+    ],
+    [
+     10.789,
+     11.2305,
+     18.2006
+    ]
+   ],
+   "proxy_bounds": [
+    [
+     -8.904,
+     -10.1413,
+     0.0
+    ],
+    [
+     10.9263,
+     11.151,
+     18.3188
+    ]
+   ],
+   "dbh": 0.623
+  },
+  {
+   "species": "Spruce",
+   "variant": 0,
+   "file": "Spruce_v0.usdc",
+   "height": 15.646,
+   "crown_diameter": 9.914,
+   "bark_tris": 15035,
+   "leaf_tris": 184031,
+   "seed": 8018,
+   "crown_reach": 5.308,
+   "density": "A",
+   "coverage_side": 0.735,
+   "coverage_below": 0.808,
+   "render_bounds": [
+    [
+     -4.4286,
+     -4.62,
+     -0.0524
+    ],
+    [
+     5.2491,
+     5.2941,
+     15.6464
+    ]
+   ],
+   "proxy_bounds": [
+    [
+     -4.5682,
+     -4.764,
+     -0.4452
+    ],
+    [
+     5.2679,
+     5.2677,
+     15.9163
+    ]
+   ],
+   "dbh": 0.231
+  },
+  {
+   "species": "Spruce",
+   "variant": 1,
+   "file": "Spruce_v1.usdc",
+   "height": 15.573,
+   "crown_diameter": 9.195,
+   "bark_tris": 15013,
+   "leaf_tris": 187551,
+   "seed": 7079,
+   "crown_reach": 5.378,
+   "density": "A",
+   "coverage_side": 0.783,
+   "coverage_below": 0.799,
+   "render_bounds": [
+    [
+     -3.9315,
+     -4.6338,
+     -0.0528
+    ],
+    [
+     5.2637,
+     4.4163,
+     15.5727
+    ]
+   ],
+   "proxy_bounds": [
+    [
+     -4.069,
+     -4.7762,
+     -0.4343
+    ],
+    [
+     5.4175,
+     4.5494,
+     15.82
+    ]
+   ],
+   "dbh": 0.231
+  },
+  {
+   "species": "Spruce",
+   "variant": 2,
+   "file": "Spruce_v2.usdc",
+   "height": 15.506,
+   "crown_diameter": 9.068,
+   "bark_tris": 15030,
+   "leaf_tris": 187996,
+   "seed": 9625,
+   "crown_reach": 5.112,
+   "density": "A",
+   "coverage_side": 0.801,
+   "coverage_below": 0.826,
+   "render_bounds": [
+    [
+     -4.0472,
+     -4.5325,
+     0.0
+    ],
+    [
+     5.0208,
+     4.2714,
+     15.506
+    ]
+   ],
+   "proxy_bounds": [
+    [
+     -4.2395,
+     -4.6014,
+     -0.4477
+    ],
+    [
+     5.1151,
+     4.4842,
+     15.705
+    ]
+   ],
+   "dbh": 0.231
+  }
+ ]
+}
