@@ -311,13 +311,6 @@ setbacks along a street vary by centimetres where real ones vary by metres.
   rectangle, lot 66); 1.4 is written, then fails the scene check (one shoulder's area 0.10 m² off the manifest, against
   a 0.08 m² tolerance), so the files are on disk but the command reports the failure. 1.0 and 1.3 pass. Other seeds not
   measured.
-- **Props whose library bounds are smaller than their mesh**: `side_table` and `rural_mailbox` in
-  `assets/props/library.json` (seen when framing each prop from its bounds; not measured). Still to check: whether
-  placement or clearance uses these bounds.
-- **Umbrella pole and canopy can come from different models.** The yard picks the pole's model and the canopy's model
-  separately, so mismatched pairs ship (seed 7: lot 82 has a patio pole under a market canopy, lot 78 the reverse).
-  Both are white umbrellas at the same transform, so it is subtle. Fix: pick the umbrella model once and use its own
-  pole and canopy.
 - **A porch post can stand in front of the front door** (seed 7, lot 59), blocking the entrance. Seen in a render;
   cause not yet investigated.
 - **A colonial's front can be bare while its sides have shutters** (seed 7, lot 40). By design: a front too narrow for

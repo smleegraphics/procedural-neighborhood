@@ -158,6 +158,26 @@ SOURCES: tuple[Source, ...] = (
 SOURCE = {s.name: s for s in SOURCES}
 
 
+def _part_sets(sources: tuple[Source, ...]) -> dict[str, tuple[str, ...]]:
+    """kind → the kinds cut as parts from the same downloads as it (an umbrella's pole and canopy):
+    one prop in pieces, which a lot takes from a single download (`pick`)."""
+    by_ref: dict[str, set[str]] = {}
+    for s in sources:
+        if s.part:
+            by_ref.setdefault(s.ref, set()).update(s.kinds)
+    out: dict[str, tuple[str, ...]] = {}
+    for kinds in by_ref.values():
+        group = tuple(sorted(kinds))
+        for k in group:
+            if out.get(k, group) != group:
+                raise ValueError(f"kind {k!r} is a part of two different sets: {out[k]} and {group}")
+            out[k] = group
+    return out
+
+
+PART_SETS = _part_sets(SOURCES)
+
+
 @dataclass(frozen=True)
 class Model:
     """A built model: one row of library.json."""
@@ -194,12 +214,24 @@ def _load(path: str, mtime: float) -> tuple[Model, ...]:
 
 def library(repo: Path = REPO) -> tuple[Model, ...]:
     """The built models whose files are all present (an un-pulled or missing model is skipped,
-    so its kind falls back to the box). Empty if nothing is built."""
+    so its kind falls back to the box), and of a part (PART_SETS) only those whose download has
+    every part of its set built, so `pick` always finds a whole set. Empty if nothing is built."""
     p = library_path(repo)
     if not p.is_file():
         return ()
     lib_dir = p.parent
-    return tuple(m for m in _load(str(p), p.stat().st_mtime) if all((lib_dir / f).is_file() for f in m.files))
+    built = tuple(m for m in _load(str(p), p.stat().st_mtime) if all((lib_dir / f).is_file() for f in m.files))
+    return tuple(m for m in built if _whole_set(m, built))
+
+
+def _whole_set(model: Model, lib: tuple[Model, ...]) -> bool:
+    """A part model counts only beside a model of every other kind of its set from its own download."""
+    src = SOURCE.get(model.name)
+    if src is None or not src.part:
+        return True
+    want = {k2 for k in model.kinds for k2 in PART_SETS[k]}
+    have = {k for m in lib if (s := SOURCE.get(m.name)) and s.ref == src.ref for k in m.kinds}
+    return want <= have
 
 
 def models_for(kind: str, lib: tuple[Model, ...]) -> list[Model]:
@@ -275,11 +307,19 @@ def fit_problems(lib: tuple[Model, ...]) -> list[str]:
 
 def pick(seed: int, lot: int, kind: str, lib: tuple[Model, ...]) -> Model | None:
     """The model a lot uses for a kind: one draw per (lot, kind) from its own stream (12d), so a
-    lot's chairs match and nothing upstream reshuffles it. None if the kind has no model."""
+    lot's chairs match and nothing upstream reshuffles it. A part of a set (PART_SETS: an
+    umbrella's pole and canopy) is drawn once per (lot, set) as a download, and each kind takes
+    its part from that download, so the pieces of one prop always match. None if the kind has
+    no model."""
     ms = models_for(kind, lib)
     if not ms:
         return None
-    return ms[stream(seed, f"{STREAM}/{lot}/{kind}").randrange(len(ms))]
+    group = PART_SETS.get(kind)
+    if group is None:
+        return ms[stream(seed, f"{STREAM}/{lot}/{kind}").randrange(len(ms))]
+    refs = sorted({SOURCE[m.name].ref for m in ms})    # library() keeps only whole sets
+    ref = refs[stream(seed, f"{STREAM}/{lot}/{'+'.join(group)}").randrange(len(refs))]
+    return next(m for m in ms if SOURCE[m.name].ref == ref)
 
 
 def prop_color(p: Prop) -> tuple[float, float, float]:
