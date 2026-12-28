@@ -26,7 +26,7 @@
         2560,
         1440
       ],
-      "shows": "Karma render of seed 7 from 150 m up at golden hour: 50 of its 90 houses, curving streets, yards and pools, and the woods past the map edge.",
+      "shows": "Karma render of seed 7 from 150 m up at golden hour: 49 of its 90 houses, curving streets, yards and pools, and the woods past the map edge.",
       "scene": "seed 7",
       "time": "golden hour",
       "note": "Sam's pick (Dec 8): Karma, 150 m up",
@@ -45,7 +45,7 @@
         ],
         "focal_mm": 24,
         "aperture_mm": 36,
-        "note": "scripts/pr_media.py eye=/look= view at 2560x1440, 32 samples, OIDN. Count: map houses' world boxes projected through this camera: 50 in frame (45 whole, Lots 39, 40, 47, 54, 71 cut by the frame edge), none hidden by trees; 30 ring-house points in frame, mostly under the trees, not counted."
+        "note": "scripts/pr_media.py eye=/look= view at 2560x1440, 32 samples, OIDN. Count: map houses' world boxes projected through this camera: 49 in frame (45 whole, Lots 39, 47, 54, 71 cut by the frame edge), none hidden by trees; Lot 40's box clips the bottom edge but the house doesn't show, so it isn't counted; 30 ring-house points in frame, mostly under the trees, not counted."
       }
     },
     {
