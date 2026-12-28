@@ -34,8 +34,10 @@ STILL = 1.7              # s: each variety still
 SENSOR_VIEW = 2.4        # s: each sensor view in the site cut
 PUSH = 0.05              # a still grows by this fraction over its shot
 FONT = "/System/Library/Fonts/Helvetica.ttc"
-WEB_CRF, SMALL_CRF = 25, 26
-GIF_START, GIF_LEN, GIF_W, GIF_FPS = 0.0, 7.5, 560, 10
+MAX_MB = {1920: 8.0, 1280: 4.0}  # web budgets: the site autoplays the clip on its first screen
+CRFS = range(23, 33)             # best quality first; the first that fits its budget wins
+GIF_START, GIF_LEN, GIF_FPS, GIF_MAX_MB = 0.0, 7.5, 8, 6.0   # 8 fps: the push-in changes every frame
+GIF_WIDTHS = (560, 480, 400)     # widest first; the first that fits GIF_MAX_MB wins
 
 
 @dataclass
@@ -52,7 +54,7 @@ def plan(cap: Path, views: Path, variety: list[tuple[Path, str]]) -> dict[str, l
     """Both cuts' shots. Isaac sources are the Dec 8 GPU session's captures. The labelled panel titles its quadrants
     and puts legends along their edges, so its caption sits at the centre, above the seam."""
     common = [Shot(f, 0.0, STILL, c) for f, c in variety] + [
-        Shot(cap / "recording/aerial_seed7.mp4", 2.0, 4.0, "The same neighborhood in Isaac Sim 6.0")]
+        Shot(cap / "recording/aerial_seed7.mp4", 2.0, 4.0, "Seed 7 in Isaac Sim 6.0")]
     # The panel's own camera, unlabelled first. The site cut opens its sensor views on that same picture instead.
     portfolio = common + [
         Shot(cap / "sec_lot_0034_drive_c30.mp4", 0.0, 3.5, "A security camera on one of its driveways"),
@@ -114,17 +116,27 @@ def join(segs: list[Path], shots: list[Shot], caps: list[Path | None], out: Path
                     "-map", "[out]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", str(out)], check=True)
 
 
-def encode(master: Path, out: Path, width: int, crf: int) -> None:
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(master), "-vf", f"scale={width}:-2:flags=lanczos",
-                    "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-profile:v", "high", "-pix_fmt", "yuv420p",
-                    "-movflags", "+faststart", "-an", str(out)], check=True)
+def encode(master: Path, out: Path, width: int) -> int:
+    """H.264 for the web at the best quality that fits MAX_MB[width]. Returns the crf used."""
+    for crf in CRFS:
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(master), "-vf", f"scale={width}:-2:flags=lanczos",
+                        "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-profile:v", "high", "-pix_fmt", "yuv420p",
+                        "-movflags", "+faststart", "-an", str(out)], check=True)
+        if out.stat().st_size / 1e6 <= MAX_MB[width]:
+            return crf
+    raise SystemExit(f"{out}: over {MAX_MB[width]} MB even at crf {crf}")
 
 
-def gif(master: Path, out: Path) -> None:
-    vf = (f"fps={GIF_FPS},scale={GIF_W}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];"
-          "[b][p]paletteuse=dither=bayer:bayer_scale=4")
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{GIF_START}", "-t", f"{GIF_LEN}", "-i", str(master),
-                    "-vf", vf, str(out)], check=True)
+def gif(master: Path, out: Path) -> int:
+    """The opening seconds as a palette GIF at the widest size that fits GIF_MAX_MB. Returns the width used."""
+    for w in GIF_WIDTHS:
+        vf = (f"fps={GIF_FPS},scale={w}:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];"
+              "[b][p]paletteuse=dither=bayer:bayer_scale=5")
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", f"{GIF_START}", "-t", f"{GIF_LEN}", "-i", str(master),
+                        "-vf", vf, str(out)], check=True)
+        if out.stat().st_size / 1e6 <= GIF_MAX_MB:
+            return w
+    raise SystemExit(f"{out}: over {GIF_MAX_MB} MB even at {w} px")
 
 
 def cut(shots: list[Shot], tmp: Path, captions: bool) -> Path:
@@ -162,15 +174,13 @@ def main(argv=None) -> int:
         tmp = Path(tempfile.mkdtemp(prefix=f"hero_{name}_"))
         master = cut(shots, tmp, captions=name == "portfolio")
         stem = "hero" if name == "portfolio" else "hero_site"
-        encode(master, a.out / f"{stem}.mp4", W, WEB_CRF)
-        encode(master, a.out / f"{stem}_1280.mp4", 1280, SMALL_CRF)
-        outs += [f"{stem}.mp4", f"{stem}_1280.mp4"]
+        for width, f in ((W, f"{stem}.mp4"), (1280, f"{stem}_1280.mp4")):
+            outs.append((f, f"crf {encode(master, a.out / f, width)}"))
         if name == "portfolio":
-            gif(master, a.out / "hero.gif")
-            outs.append("hero.gif")
+            outs.append(("hero.gif", f"{gif(master, a.out / 'hero.gif')} px wide"))
         shutil.rmtree(tmp)
-    for f in outs:
-        print(f, f"{(a.out / f).stat().st_size / 1e6:.2f} MB")
+    for f, how in outs:
+        print(f, f"{(a.out / f).stat().st_size / 1e6:.2f} MB", how)
     return 0
 
 
