@@ -9,6 +9,8 @@ Sky (no surface) is black. The depth range X..Y is fixed for the whole clip (2nd
 distance in every frame. Class colours are fixed per class name (a palette in order of first appearance, with car and
 person pinned), with a legend of the classes present. Writes panel_NNNNN.png per frame, labels_panel.mp4 (30 fps,
 H.264) and labels_still.png (--still frame).
+--clean also writes the same views with no titles or legends, for layouts that crop or caption them their own way:
+clean/<view>/NNNNN.png and clean/<view>.mp4 for each view (rgb, semantic, boxes, depth) and the 2x2 panel.
 """
 from __future__ import annotations
 
@@ -79,6 +81,26 @@ def legend(img: Image.Image, items: list[tuple[str, tuple]], size: int) -> None:
         y += size + 4
 
 
+def grid(p1: Image.Image, p2: Image.Image, p3: Image.Image, p4: Image.Image) -> Image.Image:
+    """The 2x2 panel: RGB | semantic over boxes | depth."""
+    w, h = p1.size
+    g = Image.new("RGB", (2 * w, 2 * h))
+    for k, p in enumerate((p1, p2, p3, p4)):
+        g.paste(p, ((k % 2) * w, (k // 2) * h))
+    return g
+
+
+def encode(frames: str, mp4: Path, fps: int, max_mb: float) -> tuple[float, int]:
+    """H.264 for the web, at most 1920 wide, at the best quality that fits max_mb. Returns (MB, crf)."""
+    for crf in (20, 23, 26, 29, 32):
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", frames,
+                        "-vf", "scale='min(1920,iw)':-2", "-c:v", "libx264", "-preset", "slow", "-crf", str(crf),
+                        "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(mp4)], check=True)
+        if mp4.stat().st_size / 1e6 <= max_mb:
+            break
+    return round(mp4.stat().st_size / 1e6, 2), crf
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("labels", type=Path, help="the labels/ folder: one NNNNN/ folder per frame")
@@ -86,6 +108,7 @@ def main() -> int:
     ap.add_argument("--still", type=int, default=0, help="frame index for labels_still.png")
     ap.add_argument("--fps", type=int, default=30)
     ap.add_argument("--max-mb", type=float, default=8.0)
+    ap.add_argument("--clean", action="store_true", help="also write each view and the panel without titles or legends")
     a = ap.parse_args()
     frames = sorted(p for p in a.labels.iterdir() if p.is_dir() and p.name.isdigit())
     if not frames:
@@ -111,6 +134,7 @@ def main() -> int:
         fs = max(14, h // 26)
         # 1 RGB
         p1 = Image.fromarray(rgb)
+        clean = {"rgb": p1.copy()}
         caption(p1, "Camera picture", fs)
         # 2 semantic
         ids = np.load(fd / "semantic.npz")["ids"]
@@ -124,6 +148,7 @@ def main() -> int:
                 sem[m] = colours[n]
                 present.append((int(m.sum()), n))
         p2 = Image.fromarray(sem)
+        clean["semantic"] = p2.copy()
         caption(p2, "Class of every pixel", fs)
         legend(p2, [(n, colours[n]) for _, n in sorted(present, reverse=True)[:12]], max(12, fs * 2 // 3))
         # 3 boxes on RGB
@@ -136,6 +161,7 @@ def main() -> int:
             if n in ROAD_USERS:
                 d3.rectangle([b["x0"], b["y0"], b["x1"], b["y1"]], outline=ROAD_USERS[n], width=max(2, h // 240))
                 n_by[n] = n_by.get(n, 0) + 1
+        clean["boxes"] = p3.copy()
         caption(p3, "A box per road user", fs)
         legend(p3, [(f"{n} ({n_by.get(n, 0)})", c) for n, c in ROAD_USERS.items()], max(12, fs * 2 // 3))
         # 4 depth
@@ -145,23 +171,22 @@ def main() -> int:
         dimg = turbo(x)
         dimg[sky] = 0
         p4 = Image.fromarray(dimg)
+        clean["depth"] = p4.copy()
         caption(p4, f"Depth, {lo:.0f} to {hi:.0f} m", fs)
-        grid = Image.new("RGB", (2 * w, 2 * h))
-        for k, p in enumerate((p1, p2, p3, p4)):
-            grid.paste(p, ((k % 2) * w, (k // 2) * h))
-        grid.save(a.out / f"panel_{i:05d}.png")
+        panel = grid(p1, p2, p3, p4)
+        panel.save(a.out / f"panel_{i:05d}.png")
+        if a.clean:
+            clean["panel"] = grid(*clean.values())
+            for view, img in clean.items():
+                (a.out / "clean" / view).mkdir(parents=True, exist_ok=True)
+                img.save(a.out / "clean" / view / f"{i:05d}.png")
         if i == a.still:
-            grid.save(a.out / "labels_still.png")
+            panel.save(a.out / "labels_still.png")
     if len(frames) > 1:
-        mp4 = a.out / "labels_panel.mp4"
-        for crf in (20, 23, 26, 29, 32):
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(a.fps), "-i", str(a.out / "panel_%05d.png"),
-                            "-vf", "scale=1920:-2", "-c:v", "libx264", "-preset", "slow", "-crf", str(crf),
-                            "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(mp4)], check=True)
-            if mp4.stat().st_size / 1e6 <= a.max_mb:
-                break
-        stats["mp4_mb"] = round(mp4.stat().st_size / 1e6, 2)
-        stats["crf"] = crf
+        stats["mp4_mb"], stats["crf"] = encode(a.out / "panel_%05d.png", a.out / "labels_panel.mp4", a.fps, a.max_mb)
+        if a.clean:
+            for view in ("rgb", "semantic", "boxes", "depth", "panel"):
+                encode(a.out / "clean" / view / "%05d.png", a.out / "clean" / f"{view}.mp4", a.fps, a.max_mb)
     (a.out / "compose_stats.json").write_text(json.dumps(stats, indent=1))
     print(json.dumps(stats))
     return 0
