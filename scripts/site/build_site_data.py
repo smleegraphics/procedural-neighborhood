@@ -63,11 +63,11 @@ def _source_file(src: str, tmp: Path) -> Path | None:
 
 
 def all_shots(presets: list[dict]) -> list[dict]:
-    """The manifest's shots plus one per preset (preset_<name>), with defaults filled in."""
+    """The manifest's shots plus one per shown preset (preset_<name>), with defaults filled in."""
     m = json.loads(SHOTS.read_text())
     d, ps = m["defaults"], m["preset_shot"]
     shots = [dict(s) for s in m["shots"]]
-    for p in presets:
+    for p in (p for p in presets if not p.get("omit")):
         shots.append({"id": f"preset_{p['key']}", "slot": "presets", "shows": ps["shows"],
                       "scene": f"{p['key']} (seed {p['seed']})", "time": "the preset's own",
                       "view": ps["view"], **({"render": ps["render"].format(key=p["key"]), "credit": ps.get("credit")}
@@ -352,7 +352,8 @@ def map_data(plan, manifest: dict, source: dict) -> dict:
 
 
 def build_presets() -> list[dict]:
-    """Every preset's settings and description, with its image if one was copied."""
+    """Every preset's settings and description, with its image if one was copied. Presets named in
+    shots.json's preset_shot.omit are kept but marked `omit`: counted on the page, not shown in its grid."""
     folder = next((d for d in PRESET_JSON_DIRS if d.is_dir()), None)
     if folder is None:
         print("missing presets folder", file=sys.stderr)
@@ -360,12 +361,10 @@ def build_presets() -> list[dict]:
     out = []
     omit = set(json.loads(SHOTS.read_text())["preset_shot"].get("omit", []))
     for f in sorted(folder.glob("*.json")):
-        if f.stem in omit:
-            continue
         p = json.loads(f.read_text())
         out.append({"key": f.stem, "title": f.stem.replace("_", " ").capitalize(), "description": p.get("description", ""),
                     "seed": p.get("seed"), "road_network": p.get("road_network"), "settings": p.get("settings", {}),
-                    "shot": f"preset_{f.stem}"})
+                    "shot": f"preset_{f.stem}", **({"omit": True} if f.stem in omit else {})})
     return out
 
 

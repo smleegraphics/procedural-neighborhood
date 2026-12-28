@@ -26,12 +26,27 @@
         2560,
         1440
       ],
-      "shows": "Karma render of seed 7 from 150 m at golden hour: about 45 houses, curving streets, yards and pools, a tree line beyond.",
+      "shows": "Karma render of seed 7 from 150 m up at golden hour: 50 of its 90 houses, curving streets, yards and pools, and the woods past the map edge.",
       "scene": "seed 7",
       "time": "golden hour",
       "note": "Sam's pick (Dec 8): Karma, 150 m up",
       "render": "site/img/shots/hero_karma.jpg",
-      "credit": "Karma in Houdini"
+      "credit": "Karma in Houdini",
+      "view": {
+        "eye": [
+          110,
+          -110,
+          150
+        ],
+        "target": [
+          -30,
+          30,
+          0
+        ],
+        "focal_mm": 24,
+        "aperture_mm": 36,
+        "note": "scripts/pr_media.py eye=/look= view at 2560x1440, 32 samples, OIDN. Count: map houses' world boxes projected through this camera: 50 in frame (45 whole, Lots 39, 40, 47, 54, 71 cut by the frame edge), none hidden by trees; 30 ring-house points in frame, mostly under the trees, not counted."
+      }
     },
     {
       "id": "clip_dusk",

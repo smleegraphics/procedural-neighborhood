@@ -30,17 +30,17 @@
     <video id="hero-video" autoplay muted loop playsinline poster="img/shots/hero_karma.jpg">
       <source src="video/recording.mp4" type="video/mp4">
     </video>
-    <img id="hero-still" alt="Karma render of seed 7 from 150 m at golden hour: about 45 houses, curving streets, yards and pools, a tree line beyond.">
+    <img id="hero-still" alt="Karma render of seed 7 from 150 m up at golden hour: 50 of its 90 houses, curving streets, yards and pools, and the woods past the map edge.">
   </figure>
   <div class="hero-text wrap">
     <p class="eyebrow">Houdini 20.5 → layered USD → Isaac Sim 6.0</p>
-    <h1>Suburban neighborhoods, generated from a few settings and a seed.</h1>
-    <p class="lede">Pick a seed and a few settings, and you get a whole suburb: streets, lots, houses, yards, trees, cars, people, and 3 security cameras on every home. It comes out as layered USD that opens in NVIDIA Isaac Sim. The look is my hometown, Bryn Mawr, Pennsylvania, so expect stone colonials, Tudors, curving roads and big old trees.</p>
+    <h1>A whole suburb from a seed, ready for simulation.</h1>
+    <p class="lede">I built a generator that turns a seed and a few settings into a whole suburban neighborhood: streets, houses, yards, trees, cars, people and security cameras, written as layered USD that opens in NVIDIA Isaac Sim, ready to produce labelled camera data. Robots and camera AI need many varied, realistic scenes to train and test on; every new seed is another one. The look is my hometown, Bryn Mawr, Pennsylvania: stone colonials, Tudors, curving roads and big old trees.</p>
     <ul class="facts">
-      <li><b>Controllable</b> every setting in one schema, plus presets and an API an agent can call</li>
-      <li><b>Deterministic</b> the same seed and settings give byte-identical USD</li>
-      <li><b>Tested</b> the planning is plain Python, and every export gets checked</li>
-      <li><b>Isaac-ready</b> Z-up, meters and 60 fps, with labels and colliders</li>
+      <li><b>20.0 GB → 3.9 GB</b>of Isaac GPU memory. A tint on every tree stopped the renderer sharing the tree models; four shared looks per model fixed it.</li>
+      <li><b>Same seed, same files</b>Two runs write byte-identical USD, and a test checks it. The Houdini UI and the headless command share one writer.</li>
+      <li><b>85 settings, 12 presets</b>8 of the settings change a running Isaac scene live, without Houdini.</li>
+      <li><b>Ground truth built in</b>Labels on nearly every object, colliders, and 3 cameras per home with real sensor presets. Isaac gives RGB, semantic classes, depth and boxes.</li>
     </ul>
   </div>
 </header>
@@ -119,7 +119,7 @@
 <section id="presets" class="band">
   <div class="wrap">
     <h2>Presets</h2>
-    <p class="lede"><span id="preset-count">9</span> presets. Each one is a saved seed and a set of settings, and you can generate one with <code>generate --preset NAME</code>.</p>
+    <p class="lede"><span id="preset-count">12</span> presets. Each one is a saved seed and a set of settings, and you can generate one with <code>generate --preset NAME</code>.<span id="preset-shown"> Here are 9 of them.</span></p>
     <div id="preset-grid" class="grid"></div>
   </div>
 </section>
