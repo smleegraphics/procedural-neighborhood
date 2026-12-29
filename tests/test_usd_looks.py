@@ -396,6 +396,26 @@ def test_textures_run_over_an_edge_unstretched():
     assert interpolation == "vertex" and (uv == [(0, 0), (1, 0), (1, 1)]).all()
 
 
+@pytest.mark.parametrize("lean", [-0.05, 0.0, 0.05])                  # undercut, upright, leaning out
+def test_a_leaning_side_keeps_its_true_size(lean):
+    """A side folds out by its length down the slope, not its height: undercut curb faces folded by
+    height came out stretched 2.5 to 3 times (Dec 29). In two strips, to follow the fold down."""
+    import numpy as np
+    from pxr import Usd, UsdGeom
+    from neighborhood.usd_looks import stretched_sides, unfolded_xy, world_points
+    stage = Usd.Stage.CreateInMemory()
+    mesh = UsdGeom.Mesh.Define(stage, "/Curb")
+    mesh.CreatePointsAttr([(x, -lean * k, -0.1 * k) for k in range(3) for x in (0, 1)])       # faces -Y
+    mesh.CreateFaceVertexCountsAttr([4, 4])
+    mesh.CreateFaceVertexIndicesAttr([0, 2, 3, 1, 2, 4, 5, 3])
+    pts = world_points(mesh.GetPrim(), UsdGeom.XformCache())
+    idx = np.array(mesh.GetFaceVertexIndicesAttr().Get())
+    uv, _ = unfolded_xy(mesh.GetPrim(), pts)
+    assert stretched_sides(mesh.GetPrim(), pts, uv) == 0
+    size = lambda p: np.linalg.norm(p[:, None] - p[None], axis=-1)
+    assert np.allclose(size(uv), size(pts[idx]), atol=1e-6)            # flat, at its true size, strips joined
+
+
 def test_the_export_check_reports_a_stretched_edge():
     from pxr import Sdf, Usd, UsdGeom
     from neighborhood.usd_looks import dress_ground, look_problems

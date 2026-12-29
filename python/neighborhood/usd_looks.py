@@ -328,8 +328,9 @@ def _sides(prim: Usd.Prim, pts: np.ndarray) -> Sides:
 def unfolded_xy(prim: Usd.Prim, pts: np.ndarray) -> tuple[np.ndarray, str]:
     """Texture plane coordinates of a mesh (`pts`: its points in the world, metres): world XY, with
     the sides of its edges folded out flat. Seen from above a side has no width, so plain XY draws
-    one line of texels down its whole height. Here each side's corners move outwards by the
-    height they lie below the side's top, so the texture runs over the edge at its own scale.
+    one line of texels down its whole height. Here each side's corners move outwards until they
+    lie as far from the side's top as they do along its slope, so the texture runs over the edge
+    at its own scale, whether the side is upright, leans out or is undercut.
     Returns them with their interpolation: a mesh without sides keeps its XY, one row per point
     (vertex); else one row per face corner (faceVarying), as at a corner of the outline one point
     folds out two ways."""
@@ -343,17 +344,20 @@ def unfolded_xy(prim: Usd.Prim, pts: np.ndarray) -> tuple[np.ndarray, str]:
     way = pts[high] - pts[low]
     slope = way[:, 2] / np.linalg.norm(way, axis=1).clip(1e-12)
     up = slope > math.sqrt(1 - STEEP ** 2)                # as steep as a side
-    order = np.lexsort((high[up], -slope[up], low[up]))
+    # Going down a side by 1 is 1 / level along its slope, of which XY already shows nz / level.
+    level = np.linalg.norm(sides.normals[:, :2], axis=1)
+    rise = way[:, 2] * np.tile(((1 - sides.normals[:, 2]) / level)[sides.face], 2)
+    order = np.lexsort((rise[up], high[up], -slope[up], low[up]))
     low, first = np.unique(low[up][order], return_index=True)
-    hangs = np.arange(len(pts))
-    hangs[low] = high[up][order][first]
-    top = hangs
-    while (hangs[top] != top).any():                      # every step climbs, so this ends at the tops
-        top = hangs[top]
-    drop = pts[top, 2] - pts[:, 2]
-    out = sides.normals[:, :2] / np.linalg.norm(sides.normals[:, :2], axis=1, keepdims=True)
+    hangs, step = np.arange(len(pts)), np.zeros(len(pts))
+    hangs[low], step[low] = high[up][order][first], rise[up][order][first]
+    at, fold = hangs, step.copy()
+    while (hangs[at] != at).any():                        # every step climbs, so this ends at the tops
+        fold += step[at]
+        at = hangs[at]
+    out = sides.normals[:, :2] / level[:, None]
     uv = xy[np.asarray(UsdGeom.Mesh(prim).GetFaceVertexIndicesAttr().Get(), dtype=np.int64)]
-    uv[sides.corners] += out[sides.face] * drop[sides.points][:, None]
+    uv[sides.corners] += out[sides.face] * fold[sides.points][:, None]
     return uv, UsdGeom.Tokens.faceVarying
 
 
