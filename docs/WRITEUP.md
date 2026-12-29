@@ -18,7 +18,7 @@ command an agent can call; both write identical files. Twelve presets give twelv
 | Scale (default map, seed 7) | 600 × 420 m · 90 lots and houses · 270 cameras · 815 map trees + ~10,300 ring trees · 144 parked + 10 driving cars · 16 walkers |
 | Range over the 12 presets | 13–242 houses (39–726 cameras), 390–3,270 map trees, 2–23 driving cars, 4–50 walkers |
 | Tests | 587 tests (pure Python plan checks, USD checks, Houdini end-to-end); a 300-plan sweep (seeds 0–99 × 3 road networks) gates street and lot changes |
-| Isaac Sim 6.0 | Loads and renders on a rented L4. Seed 7 at 1280 × 720: 36–56 fps by view (target 30, minimum 24); at 1920 × 1080, 28.6 fps on a security camera (frame rates measured before the tree fix). 3.9 GB of GPU memory in all (20.0 GB before the trees shared their model) |
+| Isaac Sim 6.0 | Loads and renders on a rented L4. Seed 7 at 1280 × 720: 36–51 fps by view (target 30, minimum 24); at 1920 × 1080, 27 fps on a security camera. 3.9 GB of GPU memory in all (20.0 GB before the trees shared their model) |
 
 ## 1. What was built
 One HDA per stage, each calling tested Python for its decisions and native Houdini nodes for geometry:
@@ -250,17 +250,19 @@ setbacks along a street vary by centimetres where real ones vary by metres.
 
   | View | 1280 × 720 | 1920 × 1080 |
   |---|---|---|
-  | Overview of the whole map | 36.1 fps | |
-  | Street | 47.5 fps | |
-  | A house's Drive security camera | 55.8 fps | 28.6 fps (29.2 with TAA, no DLSS) |
+  | Overview of the whole map | 35.8 fps | |
+  | Street | 43.8 fps | |
+  | A house's Drive security camera | 50.8 fps | 26.9 fps (27.4 with TAA, no DLSS) |
 
-  The GPU runs at 93–100%. These frame rates were measured before the trees shared their model and haven't been
-  re-measured since.
+  Measured Dec 28, one run, with the GPU at 91–100%. The tree fix saved memory, not frame time: before it, the same
+  views ran at 36.1, 47.5, 55.8 and 28.6 fps. The scene changed between the two runs as well, so the 1–9% drop isn't
+  explained.
 - **GPU memory** (`nvidia-smi`, median, fresh container, 1280 × 720): 3.9 GB in all, of which Isaac itself with an
   empty stage takes 2.0 GB. Before the tree fix the same total was 20.0 GB (19.7–21.5 GB across runs): Isaac 2.0, the
   map's trees 16.5, surroundings 0.26, homes 0.17, the rest ~1.4. The first open after the fix took 302 s against
   126 s before, likely a one-time shader compile for the new tree looks (unconfirmed). A live dusk → night change now
-  peaks at 6.2 GB (22.5 GB and a crash before).
+  peaks at 6.2 GB (22.5 GB and a crash before). A second session on Dec 28 read 3,460 MiB for the same preset with
+  newer code, 1,737 MiB of it Isaac itself.
 - **Night**, seed 7 at 9 PM: lit windows, porch lights and streetlight pools all render, with no failed (red)
   materials in any view. Light pools on the ground show clearly and cost nothing measurable (fps and memory within
   noise of `night_pools` off), so they are on by default.
@@ -320,8 +322,7 @@ setbacks along a street vary by centimetres where real ones vary by metres.
 - **Isaac's streaming viewport** shows its grid until it is turned off by hand (eye icon → Grid).
 - **Seasons and weather.** Trees keep summer leaves all year; no rain, wetness or fog yet. Presets only promise what
   renders.
-- **Isaac at 1080p** runs at 28.6 fps on a security camera: over the 24 fps minimum, just under the 30 fps goal
-  (measured before the tree fix).
+- **Isaac at 1080p** runs at 26.9 fps on a security camera: over the 24 fps minimum, under the 30 fps goal.
 - **Night stills need camera exposure.** A plain Replicator capture at night comes out ~5 stops dark: Kit doesn't
   apply the scene's tonemap settings on open, and applying them doesn't change Replicator's output. Exposure on the
   camera itself (ISO through `OmniRtxCameraExposureAPI`) works: it brightened a night frame about 75×.
