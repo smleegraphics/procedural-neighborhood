@@ -2,15 +2,20 @@
 the share of their guarded area they see measured against the solids around them."""
 import dataclasses
 import math
+import sys
+from pathlib import Path
 
 import numpy as np
 import pytest
 from shapely.geometry import Polygon
 
 from neighborhood import house_geometry as hg
-from neighborhood.cameras import (CLEAR_REACH, COVERAGE_MIN, NAMES, SIDE_YARD, Camera, Obstacles, check_cameras, coverage_misses,
-                                  clear_distance, coverage, first_hit, guarded_area, in_frame, look_at, plan_cameras,
-                                  samples, _triangles)
+from neighborhood.cameras import (CLEAR_MIN, CLEAR_REACH, COVERAGE_MIN, MOUNT_OUT, NAMES, SIDE_YARD, Camera, Obstacles,
+                                  check_cameras, coverage_misses, clear_distance, coverage, first_hit, guarded_area, in_frame,
+                                  look_at, near_blocked, near_misses, plan_cameras, frame_rays, in_view, near_grid, samples, _triangles)
+from neighborhood import kit_pieces
+from neighborhood.house_facades import kit_items
+from neighborhood.near_field import NEAR_BLOCK_MAX, NEAR_REACH
 from neighborhood.houses import walled
 from neighborhood.params import LayoutParams
 from neighborhood.yards import PROPS
@@ -21,8 +26,13 @@ SENSOR_MM = SENSORS[DEFAULT].sensor_mm
 focal_length = SENSORS[DEFAULT].focal_length
 from conftest import fresh_stages, seed_cases, stages
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts" / "analysis"))
+import camera_nearfield  # noqa: E402
+
 SEEDS = range(1, 11)
-MISS_SHARE_MAX = 0.15   # cameras below COVERAGE_MIN, per plan: under patio umbrellas, fenced pools, wide lawns (60 plans: max 14.4 %)
+MISS_SHARE_MAX = 0.17   # cameras below COVERAGE_MIN, per plan: under patio umbrellas, fenced pools, wide lawns. Dec 28, 60 plans
+                        # (seeds 1-20 x 3 networks) with the facade kit as solids: max 16.7 % (mainline 15); main's cameras on the
+                        # same solids: max 21.5 %, and more misses than these in every plan (was 0.15 / 14.4 % before the kit was solid)
 CAM_STAGES = ("cameras", "placements", "houses", "yards")
 
 
@@ -147,6 +157,93 @@ def test_clear_lens_measures_the_nearest_solid_in_view():
     assert clear_distance(cam, behind) == CLEAR_REACH
 
 
+def test_near_field_counts_how_much_of_the_frame_a_close_solid_takes():
+    """A coach lantern's box (0.26 m wide, 0.56 m tall) 0.51 m in front of a level lens, as Isaac
+    showed at Lot_0046's front door: it passes the clear-lens distance, but the near-field share
+    is its footprint in the frame (half-widths a/(d·tan) on each axis, a 64 × 36 grid's worth
+    of error) and over the limit; past NEAR_REACH it isn't near."""
+    cam = _camera(target=(0.0, 6.0, 2.6))
+    assert near_blocked(cam, _Solids()) == 0.0
+    d, a, b = 0.51, 0.13, 0.28
+    lantern = _Solids((_square(-a, d, a, d + 0.3), 2.6 - b, 2.6 + b))
+    tan_h, tan_v = (m / 2 / cam.focal_length_mm for m in cam.aperture_mm)
+    footprint = (a / d / tan_h) * (b / d / tan_v)                          # share of the frame, -1..1 on both axes
+    assert clear_distance(cam, lantern) > CLEAR_MIN
+    assert abs(near_blocked(cam, lantern) - footprint) < 2 / 64 * (b / d / tan_v) + 2 / 36 * (a / d / tan_h)
+    assert near_blocked(cam, lantern) > NEAR_BLOCK_MAX
+    far = _Solids((_square(-a, NEAR_REACH + 0.2, a, NEAR_REACH + 0.5), 2.6 - b, 2.6 + b))
+    assert near_blocked(cam, far) == 0.0
+
+
+def test_view_culling_and_early_give_up_change_no_measurement():
+    """in_view drops only triangles no ray can hit, and near_blocked's early give-up only returns
+    a lower bound above the threshold it was given: on seed 7's planned cameras, against the
+    solids around them, both measures are what casting every ray at every triangle gives."""
+    plan = stages(LayoutParams(seed=7), *CAM_STAGES)
+    obstacles = Obstacles(plan.houses, plan.yards, plan.params)
+    for c in plan.cameras[::9]:
+        o = np.array(c.position)
+        tris = obstacles.near(o - CLEAR_REACH, o + CLEAR_REACH)
+        u, v = np.meshgrid(np.linspace(-1, 1, 9), np.linspace(-1, 1, 7))
+        d = frame_rays(c, u.ravel(), v.ravel()) * CLEAR_REACH
+        assert np.array_equal(first_hit(o, d, tris), first_hit(o, d, in_view(c, tris, CLEAR_REACH)))
+        dn = frame_rays(c, *near_grid()) * NEAR_REACH
+        every = float((first_hit(o, dn, obstacles.near(o - NEAR_REACH, o + NEAR_REACH)) <= 1.0).mean())
+        assert near_blocked(c, obstacles) == every
+        assert every >= near_blocked(c, obstacles, give_up_above=0.0) > 0.0 or every == 0.0
+
+
+def test_obstacles_hold_the_facade_kit_as_placed():
+    """Every kit item the facade places is a solid, at its piece's bounds: a ray along a coach
+    light's facing stops at its front, not at the wall behind it."""
+    plan = stages(LayoutParams(seed=7), *CAM_STAGES)
+    obstacles = Obstacles(plan.houses, plan.yards, plan.params)
+    h, light = next((h, it) for h in plan.houses for it in kit_items(h, plan.params.storey_height) if it.piece == "coach_lantern")
+    b = kit_pieces.bounds("coach_lantern")
+    (x, y, z), (fx, fy) = light.position, light.facing
+    origin = np.array([x + fx * 1.0, y + fy * 1.0, z + (b.z[0] + b.z[1]) / 2])     # 1 m out, level with its middle
+    d = np.array([-fx, -fy, 0.0])
+    t = first_hit(origin, d[None, :], obstacles.near(origin - 1.5, origin + 1.5))[0]
+    assert abs(t - (1.0 - b.x[1])) < 1e-6
+    assert b.x[1] > MOUNT_OUT                    # why it matters: it stands out past the camera's own mount
+
+
+def test_obstacles_keep_a_flush_door_as_deep_as_its_leaf():
+    """A door is a solid as deep as its leaf, not its knob: the piece's one bounding box made every
+    door a 0.1 m slab (knob-deep), which blocked the frame's edge for cameras beside back doors."""
+    plan = stages(LayoutParams(seed=7), *CAM_STAGES)
+    obstacles = Obstacles(plan.houses, plan.yards, plan.params)
+    door = next(it for h in plan.houses for it in kit_items(h, plan.params.storey_height) if it.piece == "back_door")
+    leaf = max(b.x[1] for b in kit_pieces.parts("back_door") if b.part == "door")
+    (x, y, z), (fx, fy) = door.position, door.facing
+    origin = np.array([x + fx * 1.0, y + fy * 1.0, z + 1.5])                   # 1 m out, level with the glass, mid-door
+    t = first_hit(origin, np.array([[-fx, -fy, 0.0]]), obstacles.near(origin - 1.5, origin + 1.5))[0]
+    assert abs(t - (1.0 - leaf)) < 1e-6
+    assert leaf < kit_pieces.bounds("back_door").x[1]
+
+
+def test_planned_cameras_report_any_near_field_over_the_limit():
+    """Every camera keeps its near field within the limit, measured as the planner does, or is
+    reported (every mount tried was blocked: a patio umbrella by the back door), never silently."""
+    plan = stages(LayoutParams(seed=7), *CAM_STAGES)
+    obstacles = Obstacles(plan.houses, plan.yards, plan.params)
+    reported = near_misses(plan.cameras)
+    for c in plan.cameras:
+        assert c.near_blocked == round(near_blocked(c, obstacles), 4)
+        assert c.near_blocked <= NEAR_BLOCK_MAX or any(m.startswith(f"lot {c.lot} {c.name}:") for m in reported)
+
+
+def test_no_camera_is_blocked_by_its_facade_kit():
+    """The Dec 8 known limit: on seed 7, front-door cameras lost up to 42 % of the frame to their
+    own coach lantern (scripts/analysis/camera_nearfield.py, which blames each near-field ray on
+    what it hits first). Now no camera loses more than the limit to the facade kit, and the
+    analysis agrees with the planner's own measure, ray for ray."""
+    plan = stages(LayoutParams(seed=7), *CAM_STAGES)
+    rows = camera_nearfield.measure(plan.params, plan.cameras)
+    assert max(r["kit"] for r in rows) <= NEAR_BLOCK_MAX, max(rows, key=lambda r: r["kit"])
+    assert [r["near"] for r in rows] == [c.near_blocked for c in plan.cameras]
+
+
 def test_coverage_counts_what_a_fence_hides():
     cam = _camera()
     walk = [(Polygon(_square(-1, 2, 1, 10)), 0.0)]
@@ -187,7 +284,7 @@ def test_manifest_lists_each_cameras_lens_guarded_area_and_measurements():
     assert set(m) == set(NAMES)
     for c in m.values():
         assert {"position", "target", "focal_length_mm", "aperture_mm", "hfov_deg", "guards", "guarded_area_m2",
-                "coverage_pct", "covered", "clear_m"} <= set(c)
+                "coverage_pct", "covered", "clear_m", "near_blocked_pct"} <= set(c)
         assert abs(c["hfov_deg"] - 120.0) < 0.05 and 0 <= c["coverage_pct"] <= 100
         s = c["sensor"]
         assert s["preset"] == DEFAULT and s["resolution_px"] == [1920, 1080] and s["sensor_mm"] == c["aperture_mm"]
@@ -239,7 +336,7 @@ def test_a_patio_umbrella_hides_the_ground_under_its_canopy():
     plan = stages(LayoutParams(seed=7), *CAM_STAGES)
     yard = next(y for y in plan.yards if any(p.kind == "umbrella_canopy" for p in y.props))
     canopy = next(p for p in yard.props if p.kind == "umbrella_canopy")
-    obstacles = Obstacles([], [yard])
+    obstacles = Obstacles([], [yard], plan.params)
     x, y = canopy.position
     origin = np.array([x + 1.5, y, 2.6])                 # a camera just past the canopy's edge, above it
     under = np.array([[x - 0.9, y, 0.0]])                # the ground under the canopy's far side

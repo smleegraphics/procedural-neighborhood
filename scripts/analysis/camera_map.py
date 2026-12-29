@@ -36,10 +36,11 @@ def main() -> None:
     ap.add_argument("--margin", type=float, default=4.0)
     ap.add_argument("out")
     a = ap.parse_args()
-    plan = SimpleNamespace(**plan_stages(LayoutParams(seed=a.seed, road_network=a.network),
+    params = LayoutParams(seed=a.seed, road_network=a.network)
+    plan = SimpleNamespace(**plan_stages(params,
                                          ("lots", "placements", "houses", "yards", "cameras")))
     lots = set(a.lot)
-    obstacles = Obstacles(plan.houses, plan.yards)
+    obstacles = Obstacles(plan.houses, plan.yards, params)
     houses = {h.lot: h for h in plan.houses}
     yards = {y.lot: y for y in plan.yards}
     pls = {p.lot: p for p in plan.placements}

@@ -51,8 +51,9 @@ Streets → Lots → House Placement → Houses → Yard Layout → Trees → Ca
   walk cycle through USD value clips, skinned in Houdini and Karma. Walkers move along their paths in Isaac
   (measured); whether the walk cycle plays there wasn't confirmed. Animation is keyed at 10 Hz on the 60 fps stage.
 - **Security cameras.** Three per home (front door, drive, back), mounted 2.1–3.0 m up from the house's own
-  geometry, each aimed at the zone it guards and checked for a clear lens: no wall, roof, porch, fence or yard
-  prop within 0.5 m across the field of view (facade kit such as coach lights isn't checked yet: see Known limits). Real sensor presets from datasheets and Isaac's own camera library, including an OpenCV fisheye. Coverage of
+  geometry, each aimed at the zone it guards and checked for a clear lens against the house as built (walls, roofs,
+  porches, gutters, and every facade kit piece: windows, doors, coach lights), fences and yard props: nothing within
+  0.5 m across the field of view, and no more than 5% of the frame blocked within 1.5 m. Real sensor presets from datasheets and Isaac's own camera library, including an OpenCV fisheye. Coverage of
   the guarded zone, with trees as partly see-through volumes, is written to the manifest per camera.
 - **Time of day.** Sun from NOAA's solar formulas at Bryn Mawr's latitude and the local clock; a Preetham clear sky
   blended to CIE overcast by cloud cover, with visible clouds painted in, baked to an HDR image; real light units (sun in lux, sky in nits) and an
@@ -289,10 +290,17 @@ setbacks along a street vary by centimetres where real ones vary by metres.
 - **Driveways** cross the sidewalk as driveway paving, not sidewalk (seed 7: 82 of 90 drives), by decision.
 - **Lush beds are mostly hydrangea**: it is the only dense rounded shrub in the library, so it makes most foundation
   groups.
-- **Front-door cameras can sit behind the house's coach light.** Placement avoids walls, roofs and porches but not
-  facade kit, so on seed 7, 28 of 270 cameras lose more than 5% of the frame and 8 lose more than 20% (worst 34%).
-  Planned fix: add standoff facade pieces (lanterns, sconces) to the placement obstacles and reject mounts with more
-  than 5% of the near field blocked.
+- **A few cameras have no mount with a clear near field.** Placement rejects a mount with more than 5% of the
+  frame blocked within 1.5 m and tries the next. Where none passes, it keeps the least blocked one, and the
+  manifest reports it per camera (`near_blocked_pct`). That leaves 6 of 270 cameras over 5% on seed 7 (worst 28%),
+  6 of 144 on seed 3 and 7 of 294 on seed 10; 294 of 13,200 across 60 test plans. Most (214) are back cameras
+  beside a patio umbrella's canopy. The rest (80) are front doors, nearly all on Tudor houses where the door sits in
+  a narrow alcove: the walls either side, with their stone and trim, fill up to 58% of the frame within 1.5 m at
+  every mount. Most of those cameras still see the path they guard (median 87%; 2 of the 80 under half). Measured against the same solids (house, facade kit, yard), the old placement had 119 of 270
+  over 5% on seed 7 (worst 42%, coach lanterns 0.3 m off the wall in front of the lens). Isaac's own depth
+  check, a separate measure (rendered depth, 480 × 270, trees included), counts 117 → 7 on the same two scenes,
+  and agrees camera by camera: every camera it flags, this measure flags too, but for one at 5.1% in Isaac and
+  5.0% here.
 - **Driveway aprons can step where a sidewalk crosses a drive at an angle**: 45 mm typical, 66 mm at most, in 8 of
   2,125 drives across 30 test plans. The export counts these as a warning (`stepped_drives` in the manifest) rather
   than refusing the scene. Planned fix: grade each drive as one surface (a harmonic or least-squares fill between the
@@ -349,4 +357,4 @@ setbacks along a street vary by centimetres where real ones vary by metres.
   them, then forest. Low-detail blocks (streets and box houses from the same generator, unlabelled, shared geometry)
   in the mid ring would make the town continue in aerial views.
 - **Backdrops:** photographic or Gaussian-splat far views in place of the baked ring.
-- **The fixes already written:** curb ramps, walker settling, small maps. Planned: cameras clear of coach lights.
+- **The fixes already written:** curb ramps, walker settling, small maps, cameras clear of coach lights.

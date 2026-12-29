@@ -219,3 +219,32 @@ def parts(piece: str) -> list[Box]:
 def color(piece: str, part: str) -> tuple[float, float, float]:
     """A part's colour: its own, or the piece's (doors, panels, shutters take KIT's colour)."""
     return PART_COLORS[part] or KIT[piece].color
+
+
+def _hull(name: str, ps: list[Box]) -> Box:
+    return Box(name, (min(b.x[0] for b in ps), max(b.x[1] for b in ps)),
+               (min(b.y[0] for b in ps), max(b.y[1] for b in ps)), (min(b.z[0] for b in ps), max(b.z[1] for b in ps)))
+
+
+def bounds(piece: str) -> Box:
+    """The box holding all of a piece's parts (its part name is the piece's)."""
+    return _hull(piece, parts(piece))
+
+
+def part_bounds(piece: str) -> list[Box]:
+    """One box per kind of part (casing, door, knob, glass, ...), holding every part of that kind,
+    in the order the kinds first appear. A coarse solid that keeps each kind's depth off the wall:
+    the piece's one bounding box would make a flush door as deep as its knob (0.1 m, not 0.04)."""
+    kinds: dict[str, list[Box]] = {}
+    for b in parts(piece):
+        kinds.setdefault(b.part, []).append(b)
+    return [_hull(k, ps) for k, ps in kinds.items()]
+
+
+def placed_corners(box: Box, position: tuple[float, float, float], facing: tuple[float, float]) -> list[tuple[float, float]]:
+    """A piece-frame box's footprint in the world, counter-clockwise, for a kit item at `position`
+    facing `facing`: x out along facing, y along (-facing.y, facing.x) (Copy to Points turns the
+    piece's +Z to the item's N with +Y up, so its width axis is up × N), bottom-centre at position."""
+    (px, py, _), (fx, fy) = position, facing
+    return [(px + fx * x - fy * y, py + fy * x + fx * y)        # (x, y) → world is a rotation: order kept
+            for x, y in ((box.x[0], box.y[0]), (box.x[1], box.y[0]), (box.x[1], box.y[1]), (box.x[0], box.y[1]))]

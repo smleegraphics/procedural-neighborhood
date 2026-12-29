@@ -50,6 +50,10 @@ import traceback
 import zlib
 from pathlib import Path
 
+# The near-field limits are the planner's (stdlib-only module: safe in Isaac's Python; repo/python from this file)
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "python"))
+from neighborhood.near_field import NEAR_BLOCK_MAX, NEAR_REACH  # noqa: E402
+
 ap = argparse.ArgumentParser()
 ap.add_argument("--scene", default="")
 ap.add_argument("--out", type=Path, required=True)
@@ -95,8 +99,8 @@ ap.add_argument("--gate-s", type=float, default=120.0)
 ap.add_argument("--expo-views", default="/World/Lots/Lot_0041/Cameras/Drive,curb_4way")
 ap.add_argument("--expo-t", type=float, default=0.0)
 ap.add_argument("--nf-res", default="480x270")
-ap.add_argument("--nf-dist", type=float, default=1.5)
-ap.add_argument("--nf-max-share", type=float, default=0.05)
+ap.add_argument("--nf-dist", type=float, default=NEAR_REACH)
+ap.add_argument("--nf-max-share", type=float, default=NEAR_BLOCK_MAX)
 ap.add_argument("--card-xy", default="-177.81,157.5", help="tonemap: grey card centre (x,y), on a street, open sky")
 ap.add_argument("--allow-overlay", action="store_true", help="go on even if the overlay check sees a grid/gizmo/HUD")
 ap.add_argument("--site-shots", type=Path, default=Path("/work/site/shots.json"), help="site: the website's shot list (PR #102)")

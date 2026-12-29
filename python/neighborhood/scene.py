@@ -337,7 +337,8 @@ def _garden(lot_id: int, g) -> dict:
 
 def _cameras(cams: list[Camera]) -> dict:
     """The lot's cameras: where each is, what it aims at, its lens (millimetres), what it guards
-    and how much of it it sees, how far its view is clear (cameras.py), and its sensor preset
+    and how much of it it sees, how far its view is clear and how much of it is blocked near the
+    lens (cameras.py), and its sensor preset
     (sensors.py: imager, resolution, source)."""
     return {c.name: _camera(c) for c in cams}
 
@@ -351,7 +352,7 @@ def _camera(c: Camera) -> dict:
             "guards": list(c.guards), "guarded_area_m2": c.guarded_area,
             "coverage_pct": round(100 * c.coverage, 1), "tree_loss_pct": round(100 * c.tree_loss, 1),
             "covered": c.coverage >= COVERAGE_MIN,
-            "clear_m": c.clear, "sensor": lens}
+            "clear_m": c.clear, "near_blocked_pct": round(100 * c.near_blocked, 1), "sensor": lens}
 
 
 def _environment(plan: Plan) -> dict:

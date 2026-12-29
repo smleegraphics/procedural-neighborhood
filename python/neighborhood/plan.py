@@ -96,7 +96,8 @@ STAGES: dict[str, Stage] = {
                       "seed loop_seconds sample_hz cars_home_share moving_cars walkers car_speed_scale walk_speed "
                       "car_paint_neutral_share kerb_parked_share car_mix_sedan car_mix_hatchback car_mix_suv "
                       "car_mix_suv_large car_mix_minivan car_mix_pickup agent_physics people_skinned"),   # last two: read by the agents' USD
-    "cameras": _stage(plan_cameras, ("placements", "houses", "yards", "trees"), "camera_height camera_sensor camera_fov"),
+    "cameras": _stage(plan_cameras, ("placements", "houses", "yards", "trees"),
+                      "camera_height camera_sensor camera_fov storey_height seed"),   # storey, seed: the houses as built (kit, details)
     "environment": _stage(plan_environment, (), "seed month day hour cloud_cover haze_distance night_lights"),   # seed, haze: the dome's clouds
     "streetlights": _stage(plan_streetlights, ("net",), "seed"),
     "house_lights": _stage(plan_house_lights, ("houses",), "seed storey_height"),
