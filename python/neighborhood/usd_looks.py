@@ -355,9 +355,18 @@ def unfolded_xy(prim: Usd.Prim, pts: np.ndarray) -> tuple[np.ndarray, str]:
     while (hangs[at] != at).any():                        # every step climbs, so this ends at the tops
         fold += step[at]
         at = hangs[at]
+    drop = fold[sides.points]
+    # A side without a steep edge (a sliver, long and a few centimetres high) hangs from nothing: it
+    # folds out from its own highest corner.
+    steep_edges = np.bincount(np.tile(sides.face, 2)[up], minlength=len(level))
+    z = pts[sides.points, 2]
+    order = np.lexsort((sides.points, -z, sides.face))
+    highest = order[np.unique(sides.face[order], return_index=True)[1]][sides.face]
+    own = drop[highest] + (z[highest] - z) * ((1 - sides.normals[:, 2]) / level)[sides.face]
+    drop = np.where(steep_edges[sides.face] > 0, drop, own)
     out = sides.normals[:, :2] / level[:, None]
     uv = xy[np.asarray(UsdGeom.Mesh(prim).GetFaceVertexIndicesAttr().Get(), dtype=np.int64)]
-    uv[sides.corners] += out[sides.face] * fold[sides.points][:, None]
+    uv[sides.corners] += out[sides.face] * drop[:, None]
     return uv, UsdGeom.Tokens.faceVarying
 
 
@@ -494,18 +503,54 @@ def dress_ring_ground(prim: Usd.Prim, look, zone: str, surface: str) -> str:
     return path
 
 
+def _tiles(surface: str) -> dict[Sdf.Path, tuple[float, float]]:
+    """The textured materials a surface may have, each with its tile in metres (empty: a flat colour)."""
+    from .yard_textures import SURFACE_MATERIALS, TEXTURE_SETS
+    return {Sdf.Path(mtlx_material_path(v, w)): TEXTURE_SETS[v.sets[0]].tile for v in SURFACE_MATERIALS.get(surface, ())
+            for w in ((False, True) if surface in WORN_SURFACES else (False,))}
+
+
+def refold_ground(stage: Usd.Stage, paths) -> int:
+    """Lay the texture again on the ground meshes among `paths`, whose faces changed after
+    dress_ground (mesh_faces.split_folder): a bent face's triangles tilt differently from the face,
+    so coordinates folded for the face don't fit them. Same material, tile and offset, in the
+    layer that holds the mesh's `st`. Returns the meshes laid."""
+    paths, xfc, n = set(map(str, paths)), UsdGeom.XformCache(), 0
+    for d in dressed(stage):
+        st = UsdGeom.PrimvarsAPI(d.prim).GetPrimvar("st")
+        if str(d.prim.GetPath()) not in paths or not st:
+            continue
+        mat, _ = UsdShade.MaterialBindingAPI(d.prim).ComputeBoundMaterial()
+        tile = np.asarray(_tiles(d.surface)[mat.GetPath()], dtype=np.float64)
+        pts = world_points(d.prim, xfc)
+        idx = np.asarray(UsdGeom.Mesh(d.prim).GetFaceVertexIndicesAttr().Get(), dtype=np.int64)
+        old = np.asarray(st.Get(), dtype=np.float64).reshape(-1, 2)
+        if st.GetInterpolation() != UsdGeom.Tokens.faceVarying:
+            old = old[idx]
+        flat = np.ones(len(idx), dtype=bool)
+        flat[_sides(d.prim, pts).corners] = False
+        if not flat.any():
+            raise ValueError(f"{d.prim.GetPath()}: no flat face to read its texture's offset from")
+        offset = np.median(old[flat] - tile_uv(pts[idx[flat], :2], d.heading) / tile, axis=0)
+        uv, interpolation = unfolded_xy(d.prim, pts)
+        st_attr = st.GetAttr()
+        with Usd.EditContext(stage, st_attr.GetPropertyStack(Usd.TimeCode.Default())[0].layer):
+            st_attr.Set(Vt.Vec2fArray.FromNumpy((tile_uv(uv, d.heading) / tile + offset).astype(np.float32)))
+            st.SetInterpolation(interpolation)
+        n += 1
+    return n
+
+
 def look_problems(stage: Usd.Stage) -> list[str]:
     """Every ground and dressing mesh has its surface's material bound (one of its textures, with
     st, if it has any, not stretched down the sides of its edges), one label, and a collider (none
     on road markings)."""
-    from .yard_textures import SURFACE_MATERIALS, TEXTURE_SETS
     xfc = UsdGeom.XformCache()
     problems = []
     for d in dressed(stage):
         prim, path, s = d.prim, d.prim.GetPath(), d.surface
         mat, _ = UsdShade.MaterialBindingAPI(prim).ComputeBoundMaterial()
-        textured = {Sdf.Path(mtlx_material_path(v, w)): TEXTURE_SETS[v.sets[0]].tile for v in SURFACE_MATERIALS.get(s, ())
-                    for w in ((False, True) if s in WORN_SURFACES else (False,))}
+        textured = _tiles(s)
         if not mat or mat.GetPath() not in (textured or {Sdf.Path(f"{LOOKS}/{material_name(s)}")}):
             problems.append(f"{path}: bound to {mat.GetPath() if mat else None}, surface {s}")
         elif textured and not UsdGeom.PrimvarsAPI(prim).GetPrimvar("st"):
