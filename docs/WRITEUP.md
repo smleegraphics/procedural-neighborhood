@@ -311,8 +311,6 @@ setbacks along a street vary by centimetres where real ones vary by metres.
   rectangle, lot 66); 1.4 is written, then fails the scene check (one shoulder's area 0.10 m² off the manifest, against
   a 0.08 m² tolerance), so the files are on disk but the command reports the failure. 1.0 and 1.3 pass. Other seeds not
   measured.
-- **A porch post can stand in front of the front door** (seed 7, lot 59), blocking the entrance. Seen in a render;
-  cause not yet investigated.
 - **A colonial's front can be bare while its sides have shutters** (seed 7, lot 40). By design: a front too narrow for
   shuttered windows beside its door gets bare windows (`house_facades.py`), but next to shuttered sides it can read as
   a mistake.
