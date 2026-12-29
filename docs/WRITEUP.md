@@ -318,8 +318,6 @@ setbacks along a street vary by centimetres where real ones vary by metres.
   separately, so mismatched pairs ship (seed 7: lot 82 has a patio pole under a market canopy, lot 78 the reverse).
   Both are white umbrellas at the same transform, so it is subtle. Fix: pick the umbrella model once and use its own
   pole and canopy.
-- **A porch post can stand in front of the front door** (seed 7, lot 59), blocking the entrance. Seen in a render;
-  cause not yet investigated.
 - **A colonial's front can be bare while its sides have shutters** (seed 7, lot 40). By design: a front too narrow for
   shuttered windows beside its door gets bare windows (`house_facades.py`), but next to shuttered sides it can read as
   a mistake.

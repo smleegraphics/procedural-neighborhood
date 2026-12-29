@@ -719,3 +719,10 @@ them across processes; don't let one hang hold a whole capture.
 - **Root cause:** not found. Concurrency is the trigger; whether it is a render-licence wait or thread oversubscription wasn't tested.
 - **Fix (working rule):** render with Karma one husk at a time until the cause is understood, with a hard per-render timeout (`pr_media.render(timeout=…)`; its default, 30 minutes, is too long to notice a hang).
 - **At scale:** a farm needs a per-render timeout sized to the expected time and a check that it actually fires; a hung renderer looks like a slow one until something measures it.
+
+### A porch post in front of the front door (Dec 14)
+- **Problem:** a render of seed 7 showed a porch post standing in the walk to lot 59's front door.
+- **Measured:** sweeping the door's width straight out across the porch, 514 of 1,089 porches (47 %, seeds 0–19 on all three road networks) had a post in it. That is every porch with 3, 5 or 7 posts.
+- **Root cause:** `houses._posts` spaced the posts evenly along the whole porch front and never looked at the door. The clapboard colonial's door is centred on its porch, so any odd post count put the middle post on the door's centreline. The railing already left a gap for the walk (`RAIL_DOOR_GAP`), so the post stood alone in that gap. `check_houses` checked the door's wall and landing but not the porch in front of it.
+- **Fix:** one door bay (`_door_bay`: the railing's opening, `RAIL_DOOR_GAP` either side of the landing) is shared by the posts and the railing. There is a post at each porch end and one either side of the bay. Each side is filled in at most `POST_SPACING` apart, and the railing runs from post face to post face. `check_houses` now fails a post that crosses the door's width swept out to the porch edge (`_door_opening`), so the export refuses it. After the fix, 0 of 1,089 porches are blocked.
+- **At scale:** lay repeated elements out around the functional openings, not just evenly over a length. Check the opening itself, not only the element's spacing.
