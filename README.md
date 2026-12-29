@@ -5,7 +5,7 @@ I built a generator that turns a seed and a few settings into a whole suburban n
 - **20.0 GB → 3.9 GB of Isaac GPU memory.** A tint on every tree stopped the renderer sharing the tree models; four shared looks per model fixed it.
 - **Same seed, same files.** Two runs write byte-identical USD, and a test checks it. The Houdini UI and the headless command share one writer.
 - **85 settings, 12 presets.** 8 of the settings change a running Isaac scene live, without Houdini.
-- **Ground truth built in.** Labels on nearly every object, colliders, and 3 cameras per home with real sensor presets. Isaac gives RGB, semantic classes, depth and boxes.
+- **Ground truth built in.** Labels on nearly every object, colliders, and 3 cameras per home with real sensor presets. Isaac gives RGB, semantic classes, depth and 3D boxes.
 
 - Website (the quickest way to see it): https://smleegraphics.github.io/procedural-neighborhood/
 - Code: https://github.com/smleegraphics/procedural-neighborhood

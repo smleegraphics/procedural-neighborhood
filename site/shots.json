@@ -177,7 +177,7 @@
       "id": "sensor_panel",
       "kind": "clip",
       "slot": "security: sensors",
-      "shows": "One security camera, four outputs in a 2x2 grid, cars and walkers moving: camera picture | class of every pixel / a box per road user | depth",
+      "shows": "One security camera, four outputs in a 2x2 grid, cars and walkers moving: camera picture | class of every pixel / a 3D box per road user | depth",
       "caption": "One security camera, 4 outputs, every frame.",
       "scene": "bryn_mawr_default (seed 7)",
       "time": "Oct 15, 3 pm, scattered clouds (cloud_cover 0.3)",
@@ -186,8 +186,8 @@
       },
       "labels_burned": true,
       "web_width": 1920,
-      "note": "2x2 composed by gpu-runbook with captions and legends burned in (Camera picture / Class of every pixel / A box per road user / Depth, near to far m); encoded wider so the legends stay legible",
-      "video": "dec8/LB_c30/clip",
+      "note": "2x2 composed by gpu-runbook with captions and legends burned in (Camera picture / Class of every pixel / A 3D box per road user / Depth, near to far m); Isaac's own bounding_box_3d and camera, drawn on the Mac; frames 180-269 are a second recording of the same scene and times; encoded wider so the legends stay legible",
+      "video": "dec28/labels3d",
       "frame_glob": "panel_[0-9]*.png",
       "frames": 270,
       "fps": 30,
@@ -216,41 +216,17 @@
       "id": "secam_front",
       "kind": "clip",
       "slot": "security",
-      "shows": "Lot 59's FrontDoor camera from the porch: a walker comes up the brick walk between the hydrangeas; picket fence, street and a parked car beyond",
-      "caption": "Lot 59's front-door camera",
+      "shows": "Lot 32's FrontDoor camera: hydrangeas along the front walk, the hedge, the sidewalk and the street",
+      "caption": "Lot 32's front-door camera",
       "scene": "bryn_mawr_default (seed 7)",
       "time": "Oct 15, 3 pm, scattered clouds (cloud_cover 0.3)",
       "fps": 30,
       "view": {
-        "camera": "/World/Lots/Lot_0059/Cameras/FrontDoor"
+        "camera": "/World/Lots/Lot_0032/Cameras/FrontDoor"
       },
-      "video": "dec8/sec_lot_0059_frontdoor.mp4",
+      "video": "dec8/sec_lot_0032_frontdoor.mp4",
       "frames": 270,
-      "note": "Dec 8 capture (coordinator). Ends at 7.0 s (Sam): after that the walker reaches the porch post and turns around. A dark porch object covers the lower right of the frame.",
-      "end": 7.0
-    },
-    {
-      "id": "secam_back",
-      "kind": "clip",
-      "slot": "security",
-      "shows": "Lot 28's Back camera: fenced pool, patio table, wood fence, oaks, cars passing on the street behind",
-      "caption": "Lot 28's back camera",
-      "scene": "bryn_mawr_default (seed 7)",
-      "time": "Oct 15, 3 pm, scattered clouds (cloud_cover 0.3)",
-      "fps": 30,
-      "view": {
-        "camera": "/World/Lots/Lot_0028/Cameras/Back"
-      },
-      "video": "dec8/sec_lot_0028_back.mp4",
-      "frames": 270,
-      "note": "Dec 8 capture (coordinator)."
-    },
-    {
-      "id": "isaac_aerial",
-      "slot": "pipeline: Surroundings",
-      "shows": "Seed 7 in Isaac Sim from 650 m up: the whole neighborhood",
-      "scene": "bryn_mawr_default (seed 7)",
-      "isaac": "dec8/recording/aerial_seed7_first.png"
+      "note": "Dec 8 capture. Replaces Lot 59, whose view showed the porch post and coach light fixed since (this camera has nothing within 1.5 m in either version)."
     }
   ],
   "preset_shot": {

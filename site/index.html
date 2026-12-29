@@ -51,7 +51,7 @@
       <li><b>20.0 GB → 3.9 GB</b>of Isaac GPU memory. A tint on every tree stopped the renderer sharing the tree models; four shared looks per model fixed it.</li>
       <li><b>Same seed, same files</b>Two runs write byte-identical USD, and a test checks it. The Houdini UI and the headless command share one writer.</li>
       <li><b>85 settings, 12 presets</b>8 of the settings change a running Isaac scene live, without Houdini.</li>
-      <li><b>Ground truth built in</b>Labels on nearly every object, colliders, and 3 cameras per home with real sensor presets. Isaac gives RGB, semantic classes, depth and boxes.</li>
+      <li><b>Ground truth built in</b>Labels on nearly every object, colliders, and 3 cameras per home with real sensor presets. Isaac gives RGB, semantic classes, depth and 3D boxes.</li>
     </ul>
   </div>
 </header>
@@ -119,7 +119,7 @@
 <section id="security">
   <div class="wrap">
     <h2>Security cameras</h2>
-    <p class="lede">Every home has 3 cameras, at the front door, the drive and the back, and in Isaac Sim each one is a sensor. Next to the picture, it can output a class for every pixel, a box around every road user and the distance to every pixel, all lined up frame by frame while the cars and people move.</p>
+    <p class="lede">Every home has 3 cameras, at the front door, the drive and the back, and in Isaac Sim each one is a sensor. Next to the picture, it can output a class for every pixel, a 3D box around every road user and the distance to every pixel, all lined up frame by frame while the cars and people move.</p>
     <div class="sensor">
       <div id="sensor-panel"></div>
     </div>
