@@ -278,13 +278,108 @@ def _owner(prim: Usd.Prim, lot: str | None) -> str:
     return str(prim.GetParent().GetPath()).removeprefix("/World/Terrain/")
 
 
-def world_xy(prim: Usd.Prim, xfc: UsdGeom.XformCache) -> np.ndarray:
-    """World XY of a mesh's points, shape (n, 2), float64: one matrix product per mesh.
+def world_points(prim: Usd.Prim, xfc: UsdGeom.XformCache) -> np.ndarray:
+    """World positions of a mesh's points, shape (n, 3), float64: one matrix product per mesh.
     Same maths as Gf.Matrix4d.Transform (row vectors, homogeneous divide)."""
     m = np.array(xfc.GetLocalToWorldTransform(prim))
     pts = np.asarray(UsdGeom.Mesh(prim).GetPointsAttr().Get() or [], dtype=np.float64).reshape(-1, 3)
     h = pts @ m[:3] + m[3]
-    return h[:, :2] / h[:, 3:]
+    return h[:, :3] / h[:, 3:]
+
+
+def world_xy(prim: Usd.Prim, xfc: UsdGeom.XformCache) -> np.ndarray:
+    """World XY of a mesh's points, shape (n, 2) (world_points)."""
+    return world_points(prim, xfc)[:, :2]
+
+
+STEEP = 0.5                # a face counts as the side of an edge when its unit normal's Z is below this (over 60 degrees)
+MIN_TEXTURE_SCALE = 0.4    # a side's texture may not be stretched to more than 1 / this times its size
+SLIVER = 0.02              # metres: a side thinner than this (the strips of a curb's rounded nose) is too small to judge or see
+
+
+@dataclass(frozen=True)
+class Sides:
+    """A mesh's steep faces: the sides of its edges (a verge's skirt, a curb's face)."""
+    corners: np.ndarray     # (n,) face-vertex positions they own
+    points: np.ndarray      # (n,) the point at each
+    face: np.ndarray        # (n,) which side each belongs to, 0 .. sides - 1
+    after: np.ndarray       # (n,) the next point round the face
+    normals: np.ndarray     # (sides, 3) unit normals
+
+
+def _sides(prim: Usd.Prim, pts: np.ndarray) -> Sides:
+    mesh = UsdGeom.Mesh(prim)
+    counts = np.asarray(mesh.GetFaceVertexCountsAttr().Get() or [], dtype=np.int64)
+    idx = np.asarray(mesh.GetFaceVertexIndicesAttr().Get() or [], dtype=np.int64)
+    face = np.repeat(np.arange(len(counts)), counts)
+    start = (np.cumsum(counts) - counts)[face]
+    at = np.arange(len(idx))
+    after = idx[start + (at - start + 1) % counts[face]]
+    first = pts[idx[start]]
+    normals = np.zeros((len(counts), 3))
+    np.add.at(normals, face, np.cross(pts[idx] - first, pts[after] - first))
+    size = np.linalg.norm(normals, axis=1)
+    steep = np.abs(normals[:, 2]) < STEEP * size          # (a face without area isn't steep)
+    keep = steep[face]
+    return Sides(at[keep], idx[keep], (np.cumsum(steep) - 1)[face[keep]], after[keep],
+                 normals[steep] / size[steep, None])
+
+
+def unfolded_xy(prim: Usd.Prim, pts: np.ndarray) -> tuple[np.ndarray, str]:
+    """Texture plane coordinates of a mesh (`pts`: its points in the world, metres): world XY, with
+    the sides of its edges folded out flat. Seen from above a side has no width, so plain XY draws
+    one line of texels down its whole height. Here each side's corners move outwards by the
+    height they lie below the side's top, so the texture runs over the edge at its own scale.
+    Returns them with their interpolation: a mesh without sides keeps its XY, one row per point
+    (vertex); else one row per face corner (faceVarying), as at a corner of the outline one point
+    folds out two ways."""
+    xy = pts[:, :2]
+    sides = _sides(prim, pts)
+    if not len(sides.points):
+        return xy, UsdGeom.Tokens.vertex
+    # Each point hangs from the point its sides rise to most steeply; one with none is a top.
+    low = np.concatenate([sides.points, sides.after])
+    high = np.concatenate([sides.after, sides.points])
+    way = pts[high] - pts[low]
+    slope = way[:, 2] / np.linalg.norm(way, axis=1).clip(1e-12)
+    up = slope > math.sqrt(1 - STEEP ** 2)                # as steep as a side
+    order = np.lexsort((high[up], -slope[up], low[up]))
+    low, first = np.unique(low[up][order], return_index=True)
+    hangs = np.arange(len(pts))
+    hangs[low] = high[up][order][first]
+    top = hangs
+    while (hangs[top] != top).any():                      # every step climbs, so this ends at the tops
+        top = hangs[top]
+    drop = pts[top, 2] - pts[:, 2]
+    out = sides.normals[:, :2] / np.linalg.norm(sides.normals[:, :2], axis=1, keepdims=True)
+    uv = xy[np.asarray(UsdGeom.Mesh(prim).GetFaceVertexIndicesAttr().Get(), dtype=np.int64)]
+    uv[sides.corners] += out[sides.face] * drop[sides.points][:, None]
+    return uv, UsdGeom.Tokens.faceVarying
+
+
+def stretched_sides(prim: Usd.Prim, pts: np.ndarray, uv_m: np.ndarray) -> int:
+    """How many sides of a mesh's edges have their texture (`uv_m`, metres: per face corner)
+    stretched, in some direction, to more than 1 / MIN_TEXTURE_SCALE times its size."""
+    sides = _sides(prim, pts)
+    n = len(sides.normals)
+    if not n:
+        return 0
+    uv = uv_m[sides.corners]
+    x = np.cross([0.0, 0.0, 1.0], sides.normals)          # the side's own plane: x level, y up its slope
+    x /= np.linalg.norm(x, axis=1, keepdims=True)
+    y = np.cross(sides.normals, x)
+    p = pts[sides.points]
+    flat = np.stack([(p * x[sides.face]).sum(1), (p * y[sides.face]).sum(1)], -1)
+
+    def spread(a, b):                                     # per side: sum of (a - mean a)(b - mean b)^T
+        count = np.bincount(sides.face, minlength=n)[:, None]
+        a, b = (v - (np.stack([np.bincount(sides.face, v[:, k], n) for k in (0, 1)], -1) / count)[sides.face] for v in (a, b))
+        return np.stack([np.stack([np.bincount(sides.face, a[:, i] * b[:, j], n) for j in (0, 1)], -1) for i in (0, 1)], -2)
+
+    shape = spread(flat, flat)
+    judged = np.linalg.eigvalsh(shape)[:, 0] > SLIVER ** 2 / 2          # its thinnest extent
+    fit = spread(uv, flat)[judged] @ np.linalg.inv(shape[judged])       # least squares: texture per metre of side
+    return int((np.linalg.svd(fit, compute_uv=False)[:, -1] < MIN_TEXTURE_SCALE).sum())
 
 
 def tile_uv(xy: np.ndarray, heading: float) -> np.ndarray:
@@ -309,7 +404,7 @@ def dress_ground(stage: Usd.Stage, seed: int = 0, shading: str = "minimal", road
                  normals: bool = True, pools=None) -> dict[str, int]:
     """Materials, labels and colliders on every ground and dressing mesh. Returns meshes per
     surface. A surface with a MaterialX material (yard_textures.SURFACE_MATERIALS) gets its
-    owner's variant, with one `st` from world XY (turned to the mesh's `heading`: a patio's tile rows
+    owner's variant, with one `st` from world XY, folded out over its edges (unfolded_xy; turned to the mesh's `heading`: a patio's tile rows
     run along its house wall) and a tint; the rest a flat colour. Only
     materials actually used are authored. `shading` picks the MaterialX graph (mtlx_looks) and is
     recorded on /World, so the export check knows which nodes are allowed. `road_wear`
@@ -336,10 +431,10 @@ def dress_ground(stage: Usd.Stage, seed: int = 0, shading: str = "minimal", road
     if unknown:
         raise ValueError(f"surfaces without a look: {unknown}")
     xfc = UsdGeom.XformCache()
-    xy = {d.prim.GetPath(): world_xy(d.prim, xfc) for d in meshes}
+    points = {d.prim.GetPath(): world_points(d.prim, xfc) for d in meshes}
     owners: dict[tuple[str, str], list[np.ndarray]] = {}
     for d in meshes:
-        owners.setdefault((d.owner, d.surface), []).append(xy[d.prim.GetPath()])
+        owners.setdefault((d.owner, d.surface), []).append(points[d.prim.GetPath()][:, :2])
     centres = {k: np.concatenate(v) for k, v in owners.items()}
     looks = pick_looks(seed, [(o, s, tuple(float(c) for c in pts.mean(axis=0)))
                               for (o, s), pts in sorted(centres.items()) if len(pts)])
@@ -366,7 +461,8 @@ def dress_ground(stage: Usd.Stage, seed: int = 0, shading: str = "minimal", road
                             tuple((c.size, c.angle, c.offset, c.freq, c.phase, c.strength) for c in CRACK_SAMPLES))
             if path not in mats:
                 mats[path] = author_mtlx(stage, path, layers, TEXTURE_ROOT, STREAM, shading, wear, normals, pools)
-            write_st(prim, layers[0].tex, tile_uv(xy[prim.GetPath()], d.heading), look.offsets[0])
+            uv, interpolation = unfolded_xy(prim, points[prim.GetPath()])
+            write_st(prim, layers[0].tex, tile_uv(uv, d.heading), look.offsets[0], interpolation)
             write_tint(prim, look.tint, _grime(prim))
         UsdShade.MaterialBindingAPI.Apply(prim).Bind(mats[path])
         set_label(prim, label_for(d.zone, s))
@@ -396,18 +492,27 @@ def dress_ring_ground(prim: Usd.Prim, look, zone: str, surface: str) -> str:
 
 def look_problems(stage: Usd.Stage) -> list[str]:
     """Every ground and dressing mesh has its surface's material bound (one of its textures, with
-    st, if it has any), one label, and a collider (none on road markings)."""
-    from .yard_textures import SURFACE_MATERIALS
+    st, if it has any, not stretched down the sides of its edges), one label, and a collider (none
+    on road markings)."""
+    from .yard_textures import SURFACE_MATERIALS, TEXTURE_SETS
+    xfc = UsdGeom.XformCache()
     problems = []
     for d in dressed(stage):
         prim, path, s = d.prim, d.prim.GetPath(), d.surface
         mat, _ = UsdShade.MaterialBindingAPI(prim).ComputeBoundMaterial()
-        textured = {Sdf.Path(mtlx_material_path(v, w)) for v in SURFACE_MATERIALS.get(s, ())
+        textured = {Sdf.Path(mtlx_material_path(v, w)): TEXTURE_SETS[v.sets[0]].tile for v in SURFACE_MATERIALS.get(s, ())
                     for w in ((False, True) if s in WORN_SURFACES else (False,))}
         if not mat or mat.GetPath() not in (textured or {Sdf.Path(f"{LOOKS}/{material_name(s)}")}):
             problems.append(f"{path}: bound to {mat.GetPath() if mat else None}, surface {s}")
         elif textured and not UsdGeom.PrimvarsAPI(prim).GetPrimvar("st"):
             problems.append(f"{path}: textured but has no st")
+        elif textured:
+            st = UsdGeom.PrimvarsAPI(prim).GetPrimvar("st")
+            uv = np.asarray(st.Get(), dtype=np.float64).reshape(-1, 2) * textured[mat.GetPath()]
+            if st.GetInterpolation() != UsdGeom.Tokens.faceVarying:
+                uv = uv[np.asarray(UsdGeom.Mesh(prim).GetFaceVertexIndicesAttr().Get(), dtype=np.int64)]
+            if n := stretched_sides(prim, world_points(prim, xfc), uv):
+                problems.append(f"{path}: texture stretched down {n} sides of its edges")
         want = [label_for(d.zone, s)]
         if get_label(prim) != want:
             problems.append(f"{path}: label {get_label(prim)}, expected {want}")
