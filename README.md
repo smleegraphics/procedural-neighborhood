@@ -1,6 +1,11 @@
 # Neighborhood Generator
 
-I built this to generate suburban neighborhoods in the style of Bryn Mawr, Pennsylvania, from a few settings and a seed. It runs in Houdini 20.5 as a chain of HDAs and writes each neighborhood as layered USD that opens in NVIDIA Isaac Sim 6.0: streets, lots, houses, yards, trees, parked and moving cars, people walking, and 3 security cameras on every home.
+I built a generator that turns a seed and a few settings into a whole suburban neighborhood: streets, houses, yards, trees, cars, people and security cameras, written as layered USD that opens in NVIDIA Isaac Sim, ready to produce labelled camera data. Robots and camera AI need many varied, realistic scenes to train and test on; every new seed is another one. It runs in Houdini 20.5 as a chain of HDAs, in the UI or headless, and the look is my hometown, Bryn Mawr, Pennsylvania.
+
+- **20.0 GB → 3.9 GB of Isaac GPU memory.** A tint on every tree stopped the renderer sharing the tree models; four shared looks per model fixed it.
+- **Same seed, same files.** Two runs write byte-identical USD, and a test checks it. The Houdini UI and the headless command share one writer.
+- **85 settings, 12 presets.** 8 of the settings change a running Isaac scene live, without Houdini.
+- **Ground truth built in.** Labels on nearly every object, colliders, and 3 cameras per home with real sensor presets. Isaac gives RGB, semantic classes, depth and boxes.
 
 - Website (the quickest way to see it): https://smleegraphics.github.io/procedural-neighborhood/
 - Code: https://github.com/smleegraphics/procedural-neighborhood
@@ -68,7 +73,7 @@ There are 85 settings in `python/neighborhood/params.py`, each with a range and 
 
 The 12 presets in `presets/` are saved settings with a short description, and sometimes a seed and road network. In Houdini, pick one on NBHD Streets under **Preset** and press **Apply Preset**.
 
-8 of the settings are live: the time, date, clouds and night lights, plus the camera sensor, field of view and height. Changing one rewrites only the environment or security-camera layer, so a running Isaac scene updates in seconds without Houdini (`python/neighborhood/live.py`; `tests/test_live.py` exports twice to check each one). Every other setting changes the layout, so you generate again.
+8 of the settings are live: the time, date, clouds and night lights, plus the camera sensor, field of view and height. Changing one rewrites only the environment or security-camera layer, so a running Isaac scene updates without Houdini or a new export (`python/neighborhood/live.py`; `tests/test_live.py` exports twice to check each one). Every other setting changes the layout, so you generate again.
 
 Each HDA makes its decisions in plain Python (`python/neighborhood/`), which I can test without Houdini, and uses Houdini nodes for the geometry. The website walks through the stages one at a time. For more depth:
 
@@ -99,6 +104,10 @@ PYTHONPATH=python .venv/bin/python -m scene_agent rehearse --config agent/topolo
 ```
 
 Example prompts: "Pick a house with a backyard camera and tell me about its cameras.", "Switch to dusk.", "Give the cameras a wider lens.", "Make me a denser postwar cul-de-sac neighborhood at dusk." On the Mac I test it against a fake Isaac that runs the extension's own channel code (`tests/test_scene_agent.py`), and the live changes ran in Isaac Sim during the Dec 8 GPU session.
+
+## How I built it
+
+I designed the system, set the look and made the calls, and Claude Code agents did much of the building. One session acted as coordinator: it kept the plan and a board of work streams, and handed each piece to an agent working in its own git worktree and branch, so several could work at once without stepping on each other. A Houdini MCP let the agents drive a live Houdini session: build nodes, cook them and look at the viewport. Isaac Sim doesn't run on my Mac, so I rented an NVIDIA L4 on Brev for the Isaac checks and tried each feature there before building it for real. The guard rails were tests: plain-Python plan checks, USD checks on every export, Houdini end-to-end tests, and a 300-plan sweep before any change to streets or lots merges. Changes came in as pull requests, and nothing merged without my okay.
 
 ## Tests
 

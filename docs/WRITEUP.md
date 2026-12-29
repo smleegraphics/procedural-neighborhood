@@ -75,8 +75,8 @@ Streets → Lots → House Placement → Houses → Yard Layout → Trees → Ca
 **Decide as data, then build.** Each stage's decisions are plain Python (`python/neighborhood/`, ~21,600 lines):
 shapes, lines and numbers, unit-tested and deterministic, with no Houdini dependency. Houdini turns the data into
 geometry inside each HDA and gives the live viewport and parameter interfaces. The USD Export HDA (Solaris) writes the
-stage. The same `export.write` runs behind the Write USD button and the headless command, and a test checks they produce
-byte-identical files.
+stage. The same `export.write` runs behind the Write USD button and the headless command; hashing a scene written each way
+gave byte-identical files (checked by hand, `docs/HURDLES.md`), and a test checks that two headless runs do.
 
 **Layered USD, one file per concern.** `scene.usda` (Z-up, metres, 60 tcps, `defaultPrim = /World`) sublayers
 `layout`, `homes`, `dressing`, `vegetation`, `traffic`, `pedestrians`, `security`, `surroundings` (binary `.usdc`)

@@ -11,6 +11,9 @@ settings, the plan is rebuilt from them (~40 s for seed 7) and checked against t
 Data files are .js (`window.SITE_* = {...}`), not .json, because browsers block fetch() from
 file:// and the site must open by double-click.
 
+Last, scripts/site/prerender.py writes the JS-rendered sections (hurdles, assets, what's next) and
+the hero still into index.html, so the page has real content with JS off.
+
 Images: every render is a shot in site/shots.json (id, what it must show, scene, time, view,
 resolution). The site shows Isaac Sim captures only: a shot's `isaac` image (under --captures,
 or `pr-media:<path>`), else <captures>/<id>.png; a clip's `video` (a video file or a folder of PNG frames; optional `end` in seconds trims it), else the one <id>.mp4 anywhere under --captures. A
@@ -28,6 +31,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import prerender  # noqa: E402  (scripts/site/prerender.py)
 
 REPO = Path(__file__).resolve().parents[2]
 SITE = REPO / "site"
@@ -63,11 +69,11 @@ def _source_file(src: str, tmp: Path) -> Path | None:
 
 
 def all_shots(presets: list[dict]) -> list[dict]:
-    """The manifest's shots plus one per preset (preset_<name>), with defaults filled in."""
+    """The manifest's shots plus one per shown preset (preset_<name>), with defaults filled in."""
     m = json.loads(SHOTS.read_text())
     d, ps = m["defaults"], m["preset_shot"]
     shots = [dict(s) for s in m["shots"]]
-    for p in presets:
+    for p in (p for p in presets if not p.get("omit")):
         shots.append({"id": f"preset_{p['key']}", "slot": "presets", "shows": ps["shows"],
                       "scene": f"{p['key']} (seed {p['seed']})", "time": "the preset's own",
                       "view": ps["view"], **({"render": ps["render"].format(key=p["key"]), "credit": ps.get("credit")}
@@ -352,7 +358,8 @@ def map_data(plan, manifest: dict, source: dict) -> dict:
 
 
 def build_presets() -> list[dict]:
-    """Every preset's settings and description, with its image if one was copied."""
+    """Every preset's settings and description, with its image if one was copied. Presets named in
+    shots.json's preset_shot.omit are kept but marked `omit`: counted on the page, not shown in its grid."""
     folder = next((d for d in PRESET_JSON_DIRS if d.is_dir()), None)
     if folder is None:
         print("missing presets folder", file=sys.stderr)
@@ -360,12 +367,10 @@ def build_presets() -> list[dict]:
     out = []
     omit = set(json.loads(SHOTS.read_text())["preset_shot"].get("omit", []))
     for f in sorted(folder.glob("*.json")):
-        if f.stem in omit:
-            continue
         p = json.loads(f.read_text())
         out.append({"key": f.stem, "title": f.stem.replace("_", " ").capitalize(), "description": p.get("description", ""),
                     "seed": p.get("seed"), "road_network": p.get("road_network"), "settings": p.get("settings", {}),
-                    "shot": f"preset_{f.stem}"})
+                    "shot": f"preset_{f.stem}", **({"omit": True} if f.stem in omit else {})})
     return out
 
 
@@ -399,12 +404,12 @@ def main() -> None:
         files = [f for f in SITE.rglob("*") if f.is_file() and f.name != "shots.json"]
         vids = sum(f.stat().st_size for f in files if f.suffix == ".mp4")
         print(f"page weight {sum(f.stat().st_size for f in files) / 1e6:.1f} MB (video {vids / 1e6:.1f} MB)")
-    if a.images_only:
-        return
-    _write_js("presets.js", "SITE_PRESETS", presets)
-    _write_js("hurdles.js", "SITE_HURDLES", build_hurdles())
-    if a.export:
-        _write_js("map.js", "SITE_MAP", build_map(a.export))
+    if not a.images_only:
+        _write_js("presets.js", "SITE_PRESETS", presets)
+        _write_js("hurdles.js", "SITE_HURDLES", build_hurdles())
+        if a.export:
+            _write_js("map.js", "SITE_MAP", build_map(a.export))
+    prerender.main()   # the JS-rendered sections and the hero still, written into index.html for a page without JS
 
 
 if __name__ == "__main__":

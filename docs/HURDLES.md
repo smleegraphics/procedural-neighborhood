@@ -30,7 +30,7 @@ Every problem I hit, in order, with what I measured and how I fixed it.
 
 ---
 
-### Dec 4, 2026 (Day 1)
+### Dec 4, 2026
 
 #### Houdini launcher crashed on start
 - **Problem:** the Houdini Launcher crashed immediately; the log showed the Qt SVG library failing to load (permission denied).

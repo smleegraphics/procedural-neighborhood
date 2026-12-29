@@ -65,7 +65,8 @@
 
   // Presets gallery. Data: data/presets.js (presets/*.json via scripts/site/build_site_data.py).
   const grid = document.getElementById("preset-grid");
-  const presets = window.SITE_PRESETS || [];
+  const allPresets = window.SITE_PRESETS || [];
+  const presets = allPresets.filter((p) => !p.omit);   // the grid shows a subset; the count says how many exist
   presets.forEach((p) => {
     // First clause as a sentence, without parenthetical asides.
     const lead = p.description.replace(/\s*\([^)]*\)/g, "").split(/(?<=[.:])\s/)[0].replace(/:$/, ".");
@@ -75,7 +76,9 @@
     grid.append(fig);
   });
   const pc = document.getElementById("preset-count");
-  if (pc) pc.textContent = presets.length;
+  if (pc) pc.textContent = allPresets.length;
+  const ps = document.getElementById("preset-shown");
+  if (ps) ps.textContent = presets.length < allPresets.length ? ` Here are ${presets.length} of them.` : "";
 
   // Scene agent: one Isaac Sim clip per demo prompt of the agent changing the running scene, captioned
   // with the prompt, the tool call it made and what to notice (from the clip's own record when filmed).
