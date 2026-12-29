@@ -276,6 +276,50 @@ def test_pick_is_deterministic_and_one_model_per_lot_and_kind():
     assert len({p.model.name for p in got}) == 1
 
 
+def test_part_sets_join_the_kinds_cut_from_one_download():
+    assert pm.PART_SETS["umbrella_pole"] == pm.PART_SETS["umbrella_canopy"] == ("umbrella_canopy", "umbrella_pole")
+    assert "chair" not in pm.PART_SETS and "mailbox" not in pm.PART_SETS     # whole models pick on their own
+    s = pm.SOURCE["sf_patio_umbrella_pole"]
+    with pytest.raises(ValueError):                  # one kind can't be a part of two different props
+        pm._part_sets((s, pm.Source("x", ("umbrella_pole", "grill"), "sketchfab", "other", "", "", "", "", part="pole")))
+
+
+@needs_lib
+def test_umbrella_pole_and_canopy_come_from_one_download():
+    """WRITEUP §6: the pole and canopy were drawn separately (seed 7: lot 82 a patio pole under a
+    market canopy, lot 78 the reverse)."""
+    pairs = [(pm.pick(seed, lot, "umbrella_pole", LIB), pm.pick(seed, lot, "umbrella_canopy", LIB))
+             for seed in (7, 8) for lot in range(100)]
+    assert all(pm.SOURCE[p.name].ref == pm.SOURCE[c.name].ref for p, c in pairs)
+    assert pm.pick(7, 82, "umbrella_pole", LIB).name.replace("pole", "") == \
+        pm.pick(7, 82, "umbrella_canopy", LIB).name.replace("canopy", "")
+    assert len({pm.SOURCE[p.name].ref for p, _ in pairs}) == 2                # both umbrellas appear
+
+
+@needs_lib
+def test_a_part_without_the_rest_of_its_set_is_not_in_the_library():
+    """A download whose canopy isn't built gives no pole either: pick never has half a set."""
+    lib = tuple(m for m in LIB if m.name != "sf_market_umbrella_canopy")
+    assert not pm._whole_set(next(m for m in LIB if m.name == "sf_market_umbrella_pole"), lib)
+    assert all(pm._whole_set(m, LIB) for m in LIB)
+
+
+@needs_lib
+@pytest.mark.parametrize("model", LIB, ids=lambda m: m.name)
+def test_library_bounds_contain_the_mesh(model):
+    """library.json's bounds (and its footprint below HEAD_HEIGHT) hold every point of the built
+    mesh, to float32 resolution: fits, clearances and framing read them, never the mesh."""
+    stage = Usd.Stage.Open(str(LIB_DIR / model.name / "geom.usdc"))
+    pts = np.concatenate([np.array(UsdGeom.Mesh(p).GetPointsAttr().Get(), np.float64)
+                          for p in stage.Traverse() if p.IsA(UsdGeom.Mesh)])
+    tol = 1e-6                                       # metres: float32 resolution at prop sizes
+    lo, hi = np.array(model.bounds_min), np.array(model.bounds_max)
+    assert (pts >= lo - tol).all() and (pts <= hi + tol).all(), (pts.min(0) - lo, hi - pts.max(0))
+    assert np.allclose(pts.min(0), lo, atol=1e-4) and np.allclose(pts.max(0), hi, atol=1e-4)   # and no looser
+    low = pts[pts[:, 2] <= pm.HEAD_HEIGHT][:, :2]
+    assert (low >= np.array(model.ground_min) - tol).all() and (low <= np.array(model.ground_max) + tol).all()
+
+
 @needs_lib
 def test_placed_carries_heading_fit_and_finish():
     p = Prop("Table", "table", (2.0, 3.0), (0.0, 1.0), "furniture_teak")
@@ -344,3 +388,11 @@ def test_scene_json_reports_a_modelled_props_own_height_not_its_box():
         k = PROPS[p.kind]
         assert bare[p.name]["height_m"] == pytest.approx(k.base + k.size[2]) and "model" not in bare[p.name]
     assert PROPS["umbrella_canopy"].base > 0
+
+
+def test_bounds_round_outward_but_keep_exact_sizes():
+    from neighborhood.prop_usd import _round_out
+    assert _round_out(np.array([-0.32091, 0.0]), np.floor) == (-0.321, 0.0)
+    assert _round_out(np.array([0.32091, 2.67831]), np.ceil) == (0.321, 2.6784)
+    assert _round_out(np.float32([0.14, 0.475]).astype(np.float64), np.ceil) == (0.14, 0.475)   # float32 noise
+    assert _round_out(np.float32([-0.14]).astype(np.float64), np.floor) == (-0.14,)

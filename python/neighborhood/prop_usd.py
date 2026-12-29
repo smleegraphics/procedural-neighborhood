@@ -12,6 +12,10 @@ from pxr import Gf, Sdf, Usd, UsdGeom, UsdPhysics, UsdShade, Vt
 from .prop_models import (FINISH, FINISH_GREY, FINISH_RGB, HEAD_HEIGHT, ROOT_PRIM, Model, Placed)
 from .usd_looks import LABEL_ATTR, LABEL_SCHEMA
 
+BOUNDS_DP = 4             # decimals library.json keeps of a bound (0.1 mm); rounded outward, so it holds the mesh
+NOISE_DP = 7              # decimals (0.1 µm, below float32 resolution at prop sizes) a bound is snapped to first,
+                          # so float noise on an exact size (a kit piece's 0.14 m) doesn't round it out a step
+
 
 @dataclass
 class MeshData:
@@ -129,7 +133,7 @@ def write_model(model_dir: Path, name: str, meshes: list[MeshData], mats: dict[s
     """<model_dir>/<name>.usda (interface: /Prop, Looks, Collider; payload) and geom.usdc (meshes).
     `textures`: the texture files it uses, relative to assets/props. Returns its library row."""
     meshes = [m for m in meshes if len(m.tris)]
-    pts = np.concatenate([m.points for m in meshes])
+    pts = np.concatenate([m.points.astype(np.float32) for m in meshes]).astype(np.float64)   # as geom.usdc stores them
     lo, hi = pts.min(0), pts.max(0)
     low = pts[pts[:, 2] <= HEAD_HEIGHT]
     glo, ghi = (low.min(0), low.max(0)) if len(low) else (lo, hi)
@@ -177,9 +181,16 @@ def write_model(model_dir: Path, name: str, meshes: list[MeshData], mats: dict[s
     iface.Save()
 
     files = (f"{name}/{name}.usda", f"{name}/geom.usdc") + tuple(sorted(textures))
-    r = lambda v: tuple(round(float(x), 4) for x in v)
     return Model(name, tuple(kinds), f"{name}/{name}.usda", files, int(sum(len(m.tris) for m in meshes)),
-                 r(lo), r(hi), r(glo[:2]), r(ghi[:2]), fit)
+                 _round_out(lo, np.floor), _round_out(hi, np.ceil),
+                 _round_out(glo[:2], np.floor), _round_out(ghi[:2], np.ceil), fit)
+
+
+def _round_out(v: np.ndarray, way) -> tuple[float, ...]:
+    """A bound to BOUNDS_DP decimals, rounded away from the mesh (`np.floor` for a min, `np.ceil`
+    for a max), so the library's box always contains it."""
+    q = 10 ** BOUNDS_DP
+    return tuple(round(float(x), BOUNDS_DP) for x in way(np.round(np.asarray(v, np.float64) * q, NOISE_DP - BOUNDS_DP)) / q)
 
 
 def author_props(stage: Usd.Stage, lot_prim: str, props: list[Placed], library: str) -> list[str]:
