@@ -11,17 +11,20 @@ Mounts (from the house's doors, as v0):
 
 Aim: at the centre of the guarded area, pitched up only as far as it takes to keep the area's
 far edge in frame. Mounted MOUNT_OUT off the wall at camera_height (under the eaves on low
-houses). If the lens isn't clear there, the mount is lowered (roof overhangs and lower garage
-or porch roofs come down past the eave line), then turned towards the wall's normal (a camera
-yawed far along its wall sees that wall at the edge of a wide frame): the first of these
-candidates with a clear lens is used, beside the door on one side, then the other, then above it. Orientation follows USD: a camera looks down its -Z axis with +Y up. Lens: the
+houses). If the lens isn't clear there, or too much of the frame is blocked near it, the mount
+is lowered (roof overhangs and lower garage or porch roofs come down past the eave line), then
+turned towards the wall's normal (a camera yawed far along its wall sees that wall at the edge
+of a wide frame): the first of these candidates with a clear lens and a clear near field is
+used, beside the door on one side, then the other, then above it. If none has a clear near
+field, the clear-lens candidate least blocked is kept, and `near_misses` reports it. Orientation follows USD: a camera looks down its -Z axis with +Y up. Lens: the
 `camera_sensor` preset (sensors.py: a real imager and lens); the default is v1's 1/2.8"
 sensor (5.6 × 3.15 mm) with the focal length that gives the `camera_fov` horizontal field.
 
-Measured per camera, with rays against the solids around it (`Obstacles`: house walls, roofs,
-gable ends and porch posts, detached garages, and yard walls, fences and hedges at their
-heights, and yard props (patio umbrella canopy, grill, furniture) as their yards boxes; and
-trees as partly see-through occluders, crowns.py, v2):
+Measured per camera, with rays against the solids around it (`Obstacles`: each house as built,
+details included (posts, railings, gutters, downspouts, chimneys, trim), its facade kit items
+(windows, doors, shutters, coach lights) as one box per kind of part, yard walls, fences and hedges
+at their heights, and yard props (patio umbrella canopy, grill, furniture) as their yards boxes;
+and trees as partly see-through occluders, crowns.py, v2):
 - `clear`: how far the view is free in front of the lens (rays across the whole field of
   view), up to CLEAR_REACH. Below CLEAR_MIN fails: the lens is blocked by an eave, a post, a wall.
 - `coverage`: the share of the guarded area seen. The area is sampled on a GRID; a sample
@@ -30,6 +33,11 @@ trees as partly see-through occluders, crowns.py, v2):
   exp(-σ·L)). Below COVERAGE_MIN is reported (`coverage_misses`, the manifest's `covered`),
   not enforced. `tree_loss`: how much of that coverage the trees take away.
   The clear-lens test leaves trees out: leaves in front of a lens are see-through and move.
+- `near_blocked`: the share of the frame with a solid nearer than NEAR_REACH (one ray per cell
+  of the NEAR_RAYS grid; camera_nearfield.py measures with the same rays). The clear distance says how near the nearest solid is; this says how
+  much of the view it takes: a coach lantern 0.51 m off passed CLEAR_MIN and filled a third of
+  the frame (Dec 8). Over NEAR_BLOCK_MAX a mount is passed over (near_field.py has both limits,
+  shared with the GPU session's depth check). Trees left out, as for the clear lens.
 
 World here is Z-up (x east, y north, z up), as in the USD scene.
 """
@@ -44,8 +52,12 @@ import shapely
 from shapely.geometry import Point, Polygon
 
 from . import house_geometry as hg
+from . import kit_pieces
 from .crowns import Trees
-from .houses import PORCH_DECK, House, front_edge, house_shells, house_walls, wall_boxes, walled
+from .house_details import built_shells
+from .house_facades import kit_items
+from .houses import PORCH_DECK, House, front_edge, house_walls, wall_boxes, walled
+from .near_field import NEAR_BLOCK_MAX, NEAR_REACH
 from .params import LayoutParams
 from .placement import Placement
 from .sensors import DEFAULT as DEFAULT_SENSOR, PINHOLE, in_image, sensor as sensor_preset, unproject
@@ -62,6 +74,10 @@ COVERAGE_MIN = 0.5             # share of the guarded area a camera must see (st
 CLEAR_MIN = 0.5                # metres in front of the lens that must be free
 CLEAR_REACH = 3.0              # metres: how far the clear-lens rays look (the reported distance is capped here)
 CLEAR_RAYS = (9, 7)            # clear-lens rays across the frame, horizontally × vertically
+NEAR_RAYS = (64, 36)           # near-field rays, one per cell of a 64 × 36 grid over the frame (Dec 28: 16 × 9 missed 17 of
+                               # seed 7's 23 cameras over the limit; 64 × 36 is what the analysis measures)
+NEAR_SUBSET = 4                # near_blocked casts every 4th ray each way first (1/16): a lower bound that can end the count
+VIEW_TOL = 1e-6                # metres per metre: in_view keeps a triangle this close to a frame plane (the matrix is rounded to 1e-6)
 GRID = 0.5                     # metres between coverage samples
 SURFACE_TOL = 0.05             # metres: a hit this close to a sample is the surface the sample lies on
 FRAME_MARGIN_DEG = 2.0         # the guarded area's far edge stays this far inside the top of the frame
@@ -97,6 +113,7 @@ class Camera:
     clear: float               # metres free in front of the lens, capped at CLEAR_REACH
     sensor: str = DEFAULT_SENSOR   # sensors.SENSORS key: the imager and lens
     tree_loss: float = 0.0         # share of the guarded area hidden by trees alone (coverage without trees - coverage)
+    near_blocked: float = 0.0      # share of the frame with a solid nearer than NEAR_REACH
 
 
 def fov_deg(focal_length_mm: float, aperture_mm: float) -> float:
@@ -121,7 +138,7 @@ def plan_cameras(placements: list[Placement], houses: list[House], yards: list[Y
     sensor = sensor_preset(params.camera_sensor)
     lens = sensor.focal_length(params.camera_fov)
     half_v = _half_vertical(sensor, lens, params.camera_fov)
-    obstacles = Obstacles(houses, yards)
+    obstacles = Obstacles(houses, yards, params)
     occluders = Trees(trees)
     out = []
     for h in houses:
@@ -138,9 +155,14 @@ def plan_cameras(placements: list[Placement], houses: list[House], yards: list[Y
                 c = Camera(h.lot, name, pos, tgt, matrix, lens, sensor.sensor_mm, guards,
                            round(sum(a.area for a, _ in area), 2), 0.0, 0.0, sensor.key)
                 c = dataclasses.replace(c, clear=round(clear_distance(c, obstacles), 3))
-                cam = cam or c                       # nothing clear: keep the ideal mount, and the check says so
-                if c.clear >= CLEAR_MIN:
-                    cam = c
+                if c.clear < CLEAR_MIN:
+                    cam = cam or c                   # nothing clear: keep the ideal mount, and the check says so
+                    continue
+                best = cam.near_blocked if cam is not None and cam.clear >= CLEAR_MIN else math.inf
+                c = dataclasses.replace(c, near_blocked=round(near_blocked(c, obstacles, give_up_above=max(best, NEAR_BLOCK_MAX)), 4))
+                if cam is None or cam.clear < CLEAR_MIN or c.near_blocked < cam.near_blocked:
+                    cam = c                          # the clear mount least blocked near the lens so far
+                if c.near_blocked <= NEAR_BLOCK_MAX:
                     break
             bare, through = visibility(cam, area, obstacles, occluders)
             out.append(dataclasses.replace(cam, coverage=round(through, 3), tree_loss=round(bare - through, 3)))
@@ -314,20 +336,24 @@ def _beside(door, along, out_dir, walls) -> list[tuple[float, float]]:
 # --- measuring ----------------------------------------------------------------------------
 
 class Obstacles:
-    """Every solid a camera can't see through, as triangles grouped by lot: each house's walls
-    (footprints extruded to their eaves), roofs, gable ends, porch decks and posts, detached
-    garages, the yard's boundaries (walls, fences, hedges) at their heights, and its props
-    (umbrella canopy, grill, furniture: the yards boxes, which the fitted models stay within;
-    prop_models' fitted bounds once that lands). Trees are separate (crowns.Trees): see-through."""
+    """Every solid a camera can't see through, as triangles grouped by lot: each house as built
+    (walls extruded to their eaves, and every shell house_details.built_shells adds over them:
+    roofs, gable ends, porch decks, posts and railings, detached garages, chimneys, gutters,
+    downspouts, trim), each of its facade kit items (house_facades.kit_items: windows, shutters,
+    doors, coach lights) as one box per kind of part (kit_triangles), the yard's boundaries (walls,
+    fences, hedges) at their heights, and its props (umbrella canopy, grill, furniture: the yards
+    boxes, which the fitted models stay within). Trees are separate (crowns.Trees): see-through."""
 
-    def __init__(self, houses: list[House], yards: list[Yard]):
+    def __init__(self, houses: list[House], yards: list[Yard], params: LayoutParams):
         tris: dict[int, list] = {}
         for h in houses:
             t = tris.setdefault(h.lot, [])
             for footprint, height, _, _ in wall_boxes(h):
                 t += _triangles(hg.box(footprint, 0.0, height))
-            for _, _, _, shell in house_shells(h):
+            for _, _, _, shell in built_shells(h, params.storey_height, params.seed):
                 t += _triangles(shell)
+            for item in kit_items(h, params.storey_height):
+                t += kit_triangles(item)
         for y in yards:
             t = tris.setdefault(y.lot, [])
             for s in solids(y):
@@ -407,24 +433,93 @@ def coverage(cam: Camera, area: list[tuple[Polygon, float]], obstacles: Obstacle
     return visibility(cam, area, obstacles, trees)[1]
 
 
-def clear_distance(cam: Camera, obstacles: Obstacles) -> float:
-    """How far the view is free of solids, along rays spread across the frame, up to CLEAR_REACH."""
+def kit_triangles(item) -> list:
+    """A placed facade kit item (house_facades.KitItem) as triangles: one box per kind of part
+    (kit_pieces.part_bounds), turned and placed as Copy to Points places the piece."""
+    z = item.position[2]
+    return [t for b in kit_pieces.part_bounds(item.piece)
+            for t in _triangles(hg.box(kit_pieces.placed_corners(b, item.position, item.facing), z + b.z[0], z + b.z[1]))]
+
+
+def frame_rays(cam: Camera, u: np.ndarray, v: np.ndarray) -> np.ndarray:
+    """Unit world directions through frame points (u, v), each -1..1 from the frame's left/bottom
+    edge to its right/top edge (through the lens model's pixel grid for a fisheye)."""
     m = np.array(cam.matrix).reshape(4, 4)
     right, up, back = m[0, :3], m[1, :3], m[2, :3]
-    u, v = np.meshgrid(np.linspace(-1, 1, CLEAR_RAYS[0]), np.linspace(-1, 1, CLEAR_RAYS[1]))
     s = sensor_preset(cam.sensor)
-    if s.projection != PINHOLE:                                # rays through the lens model's pixel grid
+    if s.projection != PINHOLE:
         w, h = s.resolution_px
-        local = unproject(s, cam.focal_length_mm, np.stack([(u.ravel() + 1) / 2 * w, (1 - v.ravel()) / 2 * h], axis=1))
+        local = unproject(s, cam.focal_length_mm, np.stack([(u + 1) / 2 * w, (1 - v) / 2 * h], axis=1))
         d = local[:, :1] * right + local[:, 1:2] * up + local[:, 2:3] * back
     else:
         tan_h = cam.aperture_mm[0] / 2 / cam.focal_length_mm
         tan_v = cam.aperture_mm[1] / 2 / cam.focal_length_mm
-        d = -back + (u.ravel() * tan_h)[:, None] * right + (v.ravel() * tan_v)[:, None] * up
-    d *= CLEAR_REACH / np.linalg.norm(d, axis=1)[:, None]
+        d = -back + (u * tan_h)[:, None] * right + (v * tan_v)[:, None] * up
+    return d / np.linalg.norm(d, axis=1)[:, None]
+
+
+def clear_distance(cam: Camera, obstacles: Obstacles) -> float:
+    """How far the view is free of solids, along rays spread across the frame (its edges
+    included), up to CLEAR_REACH."""
+    u, v = np.meshgrid(np.linspace(-1, 1, CLEAR_RAYS[0]), np.linspace(-1, 1, CLEAR_RAYS[1]))
+    d = frame_rays(cam, u.ravel(), v.ravel()) * CLEAR_REACH
     o = np.array(cam.position)
-    t = first_hit(o, d, obstacles.near(o - CLEAR_REACH, o + CLEAR_REACH))
+    t = first_hit(o, d, in_view(cam, obstacles.near(o - CLEAR_REACH, o + CLEAR_REACH), CLEAR_REACH))
     return float(min(t.min(), 1.0) * CLEAR_REACH)
+
+
+def near_grid(rays: tuple[int, int] = NEAR_RAYS) -> tuple[np.ndarray, np.ndarray]:
+    """Frame points (u, v) at the centres of a rays[0] × rays[1] grid of equal cells: the
+    near-field measure's rays (each one stands for 1 / (rays[0]·rays[1]) of the frame)."""
+    nu, nv = rays
+    u, v = np.meshgrid((np.arange(nu) + 0.5) / nu * 2 - 1, (np.arange(nv) + 0.5) / nv * 2 - 1)
+    return u.ravel(), v.ravel()
+
+
+def near_blocked(cam: Camera, obstacles: Obstacles, rays: tuple[int, int] = NEAR_RAYS,
+                 give_up_above: float = math.inf) -> float:
+    """Share of the frame where a solid is nearer than NEAR_REACH: one ray through the centre of
+    each cell of a rays[0] × rays[1] grid over the frame. The clear-lens distance is the nearest
+    solid anywhere in view; this is how much of the view it takes (a coach lantern 0.5 m off can
+    pass CLEAR_MIN and still fill a third of the frame).
+
+    give_up_above: the mount search only needs the share when it can still matter. Every
+    NEAR_SUBSET-th ray in each direction is cast first; the blocked ones among them, as a share
+    of all the rays, are a lower bound. If that already exceeds give_up_above, the lower bound is
+    returned (the rest can only add to it), else the exact share. Compared rounded to 4 places, as
+    plan_cameras stores and compares shares, so the search decides as it would on the exact share."""
+    d = frame_rays(cam, *near_grid(rays)) * NEAR_REACH
+    o = np.array(cam.position)
+    tris = in_view(cam, obstacles.near(o - NEAR_REACH, o + NEAR_REACH), NEAR_REACH)
+    first = np.zeros((rays[1], rays[0]), dtype=bool)               # near_grid's order: rows of v, then u
+    first[::NEAR_SUBSET, ::NEAR_SUBSET] = True
+    first = first.ravel()
+    blocked = np.zeros(len(d), dtype=bool)
+    blocked[first] = first_hit(o, d[first], tris) <= 1.0
+    if round(blocked.sum() / len(d), 4) > give_up_above:         # rounded as the search compares
+        return float(blocked.sum() / len(d))
+    blocked[~first] = first_hit(o, d[~first], tris) <= 1.0
+    return float(blocked.mean())
+
+
+def in_view(cam: Camera, tris: np.ndarray, reach: float) -> np.ndarray:
+    """The triangles a ray from the lens within `reach` can hit: drops each one wholly behind the
+    lens, wholly beyond `reach` ahead, or wholly outside one side of the frame (a pinhole's
+    frustum; a fisheye's rays can reach past the side planes, so a fisheye's are all kept).
+    Exact: every ray's points lie inside all of these half-spaces, so no hit is lost."""
+    if not len(tris) or sensor_preset(cam.sensor).projection != PINHOLE:
+        return tris
+    m = np.array(cam.matrix).reshape(4, 4)
+    right, up, fwd = m[0, :3], m[1, :3], -m[2, :3]
+    rel = tris - np.array(cam.position)                             # (T, 3 corners, 3)
+    x, y, z = rel @ right, rel @ up, rel @ fwd
+    tan_h = cam.aperture_mm[0] / 2 / cam.focal_length_mm
+    tan_v = cam.aperture_mm[1] / 2 / cam.focal_length_mm
+    tol = VIEW_TOL * (1 + np.abs(z))
+    out = (z < -tol).all(axis=1) | (z > reach + tol).all(axis=1)    # behind the lens; ahead past reach (depth <= distance)
+    out |= (x > z * tan_h + tol).all(axis=1) | (x < -z * tan_h - tol).all(axis=1)
+    out |= (y > z * tan_v + tol).all(axis=1) | (y < -z * tan_v - tol).all(axis=1)
+    return tris[~out]
 
 
 def first_hit(origin: np.ndarray, dirs: np.ndarray, tris: np.ndarray) -> np.ndarray:
@@ -515,6 +610,16 @@ def coverage_misses(cameras: list[Camera]) -> list[str]:
     frame is a real blind spot, not a broken scene."""
     return [f"lot {c.lot} {c.name}: sees {c.coverage:.0%} of its {'+'.join(c.guards)} (at least {COVERAGE_MIN:.0%})"
             for c in cameras if c.guards and c.coverage < COVERAGE_MIN]
+
+
+def near_misses(cameras: list[Camera]) -> list[str]:
+    """Cameras with more than NEAR_BLOCK_MAX of the frame blocked near the lens: every mount the
+    search tried was. Seen (Dec 14, seeds 7 and 3): Back cameras with a patio umbrella's canopy
+    within NEAR_REACH of the back door, and FrontDoor cameras whose house's own stone walls
+    (the veneer stands proud of the wall) fill the frame's edge at every mount. Reported, not enforced, as coverage is: the least blocked clear mount is
+    still a working camera."""
+    return [f"lot {c.lot} {c.name}: {c.near_blocked:.0%} of the frame blocked within {NEAR_REACH} m "
+            f"(at most {NEAR_BLOCK_MAX:.0%})" for c in cameras if c.near_blocked > NEAR_BLOCK_MAX]
 
 
 def _mid(a, b):
