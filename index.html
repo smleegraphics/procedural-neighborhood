@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neighborhood Generator</title>
+<meta name="description" content="A generator that turns a seed and a few settings into a whole suburban neighborhood, written as layered USD that opens in NVIDIA Isaac Sim, ready to produce labelled camera data.">
+<!-- Link previews: absolute URLs on the live site (gh-pages) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Neighborhood Generator: whole suburbs from a seed, for Isaac Sim">
+<meta property="og:description" content="A generator that turns a seed and a few settings into a whole suburban neighborhood, written as layered USD that opens in NVIDIA Isaac Sim, ready to produce labelled camera data.">
+<meta property="og:url" content="https://smleegraphics.github.io/procedural-neighborhood/">
+<meta property="og:image" content="https://smleegraphics.github.io/procedural-neighborhood/img/shots/hero_main_road.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Render of a generated neighborhood at golden hour: a curving main road lined with houses, lawns and trees.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="menu" aria-label="Sections">
+  <a class="brand" href="#top">Neighborhood Generator</a>
+  <ul>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#pipeline">Pipeline</a></li>
+    <li><a href="#map">Map</a></li>
+    <li><a href="#agent">Scene agent</a></li>
+    <li><a href="#security">Security cameras</a></li>
+    <li><a href="#presets">Presets</a></li>
+    <li><a href="#assets">Assets</a></li>
+    <li><a href="#hurdles-gaps">Hurdles</a></li>
+    <li><a href="#whats-next">What's next</a></li>
+    <li><a href="#run">Run it</a></li>
+    <li><a href="#built">How I built it</a></li>
+  </ul>
+  <a class="gh" href="https://github.com/smleegraphics/procedural-neighborhood">Code on GitHub</a>
+</nav>
+
+<header id="top" class="hero">
+  <figure class="hero-media">
+    <img id="hero-still" src="img/shots/hero_main_road.jpg" alt="Karma render of seed 7 at golden hour: the main road curving away between stone, brick and clapboard houses, with a crosswalk, parked cars, lawns and hydrangeas, and the woods behind.">
+  </figure>
+  <div class="hero-text wrap">
+    <p class="eyebrow">Houdini 20.5 → layered USD → Isaac Sim 6.0</p>
+    <h1>A whole suburb from a seed, ready for simulation.</h1>
+    <p class="lede">I built a generator that turns a seed and a few settings into a whole suburban neighborhood: streets, houses, yards, trees, cars, people and security cameras, written as layered USD that opens in NVIDIA Isaac Sim, ready to produce labelled camera data. Robots and camera AI need many varied, realistic scenes to train and test on; every new seed is another one. The look is my hometown, Bryn Mawr, Pennsylvania: stone colonials, Tudors, curving roads and big old trees.</p>
+    <ul class="facts">
+      <li><b>20.0 GB → 3.9 GB</b>of Isaac GPU memory. A tint on every tree stopped the renderer sharing the tree models; four shared looks per model fixed it.</li>
+      <li><b>Same seed, same files</b>Two runs write byte-identical USD, and a test checks it. The Houdini UI and the headless command share one writer.</li>
+      <li><b>85 settings, 12 presets</b>8 of the settings change a running Isaac scene live, without Houdini.</li>
+      <li><b>Ground truth built in</b>Labels on nearly every object, colliders, and 3 cameras per home with real sensor presets. Isaac gives RGB, semantic classes, depth and 3D boxes.</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lede">The whole thing is one chain of HDAs. Each one makes its decisions in plain Python that I can test without Houdini, then builds the geometry with ordinary Houdini nodes. You can run the chain in the Houdini UI or headless from the command line, and both write the same USD.</p>
+    <ol class="steps">
+      <li><b>Plan</b><span>Plain Python decides where the lines, shapes and numbers go. It's unit-tested and deterministic.</span></li>
+      <li><b>Build</b><span>Houdini nodes inside each HDA turn those decisions into geometry you can watch in the viewport.</span></li>
+      <li><b>Write</b><span>The USD Export HDA writes scene.usda, one layer per concern, and a manifest.json.</span></li>
+      <li><b>Check</b><span>Plain Python opens the result with pxr and checks the axes, units, fps, cameras and lights.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="pipeline" class="band">
+  <div class="wrap">
+    <h2>Pipeline</h2>
+    <p class="lede">There are 11 HDAs in the chain. Each one calls a Python stage that says exactly which settings it reads, so when you change a setting, only the stages that read it run again. Click a stage to see what it does.</p>
+    <div id="chain" class="chain" role="tablist" aria-label="HDA chain"></div>
+    <div id="stage-detail" class="stage-detail" role="tabpanel"></div>
+    <p class="sub">Every stage gets its own settings and its own seed, and builds on whatever the stages before it made.</p>
+  </div>
+</section>
+
+<section id="map">
+  <div class="wrap">
+    <h2>The neighborhood, from above</h2>
+    <p class="lede">Drag to pan, scroll to zoom, and click a lot. The controls on the right are the generator's real settings, and each one changes on its own, starting from seed 7.</p>
+    <div class="mapview">
+      <div class="map-stage">
+        <div class="map-tools" role="toolbar" aria-label="Map layers">
+          <label><input type="checkbox" id="map-trees" checked> Trees</label>
+          <label><input type="checkbox" id="map-allcams"> All <span id="map-allcams-n">270</span> cameras</label>
+          <span class="legend"><i class="sw ok"></i>≥ 50 % of guarded area seen <i class="sw miss"></i>blind spot</span>
+        </div>
+        <svg id="map-svg" role="img" aria-label="Plan of the neighborhood. Click a lot to see its house, yard and cameras."></svg>
+      </div>
+      <aside class="map-side">
+        <div class="parm-pane">
+          <div class="parm-head">Parameters</div>
+          <div id="map-controls" class="parms" aria-label="Plan settings"></div>
+          <div id="map-status" class="map-status" aria-live="polite"></div>
+        </div>
+        <div id="map-stats" class="map-stats"></div>
+        <div id="map-panel" class="map-panel" aria-live="polite">
+          <p class="hint">Click a lot to see its 3 security cameras, with view cones aimed at what each one guards.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="agent" class="band">
+  <div class="wrap">
+    <h2>Scene agent</h2>
+    <p class="lede">You can ask for changes in plain words. One Claude agent drives both the generator and a running Isaac Sim scene, so it picks the settings, then either generates with Houdini or changes the scene live. A live change rewrites one layer and doesn't need Houdini.</p>
+    <div id="clips" class="clips"></div>
+  </div>
+</section>
+
+<section id="security">
+  <div class="wrap">
+    <h2>Security cameras</h2>
+    <p class="lede">Every home has 3 cameras, at the front door, the drive and the back, and in Isaac Sim each one is a sensor. Next to the picture, it can output a class for every pixel, a 3D box around every road user and the distance to every pixel, all lined up frame by frame while the cars and people move.</p>
+    <div class="sensor">
+      <div id="sensor-panel"></div>
+    </div>
+    <div id="secams" class="clips secams"></div>
+  </div>
+</section>
+
+<section id="presets" class="band">
+  <div class="wrap">
+    <h2>Presets</h2>
+    <p class="lede"><span id="preset-count">12</span> presets. Each one is a saved seed and a set of settings, and you can generate one with <code>generate --preset NAME</code>.<span id="preset-shown"> Here are 9 of them.</span></p>
+    <div id="preset-grid" class="grid"></div>
+  </div>
+</section>
+
+<section id="assets">
+  <div class="wrap">
+    <h2>Assets</h2>
+    <p class="lede">What the generator picks from. The counts come from the asset libraries and the code; each card says where the models came from.</p>
+    <div id="asset-grid" class="assets"><!-- prerendered: scripts/site/prerender.py -->
+<article class="asset" data-id="houses">
+        <figure><div class="shot"><img src="img/assets/houses.jpg" alt="The four house styles, labeled: a stone colonial with a dormer, shutters and a garage, a Tudor revival with a garage, a clapboard colonial with a porch and garage, and a stone ranch with a garage." loading="lazy"></div></figure>
+        <div><h4>Houses</h4><p>4 styles: stone colonial, Tudor revival, clapboard colonial and stone ranch. Each house is built from a kit of windows, shutters, doors, dormers, porches and garages.</p><p class="asset-src">Built procedurally in Houdini, including the window, door and shutter kit. Wall, roof and siding textures: Poly Haven and ambientCG (CC0).</p></div></article><article class="asset" data-id="trees">
+        <figure><div class="shot"><img src="img/assets/trees.jpg" alt="All 12 tree models, labeled: Azalea 1 to 3, Oak 1 to 6 and Spruce 1 to 3." loading="lazy"></div></figure>
+        <div><h4>Trees</h4><p>3 species (oak, spruce and azalea) in 12 variants.</p><p class="asset-src">Grown in Houdini with the SideFX Labs tree tools. Leaf, needle and bark maps: Poly Haven (CC0).</p></div></article><article class="asset" data-id="plants">
+        <figure><div class="shot"><img src="img/assets/plants.jpg" alt="One of each of the 15 garden plant kinds: shrubs, perennials, flowers, lilacs and ferns." loading="lazy"></div></figure>
+        <div><h4>Plants</h4><p>28 variants of 15 kinds (one of each kind shown) for the beds, back corners and window boxes: shrubs, perennials, flowers, lilacs and ferns.</p><p class="asset-src">8 from Sketchfab (CC BY 4.0) and 7 from Poly Haven (CC0), cut down and color-matched for the scene.</p><details class="sources"><summary>Credits</summary><ul><li><a href="https://sketchfab.com/3d-models/rose-bush-3f97dc47b0fd4b1382f169d2f1d3b309">Rose bush by RosticOstafi</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/hydrangea-d2213888b4974bd8a58a8c82e70a79db">Hydrangea by hui.an.michelle.li</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/stachys-monieri-hummelo-a-0c1f1e1bc488444c8c5931d8c51ffedc">Stachys monieri 'Hummelo'_A by Livin Vision</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/realistic-hd-large-leaved-lupine-518-787816e2961c45849c2d6a4fe13e212a">Realistic HD Large-leaved lupine (5/18) by PlantCatalog</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/japanese-spindle-tree-japanese-euonymus-d51fd5892b304fd19acac6b080525923">Japanese Spindle Tree - Japanese Euonymus by ezda.zvezda</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/lilac-bush-pack-12-vars-lods-game-ready-10312697ec994fc99355cb94f1963a2e">Lilac bush pack (12 vars, LODs, game ready) by LOLIPOP</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/orange-flowers-calendula-59a9c7226ded4090809783702d5da478">Orange flowers - calendula by Maf'j Alvarez</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/margarita-flower-bush-c88faac7729b49e688dbc4d95f182168">Margarita flower bush by Maf'j Alvarez</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li></ul></details></div></article><article class="asset" data-id="props">
+        <figure><div class="shot"><img src="img/assets/props.jpg" alt="The prop models, labeled: a basketball hoop, lamp post, pool gate, tables, chairs, a garden shed, grills, two patio umbrellas, a play set, loungers and mailboxes." loading="lazy"></div></figure>
+        <div><h4>Props</h4><p>20 prop models (each umbrella's canopy and pole shown together): sheds, play sets, grills, loungers, patio umbrellas, tables, chairs and mailboxes, plus a lamp post, a basketball hoop and a pool gate.</p><p class="asset-src">Sketchfab (CC BY 4.0) and Poly Haven (CC0: the chairs and tables). The lamp post, basketball hoop, long dining table and pool gate are built procedurally.</p><details class="sources"><summary>Credits</summary><ul><li><a href="https://sketchfab.com/3d-models/gas-grill-bf4c7bcb6d184667822986614a7c5e97">Gas Grill by wendyanna</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/propane-grill-cef10222f7fa40e183d0ee8e35652ed5">Propane Grill by ghostbusterjeffrey</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/sun-lounger-3d-974e74f55bbd4dc9a85c4a48fc987a18">Sun lounger 3D by rodestrela</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/teak-sun-lounger-a150189e9a92485897ed2dcfc1856c17">teak sun lounger by nonsenseblve</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/home-us-mailbox-132c790ac74c42a0bb1a5fc7e3d43d7e">Home US Mailbox by Glowbox 3D</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/mailbox-lp-52cd14f6b8f54bb6bb26d728c02fd9e2">Mailbox LP by yevheniia</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/white-outdoor-umbrella-d6c9705a4f8e421ea473196ab9910088">White outdoor Umbrella by Ngo.Phuoc.Truong</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/outdoor-umbrella-258d0f6f96274a06b806e6f0ca399a8c">Outdoor umbrella by Khoa Nguyen</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/wooden-garden-shed-9211065317ae4705b4b42bcb336585a4">Wooden Garden Shed by Poligonik</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/backyard-playset-scanned-with-dot3d-claude-d53382042f2f424e83f5e4368866fb96">Backyard playset (scanned with Dot3D + Claude) by DotProduct</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li></ul></details></div></article><article class="asset solo" data-id="cars">
+        <figure><div class="shot"><img src="img/assets/cars.jpg" alt="Six car models in a row on gray ground: red sedan, blue hatchback, white SUV, gray large SUV, silver minivan and yellow pickup." loading="lazy"></div></figure>
+        <div><h4>Cars</h4><p>10 car models in 6 classes, each class sized from a real car's spec sheet, from a compact hatchback to a full-size crew-cab pickup.</p><p class="asset-src">Sketchfab (CC BY 4.0), converted to USD and scaled to each class.</p><details class="sources"><summary>Credits</summary><ul><li><a href="https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5">Generic passenger car pack by comrade1280</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/kiri-10-low-poly-model-7fd6e15785fa4aa9bfd6e31eb7c97ba6">Kiri '10 - Low poly model by DanielZhabotinsky</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/ace-11-low-poly-model-055ff8a21b8d4d279debca089e2fafcd">Ace '11 - Low Poly model by DanielZhabotinsky</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/urban-10-low-poly-model-2866efdfa943484391ef8313768e074d">Urban '10 - Low poly model by DanielZhabotinsky</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li><li><a href="https://sketchfab.com/3d-models/2015-hyundai-tucson-7674a3bd168a451daf73fc0a33d39589">2015 Hyundai Tucson by razor24</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li></ul></details></div></article><article class="asset wide" data-id="people" data-optional="">
+        <figure><div class="shot"><img src="img/assets/people.jpg" alt="The 14 people models walking in a row: women and men in everyday and work clothes, and two children." loading="lazy"></div></figure>
+        <div><h4>People</h4><p>14 people (6 women, 6 men and 2 children), each with a walk and an idle animation.</p><p class="asset-src">Microsoft Rocketbox (MIT license), posed and retargeted for the scene.</p><details class="sources"><summary>Credits</summary><ul><li><a href="https://github.com/microsoft/Microsoft-Rocketbox">Microsoft Rocketbox</a></li></ul></details></div></article>
+<!-- /prerendered --></div>
+  </div>
+</section>
+
+<section id="hurdles-gaps" class="band">
+  <div class="wrap">
+    <h2>The main hurdles</h2>
+    <div id="hurdles" class="hurdles"><!-- prerendered: scripts/site/prerender.py -->
+<article class="hurdle-row"><figure><div class="shot"><img src="img/hurdles/preview.jpg" alt="Seed 7 in Preview mode in the Houdini viewport: road ribbons, house boxes and simple tree stand-ins." loading="lazy"></div><figcaption>Seed 7 in Preview mode: road ribbons, house boxes and tree stand-ins.</figcaption></figure>
+      <div><h4>Making Houdini feel procedural again</h4><p>Early on, every change rebuilt the whole neighborhood, so a new seed took 14–17 seconds, mostly in yards, trees and traffic. Making each step faster wouldn't have fixed that, so I stopped building what you don't need while you're shaping streets and lots. Each heavy node now has a Preview mode with stand-ins that updates in <b>under a second</b> after a seed change, and a Cook Full Build button builds the real thing when you want it.</p></div></article><article class="hurdle-row"><figure><pre class="layer-tree" aria-label="USD layers">scene.usda
+ ├─ layout.usdc
+ ├─ homes.usdc
+ ├─ dressing.usdc
+ ├─ vegetation.usdc
+ ├─ traffic.usdc
+ ├─ pedestrians.usdc
+ ├─ security.usdc
+ ├─ environment.usda
+ └─ surroundings.usdc</pre><figcaption>The layers of one export, stacked by scene.usda.</figcaption></figure>
+      <div><h4>A scene in layers, so parts can be swapped</h4><p>I split the USD by concern instead of writing one big file. Streets, homes, trees, traffic, cameras, the environment etc. each get their own layer, <b>9</b> in all, stacked by one small scene file. So you can drop the surroundings for a robot test, relight without touching the geometry, or swap the car models in one place.</p></div></article><article class="hurdle-row"><figure><div class="shot"><img src="img/shots/clip_dusk.jpg" alt="A street at dusk in the running Isaac Sim scene, after the agent changed the time of day." loading="lazy"></div><figcaption>The agent moved this running Isaac scene to dusk, with no Houdini.</figcaption></figure>
+      <div><h4>Deciding what's tuned in Houdini and what's live in Isaac</h4><p>Some settings change the shape of the world and need Houdini; others only change how it looks, and I think those should update in seconds in a running sim. I made that split explicit: <b>8 of 85</b> settings are live, and each one rewrites only its own layer. The agent reads the same list, so it knows which changes it can make on the spot and which need a rebuild.</p></div></article><article class="hurdle-row"><figure><div class="shot"><img src="img/hurdles/curbs.jpg" alt="The same Isaac intersection before and after the fix: on the left the curbs bulge into the road, on the right they follow the corner." loading="lazy"></div><figcaption>Isaac before (left) and after (right) the export split the curb faces into convex pieces.</figcaption></figure>
+      <div><h4>Karma and Isaac don't see the same file the same way</h4><p>USD is supposed to be portable, but my first Isaac render had a sun about <b>15,000×</b> too bright, because the two renderers read light levels differently. Now the export uses real-world light units (lux for the sun, nits for the sky) and splits faces into convex pieces, and I check every look change in Isaac as well as Karma.</p></div></article><article class="hurdle-row"><figure><div class="shot"><img src="img/hurdles/rules.jpg" alt="Render of a seed 7 crossroads: curved streets, crosswalks, curb ramps, houses and yards." loading="lazy"></div><figcaption>A seed 7 crossroads.</figcaption></figure>
+      <div><h4>Built from how neighborhoods work</h4><p>I tried to base each system on how the real thing works. Street curves and curb ramps come from road-design standards and accessibility rules, and lot sizes, setbacks and tree cover from Lower Merion's zoning code and tree records. The house styles are the ones common around Bryn Mawr, and the cars and cameras take their dimensions and lens numbers from real spec sheets.</p><details class="sources"><summary>Sources</summary><ul><li><span>Street curves</span>Florida Greenbook (FDOT), Residential Street Design, Table 16-3 (minimum centerline radii); curb returns from AASHTO / NACTO ranges</li><li><span>Curb ramps</span>ADA and PennDOT RC-67M (ramp width and landing)</li><li><span>Lots, setbacks and walls</span><a href="https://ecode360.com/LO0641">Lower Merion Code</a></li><li><a href="https://cityrulelookup.com/cities/lower-merion-pa/fences">Lower Merion fence and wall rules</a></li><li><span>Trees</span><a href="https://www.lowermerion.org/government/other-boards-and-commissions/shade-tree-commission">Lower Merion Shade Tree Commission</a></li><li><a href="https://montgomeryconservation.org/wp-content/uploads/2012/11/Tree-Canopy-Report-Montgomery-County.pdf">Montgomery County tree canopy report</a></li><li><a href="https://www.lowermerion.org/departments/building-and-planning-department/long-range-plans-projects/township-wide-planning/comprehensive-plan/open-space-plan/osp-infrastructure">Lower Merion Open Space Plan</a></li><li><span>House styles</span><a href="https://larisabevan.com/blog/stone-colonials-to-tudors-lower-merion-home-styles-explained">Stone colonials to Tudors: Lower Merion home styles</a></li><li><span>Cameras</span><a href="https://assets.hikvision.com/prd/normal/all/doc/sm000058898/DS-2CD2023G2-I_Datasheet_20260105.pdf">Hikvision DS-2CD2023G2-I datasheet</a></li><li><span>Sky</span><a href="https://www.cs.utah.edu/~shirley/papers/sunsky/sunsky.pdf">Preetham, Shirley and Smits, A Practical Analytic Model for Daylight (SIGGRAPH 1999)</a></li><li><span>Street and lot layout</span><a href="https://www.cs.purdue.edu/cgvlab/www/resources/papers/Vanegas-CGF-2010-Modelling_the_Appearance_and_Behaviour_of_Urban_Spaces.pdf">Vanegas et al., Modelling the Appearance and Behaviour of Urban Spaces (CGF 2010)</a></li><li><a href="https://www.sci.utah.edu/~chengu/street_sig08/street_project.htm">Chen et al., Interactive Procedural Street Modeling (SIGGRAPH 2008)</a></li></ul></details></div></article>
+<!-- /prerendered --></div>
+    <p class="sub">The full stories are in <code>docs/HURDLES.md</code>.</p>
+  </div>
+</section>
+
+<section id="whats-next">
+  <div class="wrap">
+    <h2>What's next</h2>
+    <div id="next" class="next"><!-- prerendered: scripts/site/prerender.py -->
+<div><h3>Sensors</h3><ul><li><b>IR night mode.</b> Most real security cameras switch to infrared after dark; an IR light per camera and a near-infrared reflectance per material would make foliage come out bright and asphalt dark.</li><li><b>LiDAR and other sensors.</b> LiDAR, radar and thermal properties on the kit pieces, so a brick wall and a hedge read differently to a LiDAR, plus a dataset export that uses the labels the scene already has.</li></ul></div><div><h3>Look</h3><ul><li><b>Translucent leaves.</b> The leaves don't let light through yet, so a camera under a tree sees the canopy lit only by the sky through the gaps; a thin, translucent leaf material would probably fix that.</li><li><b>Car and people colors that share geometry.</b> Snap each car's and person's color to a few shared looks per model, as the trees do, so Isaac can share their geometry (per-tree tints once took the scene to 20 GB).</li><li><b>More variety.</b> More house styles (Dutch colonials, foursquares, twins etc.), fall color and bare winter trees, and wet roads and fog.</li></ul></div><div><h3>Scale</h3><ul><li><b>Blocks past the map edge.</b> Low-detail blocks from the same generator (streets and box houses), where today there are only roads with simple houses and then forest.</li><li><b>Real places.</b> Bryn Mawr's actual streets from OpenStreetMap and real elevation from USGS through the same steps, so a generated Bryn Mawr can sit next to the real one.</li><li><b>Scaling out.</b> Thousands of seeds in batch with PDG or a cloud queue, and scenes assembled from pre-built assets in plain Python for teams without a Houdini license.</li><li><b>One vegetation-density knob.</b> One knob that thins or thickens trees, shrubs and beds together, instead of today's 2 tree settings, so "a leafier street" is a single change.</li></ul></div>
+<!-- /prerendered --></div>
+  </div>
+</section>
+
+<section id="run" class="band">
+  <div class="wrap">
+    <h2>Run it</h2>
+    <div class="cols2">
+      <div>
+        <h3>Generate</h3>
+<pre class="cmd"><code>./scripts/setup.sh
+HYTHON=/Applications/Houdini/Houdini20.5.684/Frameworks/Houdini.framework/Versions/Current/Resources/bin/hython
+$HYTHON -m neighborhood_houdini generate --seed 7 -o out/seed7
+$HYTHON -m neighborhood_houdini generate --preset postwar_culdesacs_dusk -o out/dusk
+$HYTHON -m neighborhood_houdini generate --set home_density=1.3 -o out/dense</code></pre>
+        <p class="sub">Or open <code>houdini/neighborhood.hiplc</code>, change settings on any NBHD node and press <b>Write USD</b>. You get the same files.</p>
+        <h3>Check and talk to it</h3>
+<pre class="cmd"><code>PYTHONPATH=python .venv/bin/python -m neighborhood.usd_checks out/seed7
+PYTHONPATH=python .venv/bin/python -m scene_agent chat \
+    --config agent/topologies/mac_remote_isaac.toml --scene seed7</code></pre>
+        <p class="sub">Needs Isaac Sim on a GPU machine and an Anthropic API key (see the README).</p>
+      </div>
+      <div>
+        <h3>What you get</h3>
+<pre><code>out/seed7/
+  scene.usda          Z-up, meters, 60 fps, /World
+  layout.usdc         roads, curbs, sidewalks
+  homes.usdc          houses
+  dressing.usdc       yards, walls, fences, props
+  vegetation.usdc     trees, each labeled, sharing a few models
+  traffic.usdc        parked and driving cars
+  pedestrians.usdc    people
+  security.usdc       3 cameras per home
+  environment.usda    sun, sky, night lights
+  surroundings.usdc   past the map edge
+  manifest.json       settings, seed, every lot</code></pre>
+        <h3>Repo</h3>
+        <p class="sub"><a href="https://github.com/smleegraphics/procedural-neighborhood">github.com/smleegraphics/procedural-neighborhood</a></p>
+<pre><code>python/neighborhood/          plan logic, USD authoring, checks
+python/neighborhood_houdini/  HDA glue, headless generate
+houdini/otls/                 the NBHD HDAs
+presets/                      saved settings
+tests/                        pytest, incl. Houdini end-to-end
+docs/                         PLAN, RESEARCH, HURDLES</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="built">
+  <div class="wrap">
+    <h2>How I built it</h2>
+    <p class="lede">I designed the system, set the look and made the calls, and Claude Code agents did much of the building. One session acted as coordinator: it kept the plan and a board of work streams, and handed each piece to an agent working in its own git worktree and branch, so several could work at once without stepping on each other. A Houdini MCP let the agents drive a live Houdini session: build nodes, cook them and look at the viewport. Isaac Sim doesn't run on my Mac, so I rented an NVIDIA L4 on Brev for the Isaac checks and tried each feature there before building it for real. The guard rails were tests: plain-Python plan checks, USD checks on every export, Houdini end-to-end tests, and a 300-plan sweep before any change to streets or lots merges. Changes came in as pull requests, and nothing merged without my okay.</p>
+  </div>
+</section>
+
+</main>
+<footer class="wrap"><p>Neighborhood Generator · Houdini 20.5 · USD · Isaac Sim 6.0</p></footer>
+
+<script src="data/content.js"></script>
+<script src="data/shots.js"></script>
+<script src="plan.js"></script>
+<script src="data/presets.js"></script>
+<script src="data/map.js"></script>
+<script src="data/map_index.js"></script>
+<script src="site.js"></script>
+<script src="map.js"></script>
+<script src="explore.js"></script>
+<script src="data/hurdles.js"></script>
+<script src="sections.js"></script>
+<script src="lightbox.js"></script>
+</body>
+</html>
