@@ -10,7 +10,11 @@ I built a generator that turns a seed and a few settings into a whole suburban n
 - Website (the quickest way to see it): https://smleegraphics.github.io/procedural-neighborhood/
 - Code: https://github.com/smleegraphics/procedural-neighborhood
 
-![A 15-second overview of the generator](docs/media/overview.gif)
+![Karma render of seed 7 at golden hour: the main road curving away between stone, brick and clapboard houses, with a crosswalk, parked cars, lawns and hydrangeas, and the woods behind.](site/img/shots/hero_main_road.jpg)
+
+![Karma render of a white clapboard house with a front porch at dusk: lit windows and coach lights, hydrangeas and a picket fence.](docs/media/porch_house_dusk.jpg)
+
+Both are Karma renders of seed 7 with fewer trees, so the streets show.
 
 The full overview video is [`docs/media/overview.mp4`](docs/media/overview.mp4) (98 s, no sound).
 

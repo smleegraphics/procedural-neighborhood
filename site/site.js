@@ -53,25 +53,11 @@
     document.querySelector(`.menu a[href="#${sectionId}"]`)?.parentElement.setAttribute("hidden", "");
   }
 
-  // Hero: the recording if it loads, otherwise the hero shot.
+  // Hero: the hero shot (site/shots.json).
   const heroStill = document.getElementById("hero-still");
   const heroShot = heroStill && shot("hero", heroStill.alt, "hero-still");
   if (heroStill) heroStill.replaceWith(heroShot || "");
   if (heroShot && SHOTS.hero?.credit) heroShot.append(el("span", { class: "shot-tag credit-tag", text: SHOTS.hero.credit }));   // a render other than Isaac says so
-  // Started here, not by an autoplay attribute: without JS, or with reduced motion asked for, the still stays and the
-  // clip is never downloaded.
-  const video = document.getElementById("hero-video");
-  if (video) {
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    video.addEventListener("loadeddata", () => { if (!calm.matches) video.parentElement.classList.add("has-video"); });
-    const apply = () => {
-      if (calm.matches) { video.pause(); video.parentElement.classList.remove("has-video"); return; }
-      video.preload = "auto";
-      video.play().catch(() => {});      // muted + playsinline: allowed without a gesture; if refused, the still stays
-    };
-    apply();
-    calm.addEventListener("change", apply);
-  }
 
   // Presets gallery. Data: data/presets.js (presets/*.json via scripts/site/build_site_data.py).
   const grid = document.getElementById("preset-grid");

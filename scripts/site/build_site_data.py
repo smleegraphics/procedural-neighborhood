@@ -15,7 +15,7 @@ Last, scripts/site/prerender.py writes the JS-rendered sections (hurdles, assets
 the hero still into index.html, so the page has real content with JS off.
 
 Images: every render is a shot in site/shots.json (id, what it must show, scene, time, view,
-resolution). The site shows Isaac Sim captures only: a shot's `isaac` image (under --captures,
+resolution). The site shows Isaac Sim captures, except a shot with a `render` (Karma, credited): a shot's `isaac` image (under --captures,
 or `pr-media:<path>`), else <captures>/<id>.png; a clip's `video` (a video file or a folder of PNG frames; optional `end` in seconds trims it), else the one <id>.mp4 anywhere under --captures. A
 shot with no capture is "missing" and the page hides it (open the page with ?draft to see what
 each missing shot will be). Images become img/shots/<id>.jpg (≤1600 px, macOS `sips`). --cameras writes each free-view shot's camera to a USD layer (/SiteShots/<id>) for the
@@ -39,7 +39,7 @@ REPO = Path(__file__).resolve().parents[2]
 SITE = REPO / "site"
 WT = REPO.parent  # the worktrees folder, where other branches' out/ folders live
 
-# Every render on the site is a shot in site/shots.json, and only Isaac Sim captures ship.
+# Every render on the site is a shot in site/shots.json, as Isaac Sim captures or credited Karma renders.
 SHOTS = SITE / "shots.json"
 CAPTURES = WT / "isaac-captures"  # Isaac session output; shots name files under it
 # Preset settings files: this checkout's presets/ once the presets PR is merged, else the presets worktree.
