@@ -1,5 +1,5 @@
 {
-  "_about": "Every render and clip the site shows. The site shows Isaac Sim captures only, never Karma. build_site_data.py takes a shot's `isaac` image (a path under the captures folder, or `pr-media:<path>`), else <captures>/<id>.png|.jpg; a clip's video is its `video` path under the captures folder, else <captures>/<id>.mp4. A shot with no Isaac capture is `missing`: the page hides it, or shows what it will be when opened with ?draft. Views: `camera` = a prim in the scene; `eye`/`target` = world meters (Z up) for a free camera, written as /SiteShots/<id> by build_site_data.py --cameras. Agent clips (slot `live control`) are captioned with the prompt and tool call, so the video needs only the viewport; security clips (slot `security`) carry a `caption`. Agent clips are captioned with the prompt and tool call read from <clip>.json beside the footage ({prompt, tool, args}), never from this file: `prompt`/`tool` here are the plan, shown only as ?draft placeholders.",
+  "_about": "Every render and clip the site shows. The site shows Isaac Sim captures, except shots with a `render` (Karma, credited on the page), such as the hero. build_site_data.py takes a shot's `isaac` image (a path under the captures folder, or `pr-media:<path>`), else <captures>/<id>.png|.jpg; a clip's video is its `video` path under the captures folder, else <captures>/<id>.mp4. A shot with no Isaac capture is `missing`: the page hides it, or shows what it will be when opened with ?draft. Views: `camera` = a prim in the scene; `eye`/`target` = world meters (Z up) for a free camera, written as /SiteShots/<id> by build_site_data.py --cameras. Agent clips (slot `live control`) are captioned with the prompt and tool call, so the video needs only the viewport; security clips (slot `security`) carry a `caption`. Agent clips are captioned with the prompt and tool call read from <clip>.json beside the footage ({prompt, tool, args}), never from this file: `prompt`/`tool` here are the plan, shown only as ?draft placeholders.",
   "defaults": {
     "res": [
       1920,
@@ -23,29 +23,29 @@
       "id": "hero",
       "slot": "hero",
       "res": [
-        2560,
-        1440
+        1920,
+        1080
       ],
-      "shows": "Karma render of seed 7 from 150 m up at golden hour: 49 of its 90 houses, curving streets, yards and pools, and the woods past the map edge.",
-      "scene": "seed 7",
-      "time": "golden hour",
-      "note": "Sam's pick (Dec 8): Karma, 150 m up",
-      "render": "site/img/shots/hero_karma.jpg",
+      "shows": "Karma render of seed 7 at golden hour: the main road curving away between stone, brick and clapboard houses, with a crosswalk, parked cars, lawns and hydrangeas, and the woods behind.",
+      "scene": "seed 7, mainline, with fewer trees (street_tree_share 0.22, yard_trees_max 1, woods_spacing 9)",
+      "time": "golden hour (hour 17.5, cloud_cover 0.25)",
+      "note": "Sam's pick (Dec 29): a street-level view in place of the 150 m aerial",
+      "render": "site/img/shots/hero_main_road.jpg",
       "credit": "Karma in Houdini",
       "view": {
         "eye": [
-          110,
-          -110,
-          150
+          47,
+          31,
+          11.5
         ],
         "target": [
-          -30,
-          30,
-          0
+          45.9,
+          85,
+          2.2
         ],
-        "focal_mm": 24,
+        "focal_mm": 27,
         "aperture_mm": 36,
-        "note": "scripts/pr_media.py eye=/look= view at 2560x1440, 32 samples, OIDN. Count: map houses' world boxes projected through this camera: 49 in frame (45 whole, Lots 39, 47, 54, 71 cut by the frame edge), none hidden by trees; Lot 40's box clips the bottom edge but the house doesn't show, so it isn't counted; 30 ring-house points in frame, mostly under the trees, not counted."
+        "note": "Karma at 1920x1080, 32 samples, OIDN; exposure +0.35 stops and a slight warm tint in the grade."
       }
     },
     {

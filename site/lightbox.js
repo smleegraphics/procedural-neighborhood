@@ -23,7 +23,7 @@
   // Every openable piece of media in a section, in page order.
   function groupOf(node) {
     const scope = node.closest("section, header") || document;
-    return [...scope.querySelectorAll(`${OPENABLE}, .hero-media.has-video video`)]
+    return [...scope.querySelectorAll(OPENABLE)]
       .filter((n) => n.offsetParent !== null && (n.querySelector("img, video") || n.matches("video")));
   }
 
@@ -87,14 +87,12 @@
       n.setAttribute("role", "button");
       n.setAttribute("aria-label", "Open full screen: " + (itemsOf(n)[0].caption || "media"));
     });
-    const hv = document.querySelector(".hero-media.has-video video");
-    if (hv && !hv.hasAttribute("tabindex")) { hv.tabIndex = 0; hv.setAttribute("role", "button"); }
   }
   prepare(document);
   new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && prepare(n.parentElement || n))))
     .observe(document.body, { childList: true, subtree: true });
 
-  const target = (e) => e.target.closest?.(`${OPENABLE}, .hero-media.has-video video`);
+  const target = (e) => e.target.closest?.(OPENABLE);
   document.addEventListener("click", (e) => {
     if (!box.hidden || e.target.closest(".lightbox")) return;
     const n = target(e);
