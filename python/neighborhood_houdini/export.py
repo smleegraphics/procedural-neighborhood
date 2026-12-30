@@ -165,6 +165,16 @@ def _finish_composed(out: Path) -> dict[str, str]:
     return recorded_assets(stage)
 
 
+def _refold_split(out: Path, split: dict[str, dict[str, int]]) -> None:
+    """Textures fitted to the faces as split (usd_looks.refold_ground), saved; the stage is
+    released on return, as in _finish_composed."""
+    from neighborhood.usd_looks import refold_ground
+    stage = Usd.Stage.Open(str(out / SCENE_FILE))
+    stage.Reload()
+    refold_ground(stage, {mesh for meshes in split.values() for mesh in meshes})
+    stage.Save()
+
+
 def write(export_node: hou.Node) -> Path:
     """Write scene.usda, its layers and manifest.json to the node's Output Folder.
 
@@ -196,7 +206,8 @@ def write(export_node: hou.Node) -> Path:
     # Convex, planar faces only: Isaac/RTX fans an n-gon from its first corner, so the ground's
     # concave pieces (curbs round returns, lawns round houses) drew far outside themselves.
     # Every file written, library copies included (the repo's own assets are left alone).
-    split_folder(out)
+    split = split_folder(out)
+    _refold_split(out, split)
     localize_layers(out, files)     # repo paths → ./assets/... (the ROP made them relative to the repo)
     for name in LAYERS.values():     # last edit: binary layers in canonical order (same settings, same bytes)
         if name.endswith(".usdc") and (out / name).exists():

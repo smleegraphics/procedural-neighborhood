@@ -131,10 +131,12 @@ def layer_st(uv_m, tex: TextureSet, offset: tuple[float, float] = (0.0, 0.0),
     return Vt.Vec2fArray.FromNumpy(st.astype(np.float32))
 
 
-def write_st(prim: Usd.Prim, tex: TextureSet, uv_m, offset: tuple[float, float]) -> None:
-    """The mesh's one UV set, `st` (vertex): `uv_m` in repeats of `tex` (layer 0), shifted by the
-    owner's `offset`. The graph derives every other sample from it."""
-    UsdGeom.PrimvarsAPI(prim).CreatePrimvar(ST, Sdf.ValueTypeNames.TexCoord2fArray, UsdGeom.Tokens.vertex).Set(
+def write_st(prim: Usd.Prim, tex: TextureSet, uv_m, offset: tuple[float, float],
+             interpolation: str = UsdGeom.Tokens.vertex) -> None:
+    """The mesh's one UV set, `st`: `uv_m` in repeats of `tex` (layer 0), shifted by the owner's
+    `offset`: one row per point (vertex) or per face corner (faceVarying). The graph derives every
+    other sample from it."""
+    UsdGeom.PrimvarsAPI(prim).CreatePrimvar(ST, Sdf.ValueTypeNames.TexCoord2fArray, interpolation).Set(
         layer_st(uv_m, tex, offset))
 
 

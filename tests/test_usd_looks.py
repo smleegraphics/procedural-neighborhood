@@ -355,6 +355,134 @@ def test_world_xy_matches_gf_transform_per_point():
     assert world_xy(empty.GetPrim(), xfc).shape == (0, 2)
 
 
+def _skirted_slab(stage, path, top=0.0, bottom=-0.2):
+    """An L-shaped lawn with a skirt (corners in and out), top and skirt sharing the top's points."""
+    from pxr import Gf, UsdGeom
+    ring = [(0, 0), (4, 0), (4, 0.3), (1, 0.3), (1, 3), (0, 3)]
+    n = len(ring)
+    mesh = UsdGeom.Mesh.Define(stage, path)
+    mesh.CreatePointsAttr([Gf.Vec3f(x, y, z) for z in (top, bottom) for x, y in ring])
+    mesh.CreateFaceVertexCountsAttr([4, 4] + [4] * n)
+    mesh.CreateFaceVertexIndicesAttr([0, 1, 2, 3, 0, 3, 4, 5] + [i for k in range(n) for i in (k, k + n, (k + 1) % n + n, (k + 1) % n)])
+    return mesh.GetPrim()
+
+
+def test_textures_run_over_an_edge_unstretched():
+    """The ground's texture is laid on from above, where an edge's side has no width: every skirt and
+    curb face showed one line of texels smeared down it (Dec 29). Folded out, each side keeps its
+    size, the flat top keeps its world XY, and the two meet along the edge."""
+    import numpy as np
+    from pxr import Usd, UsdGeom
+    from neighborhood.usd_looks import stretched_sides, unfolded_xy, world_points
+    stage = Usd.Stage.CreateInMemory()
+    prim = _skirted_slab(stage, "/Lawn")
+    pts = world_points(prim, UsdGeom.XformCache())
+    idx = np.array(UsdGeom.Mesh(prim).GetFaceVertexIndicesAttr().Get())
+    assert stretched_sides(prim, pts, pts[idx, :2]) == 6            # from above: all six sides
+    uv, interpolation = unfolded_xy(prim, pts)
+    assert interpolation == "faceVarying" and len(uv) == len(idx)
+    assert stretched_sides(prim, pts, uv) == 0
+    top = pts[idx, 2] == 0
+    assert (uv[top] == pts[idx][top, :2]).all()                     # the top, and the sides' upper edge
+    for f in range(2, 8):                                           # each side: its true width and height
+        a, b, c, d = uv[4 * f:4 * f + 4]
+        assert np.isclose(np.linalg.norm(b - a), 0.2) and np.isclose(np.linalg.norm(c - d), 0.2)
+        assert np.isclose(np.linalg.norm(c - b), np.linalg.norm(d - a))
+    flat = UsdGeom.Mesh.Define(stage, "/Flat")
+    flat.CreatePointsAttr([(0, 0, 0), (1, 0, 0), (1, 1, 0)])
+    flat.CreateFaceVertexCountsAttr([3])
+    flat.CreateFaceVertexIndicesAttr([0, 1, 2])
+    uv, interpolation = unfolded_xy(flat.GetPrim(), world_points(flat.GetPrim(), UsdGeom.XformCache()))
+    assert interpolation == "vertex" and (uv == [(0, 0), (1, 0), (1, 1)]).all()
+
+
+@pytest.mark.parametrize("lean", [-0.05, 0.0, 0.05])                  # undercut, upright, leaning out
+def test_a_leaning_side_keeps_its_true_size(lean):
+    """A side folds out by its length down the slope, not its height: undercut curb faces folded by
+    height came out stretched 2.5 to 3 times (Dec 29). In two strips, to follow the fold down."""
+    import numpy as np
+    from pxr import Usd, UsdGeom
+    from neighborhood.usd_looks import stretched_sides, unfolded_xy, world_points
+    stage = Usd.Stage.CreateInMemory()
+    mesh = UsdGeom.Mesh.Define(stage, "/Curb")
+    mesh.CreatePointsAttr([(x, -lean * k, -0.1 * k) for k in range(3) for x in (0, 1)])       # faces -Y
+    mesh.CreateFaceVertexCountsAttr([4, 4])
+    mesh.CreateFaceVertexIndicesAttr([0, 2, 3, 1, 2, 4, 5, 3])
+    pts = world_points(mesh.GetPrim(), UsdGeom.XformCache())
+    idx = np.array(mesh.GetFaceVertexIndicesAttr().Get())
+    uv, _ = unfolded_xy(mesh.GetPrim(), pts)
+    assert stretched_sides(mesh.GetPrim(), pts, uv) == 0
+    size = lambda p: np.linalg.norm(p[:, None] - p[None], axis=-1)
+    assert np.allclose(size(uv), size(pts[idx]), atol=1e-6)            # flat, at its true size, strips joined
+
+
+def test_a_long_low_sliver_folds_out_too():
+    """A stepped drive leaves upright slivers 4 cm high and 2 m long, none of whose edges is steep
+    (a drive in the Houdini suite's exports, Dec 29)."""
+    import numpy as np
+    from neighborhood.usd_looks import stretched_sides, unfolded_xy, world_points
+    stage = Usd.Stage.CreateInMemory()
+    mesh = UsdGeom.Mesh.Define(stage, "/Drive")
+    mesh.CreatePointsAttr([(0, 0, 0), (0.7, 0, -0.042), (2.1, 0, 0)])
+    mesh.CreateFaceVertexCountsAttr([3])
+    mesh.CreateFaceVertexIndicesAttr([0, 1, 2])
+    pts = world_points(mesh.GetPrim(), UsdGeom.XformCache())
+    assert stretched_sides(mesh.GetPrim(), pts, pts[:, :2]) == 1
+    uv, _ = unfolded_xy(mesh.GetPrim(), pts)
+    size = lambda p: np.linalg.norm(p[:, None] - p[None], axis=-1)
+    assert np.allclose(size(uv), size(pts), atol=1e-6)
+
+
+def test_textures_are_laid_again_on_split_faces():
+    """The export splits bent faces after the ground is dressed, and the triangles stand where the
+    bent face didn't (a drive over a grade step, Dec 29). Laid again: nothing stretched, written
+    in the layer that holds them, and the flat ground where it was."""
+    import numpy as np
+    from neighborhood.mesh_faces import split_layer
+    from neighborhood.usd_looks import look_problems, refold_ground
+    layer = Sdf.Layer.CreateAnonymous(".usda")
+    dressing = Usd.Stage.Open(layer)
+    path = "/World/Terrain/Verge/Road_000/GrassStrip"
+    mesh = UsdGeom.Mesh.Define(dressing, path)
+    # one face, level as a whole, whose last corners drop straight down: split, a triangle stands up
+    mesh.CreatePointsAttr([(0, 0, 0), (3, 0, 0), (3, 1, 0), (3, 1, -0.2), (3, 2, 0), (0, 2, 0)])
+    mesh.CreateFaceVertexCountsAttr([6])
+    mesh.CreateFaceVertexIndicesAttr([0, 1, 2, 3, 4, 5])
+    api = UsdGeom.PrimvarsAPI(mesh)
+    api.CreatePrimvar("surface", Sdf.ValueTypeNames.String).Set("verge_grass")
+    api.CreatePrimvar("zone", Sdf.ValueTypeNames.String).Set("GrassStrip")
+    api.CreatePrimvar("lot_id", Sdf.ValueTypeNames.Int).Set(-1)
+    dress_ground(dressing)
+    before = np.array(api.GetPrimvar("st").Get())[0]                 # vertex: the first corner, on the flat
+    assert split_layer(layer) == {path: 1}
+    scene = Usd.Stage.CreateInMemory()
+    scene.GetRootLayer().subLayerPaths.append(layer.identifier)
+    assert any("texture stretched" in m for m in look_problems(scene))
+    assert refold_ground(scene, [path]) == 1 and refold_ground(scene, ["/World/Other"]) == 0
+    assert look_problems(scene) == []
+    assert not scene.GetRootLayer().GetPrimAtPath(path)              # nothing overridden in the root
+    st = UsdGeom.PrimvarsAPI(scene.GetPrimAtPath(path)).GetPrimvar("st")
+    idx = list(UsdGeom.Mesh(scene.GetPrimAtPath(path)).GetFaceVertexIndicesAttr().Get())
+    assert st.GetInterpolation() == "faceVarying" and np.allclose(st.Get()[idx.index(0)], before, atol=1e-5)
+
+
+def test_the_export_check_reports_a_stretched_edge():
+    from pxr import Sdf, Usd, UsdGeom
+    from neighborhood.usd_looks import dress_ground, look_problems
+    stage = Usd.Stage.CreateInMemory()
+    prim = _skirted_slab(stage, "/World/Terrain/Verge/Road_000/GrassStrip")
+    api = UsdGeom.PrimvarsAPI(prim)
+    api.CreatePrimvar("surface", Sdf.ValueTypeNames.String).Set("verge_grass")
+    api.CreatePrimvar("zone", Sdf.ValueTypeNames.String).Set("GrassStrip")
+    api.CreatePrimvar("lot_id", Sdf.ValueTypeNames.Int).Set(-1)
+    dress_ground(stage)
+    assert look_problems(stage) == []
+    st = api.GetPrimvar("st")
+    pts, idx = (UsdGeom.Mesh(prim).GetPointsAttr().Get(), UsdGeom.Mesh(prim).GetFaceVertexIndicesAttr().Get())
+    st.Set([(pts[i][0], pts[i][1]) for i in idx])                   # laid on from above again
+    assert any("GrassStrip: texture stretched down 6 sides" in m for m in look_problems(stage))
+
+
 def test_every_layer_lands_on_its_albedo_in_layer_0_s_hue():
     """Per-layer colour calibration: brightness from each set's cited albedo, hue from layer 0,
     so two-layer materials don't drift in colour where the blend noise favours layer 1."""
