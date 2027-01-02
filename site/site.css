@@ -40,13 +40,12 @@ h3 { font-size: 22px; margin: 0 0 8px; }
 .menu .gh:hover { border-color: var(--accent); }
 
 /* Hero */
-/* The media is 16:9, so the clip's street plans and captions show whole, but leaves room under it for the title.
-   Where that cuts it shorter, only sky goes: it is cropped from the top. */
-.hero-media { margin: 0; position: relative; height: min(72vh, 56.25vw); width: 100%; overflow: hidden; background: #ddd; }
-.hero-media .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
-.hero-media .shot { position: absolute; inset: 0; }
-#hero-video { visibility: hidden; position: absolute; inset: 0; object-position: 50% 100%; }   /* over the still once it plays; hidden this way it still counts as on screen, which starts it */
-.has-video #hero-video { visibility: visible; }
+/* The first screen holds the whole hero, the four results included: the media takes whatever height the text
+   leaves (flex), never less than 28vh and never taller than half the screen or 16:9 of its width. */
+.hero { display: flex; flex-direction: column; min-height: calc(100svh - var(--menu-h)); }
+.hero-media { margin: 0; position: relative; flex: 1 1 0; min-height: 28vh; max-height: min(50vh, 56.25vw); width: 100%; overflow: hidden; background: #ddd; }
+.hero-media .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 48%; }   /* keep the road to where it curves away, and the houses along it */
+.hero-media .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-text { padding-top: clamp(20px, 4.5vh, 56px); padding-bottom: clamp(16px, 3vh, 32px); }
 .hero h1 { margin-bottom: clamp(10px, 2vh, 20px); }
 .hero .eyebrow { margin-bottom: clamp(6px, 1.4vh, 14px); }
@@ -204,7 +203,9 @@ html:not(.draft) .sub { color: var(--muted); font-size: 15px; }
 .shot-tag { position: absolute; left: 10px; bottom: 10px; font-size: 12px; padding: 3px 8px; border-radius: 3px;
   background: rgba(150, 60, 20, 0.85); color: #fff; letter-spacing: 0.02em; pointer-events: none; }
 .hero-media .shot-tag { left: auto; right: 16px; bottom: 16px; font-size: 13px; }
-.card .shot { aspect-ratio: 16 / 9; border-radius: 4px; }
+.card .shot, #highlight .shot { aspect-ratio: 16 / 9; border-radius: 4px; }
+#highlight figure { margin: 0; }
+#highlight figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 
 /* Live control clips */
 .clips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 24px; }

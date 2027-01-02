@@ -53,31 +53,15 @@
     document.querySelector(`.menu a[href="#${sectionId}"]`)?.parentElement.setAttribute("hidden", "");
   }
 
-  // Hero: the hero shot (site/shots.json), with the highlight clip over it once it can play.
+  // Hero: the hero shot (site/shots.json).
   const heroStill = document.getElementById("hero-still");
   const heroShot = heroStill && shot("hero", heroStill.alt, "hero-still");
   if (heroStill) heroStill.replaceWith(heroShot || "");
   if (heroShot && SHOTS.hero?.credit) heroShot.append(el("span", { class: "shot-tag credit-tag", text: SHOTS.hero.credit }));   // a render other than Isaac says so
-  // Started here, not by an autoplay attribute: without JS, or with reduced motion asked for, the still stays and the
-  // clip is never downloaded.
-  const heroVideo = document.getElementById("hero-video");
-  if (heroVideo && heroShot) {
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const credit = heroShot.querySelector(".credit-tag");
-    const show = (on) => {
-      heroShot.classList.toggle("has-video", on);
-      if (credit) credit.textContent = on ? "Karma in Houdini, then Isaac Sim" : SHOTS.hero.credit;
-    };
-    const apply = () => {
-      if (calm.matches) { playing.unobserve(heroVideo); heroVideo.remove(); show(false); return; }
-      heroShot.querySelector("img").after(heroVideo);      // inside the shot, so a click opens the clip full screen
-      heroVideo.muted = true;
-      playing.observe(heroVideo);      // plays while on screen; if the browser refuses, the still stays
-    };
-    heroVideo.addEventListener("playing", () => show(true));
-    apply();
-    calm.addEventListener("change", apply);
-  }
+
+  // Highlight clip: plays while on screen; with reduced motion asked for, its poster stays and a click opens it.
+  const highlight = document.getElementById("highlight-video");
+  if (highlight && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) playing.observe(highlight);
 
   // Presets gallery. Data: data/presets.js (presets/*.json via scripts/site/build_site_data.py).
   const grid = document.getElementById("preset-grid");
