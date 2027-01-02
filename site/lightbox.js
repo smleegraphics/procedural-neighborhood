@@ -15,7 +15,7 @@
   function itemsOf(node) {
     const v = node.matches("video") ? node : node.querySelector("video");
     const img = node.querySelector("img");
-    const caption = capOf(node.closest("figure")) || img?.alt || v?.getAttribute("aria-label") || "";
+    const caption = capOf(node.closest("figure")) || v?.getAttribute("aria-label") || img?.alt || "";
     return [v ? { video: v.currentSrc || v.src || v.querySelector("source")?.src, poster: v.poster, caption }
               : { src: img?.currentSrc || img?.src, caption }];
   }
