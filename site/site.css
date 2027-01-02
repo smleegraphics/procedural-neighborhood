@@ -203,7 +203,9 @@ html:not(.draft) .sub { color: var(--muted); font-size: 15px; }
 .shot-tag { position: absolute; left: 10px; bottom: 10px; font-size: 12px; padding: 3px 8px; border-radius: 3px;
   background: rgba(150, 60, 20, 0.85); color: #fff; letter-spacing: 0.02em; pointer-events: none; }
 .hero-media .shot-tag { left: auto; right: 16px; bottom: 16px; font-size: 13px; }
-.card .shot { aspect-ratio: 16 / 9; border-radius: 4px; }
+.card .shot, #highlight .shot { aspect-ratio: 16 / 9; border-radius: 4px; }
+#highlight figure { margin: 0; }
+#highlight figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; }
 
 /* Live control clips */
 .clips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 24px; }

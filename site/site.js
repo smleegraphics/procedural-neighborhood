@@ -59,6 +59,10 @@
   if (heroStill) heroStill.replaceWith(heroShot || "");
   if (heroShot && SHOTS.hero?.credit) heroShot.append(el("span", { class: "shot-tag credit-tag", text: SHOTS.hero.credit }));   // a render other than Isaac says so
 
+  // Highlight clip: plays while on screen; with reduced motion asked for, its poster stays and a click opens it.
+  const highlight = document.getElementById("highlight-video");
+  if (highlight && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) playing.observe(highlight);
+
   // Presets gallery. Data: data/presets.js (presets/*.json via scripts/site/build_site_data.py).
   const grid = document.getElementById("preset-grid");
   const allPresets = window.SITE_PRESETS || [];
